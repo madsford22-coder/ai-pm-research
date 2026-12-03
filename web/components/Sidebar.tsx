@@ -305,7 +305,12 @@ function renderTree(node: TreeNode, pathname: string, level: number = 0): React.
   );
 }
 
+import MonthGrid from './prototype/MonthGrid';
+import ThemeBars from './prototype/ThemeBars';
+import { useVariant } from './prototype/useVariant';
+
 export default function Sidebar() {
+  const variant = useVariant();
   const pathname = usePathname();
   const [tree, setTree] = useState<TreeNode | null>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -393,7 +398,17 @@ export default function Sidebar() {
             </button>
           </div>
           <nav className="overflow-y-auto max-h-[calc(100vh-14rem)]">
-            {tree ? (
+            {tree && variant !== 'current' ? (
+              <div className="space-y-6">
+                <MonthGrid
+                  pathname={pathname}
+                  months={Array.from(tree.children.entries())
+                    .filter(([k]) => /^\d{4}-\d{2}$/.test(k))
+                    .map(([k, n]) => ({ key: k, url: n.url }))}
+                />
+                {variant === 'A' && <ThemeBars />}
+              </div>
+            ) : tree ? (
               renderTree(tree, pathname)
             ) : (
               <div className="space-y-2 overflow-hidden">

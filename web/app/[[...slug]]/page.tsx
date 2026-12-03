@@ -9,6 +9,7 @@ import QueryWidget from '@/components/QueryWidget';
 import { SITE_NAME, SITE_URL, absoluteUrl, descriptionFromMarkdown, formatSeoTitle } from '@/lib/seo';
 import HomeHero from '@/components/HomeHero';
 import HomeMemos from '@/components/HomeMemos';
+import HomeProtoLayout from '@/components/prototype/HomeProtoLayout';
 import MonthlySnapshot from '@/components/MonthlySnapshot';
 import { getMonthlySnapshot } from '@/lib/content/highlights';
 
@@ -152,7 +153,7 @@ export default async function ContentPage({ params }: PageProps) {
         />
         <HomeHero latestUrl={updates[0]?.url} />
         <MonthlySnapshot snapshot={getMonthlySnapshot()} />
-        <HomeMemos updates={latest} />
+        <HomeProtoLayout><HomeMemos updates={latest} /></HomeProtoLayout>
         <Suspense>
           <Dashboard initialUpdates={updates} />
         </Suspense>

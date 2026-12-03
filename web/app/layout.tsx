@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
+import PrototypeSwitcher from "@/components/prototype/PrototypeSwitcher";
 import Search from "@/components/Search";
 import ThemeToggle from "@/components/ThemeToggle";
 import Footer from "@/components/Footer";
@@ -82,6 +83,7 @@ export default function RootLayout({
               {children}
             </div>
             <Footer />
+            <PrototypeSwitcher />
           </main>
         </div>
       </body>
