@@ -151,6 +151,9 @@ jobs:
           # Add the daily update file
           git add updates/daily/
 
+          # Add the monthly snapshot highlights if they were updated
+          git add updates/highlights/ 2>/dev/null || true
+
           # Check if monthly summary was regenerated and add it too
           MONTHLY_FILE="updates/monthly/${MONTH_KEY}.md"
           if [ -f "$MONTHLY_FILE" ]; then

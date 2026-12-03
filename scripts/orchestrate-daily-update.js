@@ -449,6 +449,15 @@ async function main() {
     console.warn(`   Regenerate manually: node scripts/generate-monthly-summary.js ${year} ${month}`);
   }
 
+  // ── Monthly snapshot highlights (home page) ──────────────────────────────
+  console.log('\n✨ Updating monthly snapshot highlights...');
+  try {
+    const { generateMonthlyHighlights } = require('./generate-monthly-highlights.js');
+    await generateMonthlyHighlights(year, parseInt(month));
+  } catch (e) {
+    console.warn(`⚠️  Could not update monthly highlights: ${e.message}`);
+  }
+
   console.log(`\n${'='.repeat(50)}`);
   console.log('Next Steps:');
   console.log(`${'='.repeat(50)}`);

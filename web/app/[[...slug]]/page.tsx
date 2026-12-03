@@ -9,6 +9,8 @@ import QueryWidget from '@/components/QueryWidget';
 import { SITE_NAME, SITE_URL, absoluteUrl, descriptionFromMarkdown, formatSeoTitle } from '@/lib/seo';
 import HomeHero from '@/components/HomeHero';
 import HomeMemos from '@/components/HomeMemos';
+import MonthlySnapshot from '@/components/MonthlySnapshot';
+import { getMonthlySnapshot } from '@/lib/content/highlights';
 
 interface PageProps {
   params: Promise<{ slug?: string[] }>;
@@ -121,7 +123,7 @@ export default async function ContentPage({ params }: PageProps) {
     const updates = getDailyUpdates();
     const latest = updates.slice(0, 20);
     return (
-      <div className="space-y-4 sm:space-y-8 max-w-4xl mx-auto">
+      <div className="space-y-5 sm:space-y-6 max-w-4xl mx-auto">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -149,6 +151,7 @@ export default async function ContentPage({ params }: PageProps) {
           }}
         />
         <HomeHero latestUrl={updates[0]?.url} />
+        <MonthlySnapshot snapshot={getMonthlySnapshot()} />
         <HomeMemos updates={latest} />
         <Suspense>
           <Dashboard initialUpdates={updates} />

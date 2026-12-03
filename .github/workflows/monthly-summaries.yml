@@ -8,6 +8,11 @@ on:
         description: 'Space-separated months to rewrite (YYYY-MM). Use "all" for every month.'
         required: true
         default: 'all'
+      highlights_only:
+        description: 'Only refresh the home page monthly snapshot highlights'
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: daily-update
@@ -38,15 +43,18 @@ jobs:
           fi
           for M in $MONTHS; do
             echo "=== $M"
-            node scripts/generate-monthly-summary.js ${M:0:4} $((10#${M:5:2}))
+            if [ "${{ inputs.highlights_only }}" != "true" ]; then
+              node scripts/generate-monthly-summary.js ${M:0:4} $((10#${M:5:2}))
+            fi
+            node scripts/generate-monthly-highlights.js ${M:0:4} $((10#${M:5:2}))
           done
 
       - name: Commit and push
         run: |
           git config user.name "GitHub Actions Bot"
           git config user.email "actions@github.com"
-          git add updates/monthly/
+          git add updates/monthly/ updates/highlights/ 2>/dev/null || true
           if git diff --staged --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Rewrite monthly summaries from daily issues" -m "Workflow: monthly-summaries.yml"
+          git commit -m "Refresh monthly summaries and highlights" -m "Workflow: monthly-summaries.yml"
           git pull --rebase origin main
           git push origin main
