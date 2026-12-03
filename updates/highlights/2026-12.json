@@ -1,4 +1,29 @@
-{"month":"2026-12","updatedAt":"2026-12-03T15:00:00Z","issueCount":2,
-"strategic":{"source":"Ethan Mollick","headline":"Mollick names the organizational AI gap: single-player tools, multiplayer needs","why":"Explains why individual AI gains rarely add up to company-wide gains, and what to design for instead.","url":"https://www.oneusefulthing.org/p/the-organizational-ai-gap","date":"2026-12-02","issueUrl":"/updates/daily/2026/2026-12-02"},
-"underrepresented":{"source":"Teresa Torres","headline":"Teresa Torres and Petra Wille on getting clear before you build","why":"A practical episode on turning fuzzy goals into decisions your team can act on.","url":"https://www.producttalk.org/clarity-all-things-product-podcast","date":"2026-12-01","issueUrl":"/updates/daily/2026/2026-12-01"},
-"product":{"source":"Lenny Rachitsky","headline":"Lenny on being brief and brilliant in product communication","why":"Concrete habits for writing updates and docs that busy stakeholders actually read.","url":"https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be","date":"2026-12-01","issueUrl":"/updates/daily/2026/2026-12-01"}}
+{
+  "month": "2026-12",
+  "updatedAt": "2026-12-03T15:09:13.190Z",
+  "issueCount": 2,
+  "strategic": {
+    "source": "OpenAI",
+    "headline": "OpenAI Rolls Out Proactive Agent Dots to All Plus Users",
+    "why": "Shifts ChatGPT from reactive chat to a proactive agent for every paying user, raising the bar for agent products.",
+    "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+    "date": "2026-12-01",
+    "issueUrl": "/updates/daily/2026/2026-12-01"
+  },
+  "underrepresented": {
+    "source": "Teresa Torres",
+    "headline": "Teresa Torres and Petra Wille Talk Product Clarity",
+    "why": "Two leading product coaches share frameworks PMs can use to cut through roadmap confusion.",
+    "url": "https://www.producttalk.org/clarity-all-things-product-podcast-with-teresa-torres-petra-wille/",
+    "date": "2026-12-01",
+    "issueUrl": "/updates/daily/2026/2026-12-01"
+  },
+  "product": {
+    "source": "Lenny Rachitsky",
+    "headline": "Lenny Rachitsky's Framework for Talking to Executives",
+    "why": "Gives PMs a concrete script for high-stakes exec updates instead of vague advice.",
+    "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
+    "date": "2026-12-01",
+    "issueUrl": "/updates/daily/2026/2026-12-01"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "month": "2026-11",
+  "updatedAt": "2026-12-03T15:09:06.967Z",
+  "issueCount": 29,
+  "strategic": {
+    "source": "Notion",
+    "headline": "Notion AI shifts to usage-based credits, burying flat pricing",
+    "why": "Every PM shipping AI features hits the same margin cliff; Notion's three-part answer (credits, BYO-AI, routing) is the playbook others will copy.",
+    "url": "https://www.notion.com/blog/notion-ai-more-for-less",
+    "date": "2026-11-02",
+    "issueUrl": "/updates/daily/2026/2026-11-02"
+  },
+  "underrepresented": {
+    "source": "Notion",
+    "headline": "Ghita Houir Alami: Model routing via pairwise comparison evals",
+    "why": "Woman engineering manager shipping production eval system that solves the cost-quality tension AWS and LangChain describe in frameworks.",
+    "url": "https://www.notion.com/blog/inside-notions-upgraded-model-router-auto",
+    "date": "2026-11-12",
+    "issueUrl": "/updates/daily/2026/2026-11-12"
+  },
+  "product": {
+    "source": "LangChain",
+    "headline": "Eval-driven development: TDD for agent products",
+    "why": "Concrete practice framework for measuring agent quality consistently, not vibes; directly applicable to any PM shipping agentic features.",
+    "url": "https://www.langchain.com/blog/what-is-eval-driven-development",
+    "date": "2026-11-12",
+    "issueUrl": "/updates/daily/2026/2026-11-12"
+  }
+}
