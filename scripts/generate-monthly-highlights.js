@@ -116,7 +116,7 @@ Rules:
 - "why": one sentence, at most 140 characters, on why it matters for a PM.
 - "source": the person or company name, short. For the "underrepresented" slot, use the person's name, not their company.
 - Never mention anyone's gender, race, or identity in the headline or why. Say what they built or argued.
-- Headlines in sentence case, like a news headline, not Title Case.
+- Capitalize like a normal sentence: capital first letter and capitalized names (OpenAI, ChatGPT, Teresa Torres), everything else lowercase. Example: "OpenAI brings Dots to every ChatGPT Plus user".
 - Write plainly. Never use em dashes. No hype words.
 
 Candidates:
@@ -142,6 +142,7 @@ function parsePicks(text, candidates) {
     if (used.has(p.index)) throw new Error(`${slot}: duplicate pick`);
     used.add(p.index);
     if (!p.headline || !p.why) throw new Error(`${slot}: missing headline or why`);
+    if (!/[A-Z]/.test(p.headline) || !/^[A-Z0-9"']/.test(p.why)) throw new Error(`${slot}: bad capitalization`);
     picks[slot] = {
       source: noEmDashes(p.source || c.source),
       headline: noEmDashes(p.headline).slice(0, 90),
