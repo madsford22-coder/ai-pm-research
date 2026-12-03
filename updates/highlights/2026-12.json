@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-03T15:09:13.190Z",
+  "updatedAt": "2026-12-03T15:18:41.914Z",
   "issueCount": 2,
   "strategic": {
     "source": "OpenAI",
-    "headline": "OpenAI Rolls Out Proactive Agent Dots to All Plus Users",
-    "why": "Shifts ChatGPT from reactive chat to a proactive agent for every paying user, raising the bar for agent products.",
+    "headline": "openai rolls out proactive dots agent to all chatgpt plus users",
+    "why": "shifts chatgpt from reactive chat to an always-on agent, raising the bar for every ai product roadmap",
     "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
     "date": "2026-12-01",
     "issueUrl": "/updates/daily/2026/2026-12-01"
   },
   "underrepresented": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres and Petra Wille Talk Product Clarity",
-    "why": "Two leading product coaches share frameworks PMs can use to cut through roadmap confusion.",
+    "headline": "teresa torres and petra wille talk clarity in product work",
+    "why": "offers pms a concrete lens for cutting through ambiguous discovery conversations",
     "url": "https://www.producttalk.org/clarity-all-things-product-podcast-with-teresa-torres-petra-wille/",
     "date": "2026-12-01",
     "issueUrl": "/updates/daily/2026/2026-12-01"
   },
   "product": {
     "source": "Lenny Rachitsky",
-    "headline": "Lenny Rachitsky's Framework for Talking to Executives",
-    "why": "Gives PMs a concrete script for high-stakes exec updates instead of vague advice.",
+    "headline": "lenny rachitsky shares a framework for briefing executives",
+    "why": "gives pms a repeatable structure for high-stakes exec communication under pressure",
     "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
     "date": "2026-12-01",
     "issueUrl": "/updates/daily/2026/2026-12-01"

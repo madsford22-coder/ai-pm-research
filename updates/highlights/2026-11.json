@@ -1,29 +1,29 @@
 {
   "month": "2026-11",
-  "updatedAt": "2026-12-03T15:09:06.967Z",
+  "updatedAt": "2026-12-03T15:18:36.740Z",
   "issueCount": 29,
   "strategic": {
-    "source": "Notion",
-    "headline": "Notion AI shifts to usage-based credits, burying flat pricing",
-    "why": "Every PM shipping AI features hits the same margin cliff; Notion's three-part answer (credits, BYO-AI, routing) is the playbook others will copy.",
-    "url": "https://www.notion.com/blog/notion-ai-more-for-less",
-    "date": "2026-11-02",
-    "issueUrl": "/updates/daily/2026/2026-11-02"
+    "source": "OpenAI",
+    "headline": "OpenAI launches ChatGPT Wallet so agents can make purchases",
+    "why": "Agent-initiated purchases move from idea to shipped feature, forcing new approval and trust design choices.",
+    "url": "https://openai.com/index/introducing-chatgpt-wallet",
+    "date": "2026-11-13",
+    "issueUrl": "/updates/daily/2026/2026-11-13"
   },
   "underrepresented": {
-    "source": "Notion",
-    "headline": "Ghita Houir Alami: Model routing via pairwise comparison evals",
-    "why": "Woman engineering manager shipping production eval system that solves the cost-quality tension AWS and LangChain describe in frameworks.",
-    "url": "https://www.notion.com/blog/inside-notions-upgraded-model-router-auto",
-    "date": "2026-11-12",
-    "issueUrl": "/updates/daily/2026/2026-11-12"
+    "source": "Mona Sarantakos",
+    "headline": "Mona Sarantakos on building Meta's fastest-growing AI product",
+    "why": "She walks through how Muse grew from a weekend prototype into one of Meta's biggest consumer AI launches.",
+    "url": "https://www.lennysnewsletter.com/p/metas-muse-how-we-launched-the-most",
+    "date": "2026-11-15",
+    "issueUrl": "/updates/daily/2026/2026-11-15"
   },
   "product": {
-    "source": "LangChain",
-    "headline": "Eval-driven development: TDD for agent products",
-    "why": "Concrete practice framework for measuring agent quality consistently, not vibes; directly applicable to any PM shipping agentic features.",
-    "url": "https://www.langchain.com/blog/what-is-eval-driven-development",
-    "date": "2026-11-12",
-    "issueUrl": "/updates/daily/2026/2026-11-12"
+    "source": "Lenny Rachitsky",
+    "headline": "Figma's Ezra Mechaber shares PM OS, a 31-skill AI playbook",
+    "why": "Shows how to turn scattered AI prompting into a shared, versioned workflow library a whole PM team can reuse.",
+    "url": "https://www.lennysnewsletter.com/p/how-figmas-pms-actually-use-ai-every",
+    "date": "2026-11-02",
+    "issueUrl": "/updates/daily/2026/2026-11-02"
   }
 }
