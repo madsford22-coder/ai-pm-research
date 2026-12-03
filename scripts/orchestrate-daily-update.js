@@ -345,7 +345,7 @@ async function main() {
 
   // ── Read inputs ──────────────────────────────────────────────────────────
   console.log('📖 Reading context files...');
-  const collectedData    = readFileSafe(dataFile);
+  const rawCollectedData = readFileSafe(dataFile);
   const researchPrompt   = readFileSafe(path.join(projectRoot, 'tooling/prompts/daily-research.md'));
   const companies        = readFileSafe(path.join(projectRoot, 'context/companies.md'));
   const people           = readFileSafe(path.join(projectRoot, 'context/people.md'));
@@ -378,6 +378,14 @@ async function main() {
     ? [...seenUrls].join('\n')
     : '(none)';
   console.log(`   Extracted ${seenUrls.size} URLs from ${daysFound} previous updates\n`);
+
+  // Drop anything already covered before the model sees it. Prompt-only dedup
+  // let the same undated links (e.g. stripe.com/blog/product) repeat for weeks.
+  const { buildSeenSet, filterCollectedData } = require('./lib/dedupe-collected');
+  const { text: collectedData, removed } = filterCollectedData(rawCollectedData, buildSeenSet(seenUrls));
+  console.log(`   Removed ${removed.length} already-covered item(s) from collected data`);
+  removed.slice(0, 20).forEach(r => console.log(`   - ${r.title.slice(0, 80)} (${r.url})`));
+  console.log('');
 
   const context = { researchPrompt, companies, people, prefs, openQuestions, previousUrlList, collectedData };
 
