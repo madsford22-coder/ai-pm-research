@@ -23,7 +23,8 @@ export default function HomeHero({ latestUrl }: { latestUrl?: string }) {
             Madison&apos;s Morning Memo
           </p>
           <h1 className="text-lg sm:text-2xl font-semibold text-[#1c1917] dark:text-[#f5f0ea] leading-snug">
-            Daily AI product news and analysis for PMs building with AI.
+            <span className="sm:hidden">Daily AI news for PMs.</span>
+            <span className="hidden sm:inline">Daily AI product news and analysis for PMs building with AI.</span>
           </h1>
           <p className="hidden sm:block mt-2 text-sm sm:text-[15px] leading-relaxed text-[#44403c] dark:text-[#c8c4bc]">
             I&apos;m Madison Ford, a Senior PM building AI products at Rocket Money. I&apos;m not on
@@ -38,14 +39,14 @@ export default function HomeHero({ latestUrl }: { latestUrl?: string }) {
                 Today&apos;s memo
               </a>
             )}
-            <a href="mailto:madsford22@gmail.com" className={linkClass}>
+            <a href="mailto:madsford22@gmail.com" className={`hidden sm:inline ${linkClass}`}>
               Say hello
             </a>
             <a
               href="https://www.linkedin.com/in/madison-ford-31897872/"
               target="_blank"
               rel="noopener noreferrer"
-              className={linkClass}
+              className={`hidden sm:inline ${linkClass}`}
             >
               LinkedIn
             </a>
@@ -53,7 +54,7 @@ export default function HomeHero({ latestUrl }: { latestUrl?: string }) {
               href="mailto:?subject=Madison's Morning Memo&body=Daily AI product news for product managers: https://madisoncford.com"
               className={linkClass}
             >
-              Forward<span className="hidden sm:inline"> to a PM</span>
+              Forward to a PM
             </a>
           </div>
         </div>

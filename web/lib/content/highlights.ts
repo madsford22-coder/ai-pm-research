@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import GithubSlugger from 'github-slugger';
 
 export type HighlightSlot = 'strategic' | 'underrepresented' | 'product';
 
@@ -11,6 +12,7 @@ export interface Highlight {
   url: string;
   date: string;
   issueUrl: string;
+  memoUrl: string; // section of the memo this pick came from
 }
 
 export interface MonthlySnapshot {
@@ -38,6 +40,49 @@ function readMonth(dir: string, file: string): Record<string, any> | null {
 }
 
 /**
+ * Turn "/updates/daily/2026/2026-12-01" + source URL into a link to the exact
+ * section of that memo the pick came from. Heading ids match rehype-slug
+ * (github-slugger over every heading, in order). Quick Hits share one heading,
+ * so those also get a text fragment that scrolls to and highlights the line.
+ * Falls back to the memo itself if anything doesn't line up.
+ */
+function memoLink(issueUrl: string, sourceUrl: string): string {
+  try {
+    const dir = highlightsDir();
+    if (!dir || !issueUrl) return issueUrl;
+    const file = path.join(path.dirname(dir), issueUrl.replace(/^\/updates\//, '') + '.md');
+    const md = fs.readFileSync(file, 'utf8').replace(/^---[\s\S]*?\n---\n/, '');
+    const want = sourceUrl.replace(/\/+$/, '');
+    const slugger = new GithubSlugger();
+    let heading = '';
+    let inCode = false;
+    for (const line of md.split('\n')) {
+      if (/^```/.test(line)) inCode = !inCode;
+      if (inCode) continue;
+      const h = line.match(/^#{1,6}\s+(.+?)\s*#*\s*$/);
+      if (h) {
+        const text = h[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '');
+        heading = slugger.slug(text);
+        continue;
+      }
+      if (!heading || !line.includes(want)) continue;
+      const item = line.match(/^\s*[-*]\s+\*\*([^*]+)\*\*:?\s*(.*)$/);
+      if (item) {
+        // Quick hit: highlight from the bold source name to the first real word after it
+        const name = item[1].trim();
+        const word = (item[2].match(/[A-Za-z0-9]{4,}/) || [])[0];
+        const frag = word ? `${encodeURIComponent(name)},${encodeURIComponent(word)}` : encodeURIComponent(name);
+        return `${issueUrl}#${heading}:~:text=${frag}`;
+      }
+      return `${issueUrl}#${heading}`;
+    }
+  } catch {
+    // fall through
+  }
+  return issueUrl;
+}
+
+/**
  * Latest month's three highlights. If the latest month is missing a slot
  * (early in the month), that slot is filled from the previous month.
  */
@@ -57,7 +102,7 @@ export function getMonthlySnapshot(): MonthlySnapshot | null {
   const highlights: Highlight[] = [];
   for (const slot of SLOTS) {
     const pick = months.map((m) => m[slot]).find((p) => p && p.url && p.headline);
-    if (pick) highlights.push({ slot, ...pick });
+    if (pick) highlights.push({ slot, ...pick, memoUrl: memoLink(pick.issueUrl, pick.url) });
   }
   if (highlights.length === 0) return null;
 

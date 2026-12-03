@@ -467,3 +467,16 @@ body {
   font-weight: 500;
 }
 
+
+/* Deep links from the home page snapshot land below the sticky header */
+:is(h1, h2, h3, h4)[id] {
+  scroll-margin-top: 6rem;
+}
+:is(h2, h3)[id]:target {
+  animation: target-flash 2.4s ease-out;
+  border-radius: 6px;
+}
+@keyframes target-flash {
+  0%, 40% { background-color: rgba(141, 184, 112, 0.28); }
+  100% { background-color: transparent; }
+}

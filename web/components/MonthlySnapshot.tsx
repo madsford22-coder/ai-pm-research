@@ -39,9 +39,7 @@ export default function MonthlySnapshot({ snapshot }: { snapshot: Snapshot | nul
               </p>
               <h3 className="text-[15px] font-semibold leading-snug text-[#1c1917] dark:text-[#f5f0ea] line-clamp-3">
                 <a
-                  href={h.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={h.memoUrl || h.issueUrl}
                   className="after:absolute after:inset-0 after:rounded-xl focus:outline-none focus-visible:underline group-hover:text-[#4a6830] dark:group-hover:text-[#a3cc83] transition-colors"
                 >
                   {h.headline}
@@ -52,12 +50,9 @@ export default function MonthlySnapshot({ snapshot }: { snapshot: Snapshot | nul
               </p>
               <div className="mt-auto pt-3 flex items-center justify-between gap-2 text-xs text-[#a8a29e] dark:text-[#78716c]">
                 <span className="truncate">{h.source}</span>
-                <a
-                  href={h.issueUrl}
-                  className="relative z-10 shrink-0 text-[#5a7a3a] dark:text-[#8db870] hover:underline"
-                >
-                  {shortDate(h.date)} memo
-                </a>
+                <span className="shrink-0 text-[#5a7a3a] dark:text-[#8db870] group-hover:underline">
+                  Read in {shortDate(h.date)} memo
+                </span>
               </div>
             </li>
           );

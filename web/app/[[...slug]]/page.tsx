@@ -123,7 +123,7 @@ export default async function ContentPage({ params }: PageProps) {
     const updates = getDailyUpdates();
     const latest = updates.slice(0, 20);
     return (
-      <div className="space-y-5 sm:space-y-6 max-w-4xl mx-auto">
+      <div className="space-y-5 sm:space-y-6 max-w-4xl mx-auto [&>script:first-child+*]:!mt-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
