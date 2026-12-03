@@ -1,0 +1,52 @@
+name: Regenerate Monthly Summaries
+
+# Manual only. Rewrites monthly summaries from that month's daily issues.
+on:
+  workflow_dispatch:
+    inputs:
+      months:
+        description: 'Space-separated months to rewrite (YYYY-MM). Use "all" for every month.'
+        required: true
+        default: 'all'
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: tooling/package-lock.json
+
+      - name: Install dependencies
+        run: cd tooling && npm ci
+
+      - name: Rewrite summaries
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          MONTHS="${{ inputs.months }}"
+          if [ "$MONTHS" = "all" ]; then
+            MONTHS=$(ls updates/daily/*/ | grep -oE '^[0-9]{4}-[0-9]{2}' | sort -u | tr '\n' ' ')
+          fi
+          for M in $MONTHS; do
+            echo "=== $M"
+            node scripts/generate-monthly-summary.js ${M:0:4} $((10#${M:5:2}))
+          done
+
+      - name: Commit and push
+        run: |
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+          git add updates/monthly/
+          if git diff --staged --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Rewrite monthly summaries from daily issues" -m "Workflow: monthly-summaries.yml"
+          git pull --rebase origin main
+          git push origin main

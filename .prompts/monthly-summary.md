@@ -12,6 +12,8 @@ Generate a monthly summary based on all daily updates from the month. The summar
 - Avoid AI slop phrases like "in the evolving landscape" or "cutting-edge"
 - Use specific examples and numbers when available
 - Keep it concise - respect the reader's time
+- Never use em dashes. Use commas, periods, colons, or parentheses instead
+- Each company or story counts once, even if it appeared in several daily issues
 
 ### Structure
 
@@ -33,7 +35,7 @@ Generate a monthly summary based on all daily updates from the month. The summar
 **Essential Resources (3 items):**
 - Pick the 3 most valuable/impactful sources from the month
 - NO DUPLICATES - verify each source is unique
-- Format: `**Source** — [Descriptive title](URL) — One-line summary of what you'll learn.`
+- Format: `**Source**: [Descriptive title](URL). One-line summary of what you'll learn.`
 - One-line summaries should be specific and actionable
 - Prioritize diversity: different companies, different perspectives, different types of content
 
@@ -80,12 +82,12 @@ tags:
 
 ## Essential Resources (3)
 
-1. **[Source]** — [Descriptive title](URL) — [One-line specific summary.]
-2. **[Source]** — [Descriptive title](URL) — [One-line specific summary.]
-3. **[Source]** — [Descriptive title](URL) — [One-line specific summary.]
+1. **[Source]**: [Descriptive title](URL). [One-line specific summary.]
+2. **[Source]**: [Descriptive title](URL). [One-line specific summary.]
+3. **[Source]**: [Descriptive title](URL). [One-line specific summary.]
 ```
 
-Note: Do NOT include a footer line — the pipeline will add it automatically.
+Note: Output only the body starting at the `#` heading. Do NOT include frontmatter, code fences, or a footer line. The pipeline adds those automatically.
 
 **Note:** The "View all updates" link now points to the dashboard with pre-populated date filters for the entire month. Replace `[YYYY-MM-last-day]` with the actual last day of the month (28/29/30/31).
 

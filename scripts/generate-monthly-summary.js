@@ -109,6 +109,12 @@ function extractItems(content) {
   return items;
 }
 
+function extractQuickHits(content) {
+  const section = content.match(/## Quick Hits\s*\n([\s\S]*?)(?=\n## |$)/);
+  if (!section) return [];
+  return section[1].split('\n').filter(l => /^\s*-\s+/.test(l)).map(l => l.replace(/^\s*-\s+/, '').trim());
+}
+
 function extractOneLineSummary(content) {
   // Support both new (## The Short Version) and old (## One-Line Summary) header names
   const summaryMatch = content.match(/## (?:The Short Version|One-Line Summary)\s*\n\s*\n([^\n]+(?:\n[^#][^\n]+)*)/);
@@ -117,7 +123,7 @@ function extractOneLineSummary(content) {
 
 function extractWeeklyPattern(content) {
   // Support both new (## The Thread) and old (## This Week's Pattern) header names
-  const patternMatch = content.match(/## (?:The Thread|This Week's Pattern)\s*\n\s*\n\*\*([^\n]+)\*\*\s*\n\s*\n([\s\S]+?)(?=\n---|\n##|$)/);
+  const patternMatch = content.match(/## (?:The Thread|This Week's Pattern)\s*\n\s*\n\*\*([^\n*]+)\*\*[ \t]*\n?\s*([\s\S]+?)(?=\n---|\n##|$)/);
   if (patternMatch) {
     return {
       title: patternMatch[1].trim(),
@@ -195,6 +201,7 @@ async function generateMonthlySummary(year, month) {
   const allItems = [];
   const weeklyPatterns = [];
   const oneLineSummaries = [];
+  const quickHits = [];
   
   for (const file of dailyFiles) {
     const content = readFileSafe(file.path);
@@ -216,6 +223,9 @@ async function generateMonthlySummary(year, month) {
     const items = extractItems(parsed.content);
     allItems.push(...items.map(item => ({ ...item, date: dateStr })));
     
+    // Extract quick hits
+    extractQuickHits(parsed.content).forEach(q => quickHits.push({ date: dateStr, text: q }));
+
     // Extract weekly patterns
     const weeklyPattern = extractWeeklyPattern(parsed.content);
     if (weeklyPattern) {
@@ -272,17 +282,48 @@ async function generateMonthlySummary(year, month) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     console.warn('⚠️  ANTHROPIC_API_KEY not set. Generating basic summary without AI synthesis.');
-    return generateBasicSummary(year, month, monthKey, monthTitle, dailyFiles, allItems, topResources, monthEnd);
+    return basicUnlessBetterExists(year, month, monthKey, monthTitle, dailyFiles, allItems, topResources, monthEnd);
   }
   
-  return generateAISummary(year, month, monthKey, monthTitle, dailyFiles, allItems, oneLineSummaries, weeklyPatterns, topResources, monthEnd, apiKey);
+  return generateAISummary(year, month, monthKey, monthTitle, dailyFiles, allItems, oneLineSummaries, weeklyPatterns, quickHits, topResources, monthEnd, apiKey);
 }
 
-async function generateAISummary(year, month, monthKey, monthTitle, dailyFiles, allItems, oneLineSummaries, weeklyPatterns, topResources, monthEnd, apiKey) {
+const MONTHLY_MODELS = ['claude-sonnet-5', 'claude-sonnet-5', 'claude-haiku-4-5-20251001'];
+const BASIC_MARKER = 'Focus areas included product changes, PM craft insights';
+
+// The template summary is only a last resort. Never let it overwrite a real write-up.
+function basicUnlessBetterExists(year, month, monthKey, monthTitle, dailyFiles, allItems, topResources, monthEnd) {
+  const outputFile = path.join(__dirname, '..', 'updates', 'monthly', `${monthKey}.md`);
+  if (fileExists(outputFile)) {
+    const existing = readFileSafe(outputFile);
+    if (existing && !existing.includes(BASIC_MARKER)) {
+      console.warn(`⚠️  Keeping existing monthly summary for ${monthKey} instead of replacing it with the basic template`);
+      return { file: outputFile, dailyCount: dailyFiles.length, itemCount: allItems.length, resourceCount: 3, kept: true };
+    }
+  }
+  return generateBasicSummary(year, month, monthKey, monthTitle, dailyFiles, allItems, topResources, monthEnd);
+}
+
+// Normalize model output into a clean body. We write the frontmatter ourselves.
+function cleanMonthlyBody(text, monthTitle) {
+  let t = String(text || '').trim();
+  t = t.replace(/^```(?:markdown|md)?[ \t]*\n/i, '').replace(/\n```\s*$/, '').trim();
+  t = t.replace(/^---\s*\n[\s\S]*?\n---\s*\n/, '').trim();
+  const h1 = t.search(/^# /m);
+  if (h1 > 0) t = t.slice(h1);
+  if (!/^# /.test(t)) t = `# ${monthTitle} Research Summary\n\n${t}`;
+  t = t.replace(/\n\*\d+ daily updates tracked[^\n]*\s*$/, '').trimEnd();
+  return t;
+}
+
+function isCompleteMonthlyBody(body) {
+  return /^## What Matters/m.test(body) && /^## Essential Resources/m.test(body) && body.length > 1200;
+}
+
+async function generateAISummary(year, month, monthKey, monthTitle, dailyFiles, allItems, oneLineSummaries, weeklyPatterns, quickHits, topResources, monthEnd, apiKey) {
   const monthlyPromptPath = path.join(__dirname, '..', '.prompts', 'monthly-summary.md');
   const monthlyPrompt = readFileSafe(monthlyPromptPath);
   
-  // Prepare context for AI
   const itemsContext = allItems.map(item => {
     return `### ${item.companyOrAuthor || 'Unknown'} - ${item.title}
 **Source:** ${item.source}
@@ -292,83 +333,71 @@ async function generateAISummary(year, month, monthKey, monthTitle, dailyFiles, 
   }).join('\n\n');
   
   const summariesContext = oneLineSummaries.map(s => `- ${s.date}: ${s.summary}`).join('\n');
-  const patternsContext = weeklyPatterns.map(p => `- ${p.date}: **${p.title}** - ${p.description}`).join('\n');
+  const patternsContext = weeklyPatterns.map(p => `- ${p.date}: **${p.title}** ${p.description}`).join('\n');
+  const quickHitsContext = quickHits.map(q => `- ${q.date}: ${q.text}`).join('\n');
   
-  const userPrompt = `Generate a monthly summary for ${monthTitle} following the format in the prompt.
+  const userPrompt = `Write the monthly summary for ${monthTitle}, following the format in the system prompt.
 
-# Daily Updates Context
+# Daily Updates Context (${dailyFiles.length} daily issues)
 
-## One-Line Summaries
+## The Short Version from each day
 ${summariesContext}
 
-## Weekly Patterns
-${patternsContext}
+## The Thread from each day
+${patternsContext || '(none)'}
 
-## All Items (${allItems.length} total)
+## Main stories (${allItems.length} total)
 ${itemsContext}
 
-## Top Resources to Include
-${topResources.map((r, i) => `${i + 1}. ${r.source} - ${r.title} (${r.url})`).join('\n')}
+## Quick hits
+${quickHitsContext || '(none)'}
 
-Generate the summary following the exact format in the prompt:
-- Opening paragraphs (2-3 sentences main theme, 1-2 sentences secondary)
-- What Matters section (3 bullets with bold headers and specific examples)
-- Essential Resources (3 items with format: **Source** — [Title](URL) — One-line summary)
+Pick the 3 Essential Resources yourself from the main stories above, choosing the most useful distinct sources from across the whole month, not just the latest days. Use only URLs that appear above. If a company appears on many days, count it as one story.
 
-Use specific examples, company names, and numbers. Write like a human, not corporate jargon.`;
+Output only the markdown body, starting with "# ${monthTitle} Research Summary". No frontmatter, no code fences, no footer.`;
 
   const anthropic = new Anthropic({ apiKey });
-  
-  try {
-    console.log('🤖 Generating monthly summary with AI...');
-    const message = await anthropic.messages.create({
-      model: 'claude-haiku-4-5-20251001',
-      max_tokens: 4000,
-      messages: [{ role: 'user', content: userPrompt }],
-      system: monthlyPrompt,
-    });
-    
-    let generatedContent = message.content[0].text;
+  const lastDay = monthEnd.getDate();
+  const outputFile = path.join(__dirname, '..', 'updates', 'monthly', `${monthKey}.md`);
 
-    // Validate that the model produced real frontmatter with required fields.
-    // If not, fall back to the basic summary rather than saving corrupt output.
-    const hasFrontmatter = /^---\s*\ntitle:/m.test(generatedContent) &&
-      /^date:/m.test(generatedContent);
-    if (!hasFrontmatter) {
-      console.warn('⚠️  AI output missing valid frontmatter — falling back to basic summary');
-      return generateBasicSummary(year, month, monthKey, monthTitle, dailyFiles, allItems, topResources, monthEnd);
+  for (const [attempt, model] of MONTHLY_MODELS.entries()) {
+    try {
+      console.log(`🤖 Generating monthly summary with AI (${model}, attempt ${attempt + 1})...`);
+      const message = await anthropic.messages.create({
+        model,
+        max_tokens: 4000,
+        messages: [{ role: 'user', content: userPrompt }],
+        system: monthlyPrompt,
+      });
+      const raw = (message.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
+      const body = cleanMonthlyBody(raw, monthTitle);
+      if (!isCompleteMonthlyBody(body)) {
+        console.warn(`⚠️  AI output incomplete (${body.length} chars), retrying`);
+        continue;
+      }
+      const footerText = `*${dailyFiles.length} daily updates tracked ${allItems.length} items this month. [View all ${monthTitle.split(' ')[0]} updates](/?from=${monthKey}-01&to=${monthKey}-${String(lastDay).padStart(2, '0')})*`;
+      const content = `---
+title: "${monthTitle} Research Summary"
+date: ${monthKey}-01
+tags:
+  - monthly-summary
+  - ai-pm-research
+---
+
+${body}
+
+${footerText}
+`;
+      writeFileSafe(outputFile, content);
+      console.log(`✅ Generated monthly summary: ${outputFile}`);
+      console.log(`📊 Tokens used: ${message.usage.input_tokens} input, ${message.usage.output_tokens} output\n`);
+      return { file: outputFile, dailyCount: dailyFiles.length, itemCount: allItems.length, resourceCount: 3 };
+    } catch (error) {
+      console.error(`❌ Error generating AI summary with ${model}:`, error.message);
     }
-
-    // Strip any preamble before the opening ---
-    const frontmatterIndex = generatedContent.indexOf('---');
-    if (frontmatterIndex > 0) {
-      generatedContent = generatedContent.substring(frontmatterIndex);
-    }
-
-    // Add footer with update count (strip any model-generated footer first to avoid duplicates)
-    const lastDay = monthEnd.getDate();
-    const footerText = `*${dailyFiles.length} daily updates tracked ${allItems.length} items this month. [View all ${monthTitle.split(' ')[0]} updates](/?from=${monthKey}-01&to=${monthKey}-${String(lastDay).padStart(2, '0')})*`;
-    // Remove any existing footer line (model may have templated its own)
-    generatedContent = generatedContent.replace(/\n\*\d+ daily updates tracked.*\n?$/m, '').trimEnd();
-    generatedContent += `\n\n${footerText}\n`;
-    
-    const outputFile = path.join(path.join(__dirname, '..', 'updates', 'monthly'), `${monthKey}.md`);
-    writeFileSafe(outputFile, generatedContent);
-    
-    console.log(`✅ Generated monthly summary: ${outputFile}`);
-    console.log(`📊 Tokens used: ${message.usage.input_tokens} input, ${message.usage.output_tokens} output\n`);
-    
-    return {
-      file: outputFile,
-      dailyCount: dailyFiles.length,
-      itemCount: allItems.length,
-      resourceCount: topResources.length,
-    };
-  } catch (error) {
-    console.error('❌ Error generating AI summary:', error.message);
-    console.log('Falling back to basic summary...\n');
-    return generateBasicSummary(year, month, monthKey, monthTitle, dailyFiles, allItems, topResources, monthEnd);
   }
+  console.log('Falling back to basic summary...\n');
+  return basicUnlessBetterExists(year, month, monthKey, monthTitle, dailyFiles, allItems, topResources, monthEnd);
 }
 
 function generateBasicSummary(year, month, monthKey, monthTitle, dailyFiles, allItems, topResources, monthEnd) {

@@ -352,10 +352,11 @@ async function main() {
   const prefs            = readFileSafe(path.join(projectRoot, 'context/prefs.md'));
   const openQuestions    = readFileSafe(path.join(projectRoot, 'context/open-questions.md'));
 
-  console.log('📖 Reading previous 14 days of updates for deduplication...');
+  console.log('📖 Reading nearby updates (14 days before, 3 after for backfills) for deduplication...');
   const seenUrls = new Set();
   let daysFound = 0;
-  for (let i = 1; i <= 14; i++) {
+  for (let i = -3; i <= 14; i++) {
+    if (i === 0) continue;
     const pastDate = new Date(today);
     pastDate.setDate(pastDate.getDate() - i);
     const pYear  = pastDate.getFullYear();

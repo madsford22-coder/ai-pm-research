@@ -6,9 +6,27 @@ on:
   # 6am PT = 2pm UTC (standard time) or 1pm UTC (daylight time)
   schedule:
     - cron: '0 14 * * *'  # 6am PT in standard time
+    # Backup run in case GitHub delays or drops the morning run.
+    # It does nothing if the day's issue already exists.
+    - cron: '0 21 * * *'  # 1pm PT in standard time
 
-  # Allow manual trigger for testing
+  # Allow manual trigger for testing and backfills
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Issue date to generate (YYYY-MM-DD). Leave blank for the scheduled day.'
+        required: false
+        default: ''
+      send_emails:
+        description: 'Send the Buttondown broadcast and notification email'
+        type: boolean
+        required: false
+        default: true
+
+# Never run two generations at once (the backup can overlap a delayed morning run)
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
 
 jobs:
   generate-update:
@@ -20,7 +38,30 @@ jobs:
         with:
           fetch-depth: 0  # Fetch full history for git operations
 
+      - name: Determine issue date
+        id: target
+        run: |
+          export TZ=America/Los_Angeles
+          if [ -n "${{ inputs.date }}" ]; then
+            TARGET_DATE="${{ inputs.date }}"
+          elif [ "$(date +%H)" -lt 6 ]; then
+            # GitHub sometimes starts the 6am run many hours late. A run that
+            # starts before 6am PT belongs to the previous day.
+            TARGET_DATE=$(date -d yesterday +%Y-%m-%d)
+          else
+            TARGET_DATE=$(date +%Y-%m-%d)
+          fi
+          echo "TARGET_DATE=$TARGET_DATE" >> $GITHUB_ENV
+          echo "Issue date: $TARGET_DATE"
+          if [ -f "updates/daily/${TARGET_DATE:0:4}/${TARGET_DATE}.md" ]; then
+            echo "Issue for $TARGET_DATE already exists, nothing to do."
+            echo "skip=true" >> $GITHUB_OUTPUT
+          else
+            echo "skip=false" >> $GITHUB_OUTPUT
+          fi
+
       - name: Setup Node.js
+        if: steps.target.outputs.skip != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -28,25 +69,27 @@ jobs:
           cache-dependency-path: tooling/package-lock.json
 
       - name: Install dependencies
+        if: steps.target.outputs.skip != 'true'
         run: |
           cd tooling
           npm ci
 
       - name: Install Chrome for Puppeteer
+        if: steps.target.outputs.skip != 'true'
         run: |
           cd tooling
           npx puppeteer browsers install chrome
 
       - name: Run data collection
         id: data-collection
+        if: steps.target.outputs.skip != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NOTIFICATION_EMAIL: ${{ secrets.NOTIFICATION_EMAIL }}
         run: |
-          # Get today's date in PT timezone
           export TZ=America/Los_Angeles
-          TODAY=$(date +%Y-%m-%d)
-          YEAR=$(date +%Y)
+          TODAY=$TARGET_DATE
+          YEAR=${TARGET_DATE:0:4}
 
           echo "Generating update for ${TODAY}"
 
@@ -90,11 +133,12 @@ jobs:
 
       - name: Commit and push update
         id: commit
+        if: steps.target.outputs.skip != 'true'
         run: |
           export TZ=America/Los_Angeles
-          TODAY=$(date +%Y-%m-%d)
-          YEAR=$(date +%Y)
-          MONTH=$(date +%m)
+          TODAY=$TARGET_DATE
+          YEAR=${TARGET_DATE:0:4}
+          MONTH=${TARGET_DATE:5:2}
           MONTH_KEY="${YEAR}-${MONTH}"
           echo "TODAY=$TODAY" >> $GITHUB_ENV
           echo "YEAR=$YEAR" >> $GITHUB_ENV
@@ -145,22 +189,20 @@ jobs:
 
       - name: Send Buttondown broadcast
         id: buttondown
-        if: success()
+        if: success() && steps.target.outputs.skip != 'true' && inputs.send_emails != false
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           SITE_URL: ${{ secrets.SITE_URL }}
         run: |
-          export TZ=America/Los_Angeles
-          TODAY=$(date +%Y-%m-%d)
+          TODAY=$TARGET_DATE
           node scripts/send-buttondown-broadcast.js --date=$TODAY || true
 
       - name: Generate email preview
-        if: always()
+        if: always() && steps.target.outputs.skip != 'true' && inputs.send_emails != false
         env:
           SITE_URL: ${{ secrets.SITE_URL }}
         run: |
-          export TZ=America/Los_Angeles
-          TODAY=$(date +%Y-%m-%d)
+          TODAY=$TARGET_DATE
           echo "TODAY=$TODAY" >> $GITHUB_ENV
           if [ "${{ job.status }}" = "success" ]; then
             STATUS_ARG="success"
@@ -180,7 +222,7 @@ jobs:
           echo "EMAIL_SUBJECT=$SUBJECT" >> $GITHUB_ENV
 
       - name: Send email notification on success
-        if: success()
+        if: success() && steps.target.outputs.skip != 'true' && inputs.send_emails != false
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com

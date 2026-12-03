@@ -20,8 +20,8 @@ fi
 export CHROME_CRASHPAD_HANDLER_PATH=""
 export GOOGLE_CHROME_CRASHPAD_HANDLER_PATH=""
 
-# Get today's date
-TODAY=$(date +%Y-%m-%d)
+# Issue date (TARGET_DATE lets the workflow file a late run under the right day)
+TODAY=${TARGET_DATE:-$(date +%Y-%m-%d)}
 OUTPUT_FILE="/tmp/daily-research-${TODAY}.txt"
 
 echo "=========================================="
@@ -72,8 +72,8 @@ echo "" >> "$OUTPUT_FILE"
 
 # Section 3: Research Prompt Reference
 echo "Adding research prompt reference..."
-CURRENT_YEAR=$(date +%Y)
-CURRENT_DATE=$(date +%Y-%m-%d)
+CURRENT_YEAR=${TODAY:0:4}
+CURRENT_DATE=${TODAY}
 CURRENT_DATETIME=$(date)
 
 cat >> "$OUTPUT_FILE" << EOF
@@ -132,7 +132,7 @@ if [ -z "$ANTHROPIC_API_KEY" ]; then
     echo ""
 else
     # Run orchestrator (synthesizer + QA + patch agents)
-    node "${SCRIPT_DIR}/orchestrate-daily-update.js"
+    node "${SCRIPT_DIR}/orchestrate-daily-update.js" --date "${TODAY}"
     SYNTHESIS_EXIT_CODE=$?
 fi
 
