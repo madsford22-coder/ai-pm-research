@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-03T15:19:33.643Z",
-  "issueCount": 2,
+  "updatedAt": "2026-12-03T16:22:38.629Z",
+  "issueCount": 3,
   "strategic": {
-    "source": "OpenAI",
-    "headline": "OpenAI rolls out dots agent to all ChatGPT Plus users",
-    "why": "Proactive agents move from pilot to default, raising the bar for what AI products must do.",
-    "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
-    "date": "2026-12-01",
-    "issueUrl": "/updates/daily/2026/2026-12-01"
+    "source": "Notion",
+    "headline": "Notion repositions itself as a context system for AI agents",
+    "why": "It signals productivity software is being redesigned for agents as primary users, not just people.",
+    "url": "https://www.notion.com/blog/the-next-era-of-notion",
+    "date": "2026-12-03",
+    "issueUrl": "/updates/daily/2026/2026-12-03"
   },
   "underrepresented": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres and Petra Wille talk clarity in product work",
-    "why": "Offers PMs a concrete lens for cutting through ambiguity in discovery conversations.",
+    "headline": "Teresa Torres and Petra Wille release new Clarity episode",
+    "why": "Gives PMs a direct look at discovery coaching from two leading voices in product practice.",
     "url": "https://www.producttalk.org/clarity-all-things-product-podcast-with-teresa-torres-petra-wille/",
     "date": "2026-12-01",
     "issueUrl": "/updates/daily/2026/2026-12-01"
   },
   "product": {
     "source": "Lenny Rachitsky",
-    "headline": "Lenny Rachitsky's framework for high-stakes exec updates",
-    "why": "Gives PMs a repeatable script for communicating clearly when stakes and scrutiny are high.",
+    "headline": "Lenny Rachitsky shares a framework for briefing executives",
+    "why": "Gives PMs a concrete script for high-stakes exec communication instead of vague advice.",
     "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
     "date": "2026-12-01",
     "issueUrl": "/updates/daily/2026/2026-12-01"
