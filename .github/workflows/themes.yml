@@ -1,0 +1,53 @@
+name: Regenerate Themes
+
+# Manual only. Tags any untagged daily memos with themes and rebuilds
+# updates/themes/summary.json. The daily run does this automatically for new memos.
+on:
+  workflow_dispatch:
+    inputs:
+      retag:
+        description: 'Re-tag every memo from scratch'
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: themes
+  cancel-in-progress: false
+
+jobs:
+  themes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: tooling/package-lock.json
+
+      - name: Install dependencies
+        run: cd tooling && npm ci
+
+      - name: Tag memos and build summary
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ "${{ inputs.retag }}" = "true" ]; then
+            node scripts/generate-themes.js --retag
+          else
+            node scripts/generate-themes.js
+          fi
+          test -f updates/themes/summary.json
+
+      - name: Commit and push
+        run: |
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+          git add updates/themes/
+          if git diff --staged --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Refresh year themes" -m "Workflow: themes.yml"
+          git pull --rebase origin main
+          git push origin main

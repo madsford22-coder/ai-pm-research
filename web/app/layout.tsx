@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
+import { getThemesSummary } from "@/lib/content/themes";
 import Search from "@/components/Search";
 import ThemeToggle from "@/components/ThemeToggle";
 import Footer from "@/components/Footer";
@@ -49,6 +50,13 @@ export const metadata: Metadata = {
   },
 };
 
+function sidebarThemes() {
+  const s = getThemesSummary();
+  if (!s) return null;
+  const themes = [...s.themes].sort((a, b) => b.count - a.count).slice(0, 8);
+  return { year: s.year, total: s.total, themes };
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -59,7 +67,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <div className="flex min-h-screen bg-[#faf8f5] dark:bg-[#18160f] overflow-x-hidden">
           <VisitBeacon />
-          <Sidebar />
+          <Sidebar themes={sidebarThemes()} />
           <main className="flex-1 lg:ml-64 min-w-0">
             <div className="sticky top-0 z-10 bg-[#faf8f5]/90 dark:bg-[#18160f]/90 backdrop-blur-xl border-b border-[#e7e3dd] dark:border-[#2e2b24] px-4 sm:px-6 lg:px-8 py-4 shadow-sm">
               <div className="flex items-center justify-between gap-4">

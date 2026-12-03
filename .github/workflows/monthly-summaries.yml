@@ -15,7 +15,7 @@ on:
         default: false
 
 concurrency:
-  group: daily-update
+  group: monthly-summaries
   cancel-in-progress: false
 
 jobs:

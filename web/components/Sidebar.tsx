@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ContentMetadata } from '@/lib/content/types';
 import SubscribeForm from './SubscribeForm';
+import MonthGrid from './MonthGrid';
+import ThemeBars, { type SidebarThemes } from './ThemeBars';
 
 interface TreeNode {
   name: string;
@@ -305,7 +307,7 @@ function renderTree(node: TreeNode, pathname: string, level: number = 0): React.
   );
 }
 
-export default function Sidebar() {
+export default function Sidebar({ themes }: { themes?: SidebarThemes | null }) {
   const pathname = usePathname();
   const [tree, setTree] = useState<TreeNode | null>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -394,7 +396,20 @@ export default function Sidebar() {
           </div>
           <nav className="overflow-y-auto max-h-[calc(100vh-14rem)]">
             {tree ? (
-              renderTree(tree, pathname)
+              <div className="space-y-6">
+                <MonthGrid
+                  pathname={pathname}
+                  months={Array.from(tree.children.entries())
+                    .filter(([k]) => /^\d{4}-\d{2}$/.test(k))
+                    .map(([k, n]) => ({ key: k, url: n.url }))}
+                />
+                {themes && themes.themes.length > 0 && <ThemeBars data={themes} />}
+                {Array.from(tree.children.keys()).some((k) => !/^\d{4}-\d{2}$/.test(k)) &&
+                  renderTree(
+                    { ...tree, children: new Map(Array.from(tree.children.entries()).filter(([k]) => !/^\d{4}-\d{2}$/.test(k))) },
+                    pathname
+                  )}
+              </div>
             ) : (
               <div className="space-y-2 overflow-hidden">
                 {[1, 2, 3, 4, 5].map((i) => (

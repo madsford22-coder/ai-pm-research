@@ -458,6 +458,15 @@ async function main() {
     console.warn(`⚠️  Could not update monthly highlights: ${e.message}`);
   }
 
+  // ── Year themes (sidebar + /themes) ──────────────────────────────────────
+  console.log('\n🏷️  Updating year themes...');
+  try {
+    const { generateThemes } = require('./generate-themes.js');
+    await generateThemes({ maxBatches: 3 });
+  } catch (e) {
+    console.warn(`⚠️  Could not update themes: ${e.message}`);
+  }
+
   console.log(`\n${'='.repeat(50)}`);
   console.log('Next Steps:');
   console.log(`${'='.repeat(50)}`);
