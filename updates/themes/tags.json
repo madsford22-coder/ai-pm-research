@@ -1,0 +1,1757 @@
+{
+ "version": 1,
+ "tags": {
+  "2025-12-27": [
+   "Agents",
+   "Enterprise",
+   "AI coding"
+  ],
+  "2025-12-28": [
+   "Strategy",
+   "PM careers"
+  ],
+  "2025-12-29": [
+   "AI coding",
+   "Prototyping",
+   "Strategy"
+  ],
+  "2025-12-30": [
+   "Agents",
+   "AI coding",
+   "Strategy"
+  ],
+  "2025-12-31": [
+   "Agents",
+   "Trust & safety",
+   "Pricing"
+  ],
+  "2026-01-01": [
+   "Agents",
+   "Strategy",
+   "Enterprise"
+  ],
+  "2026-01-02": [
+   "Voice",
+   "Strategy",
+   "UX & design"
+  ],
+  "2026-01-03": [
+   "UX & design",
+   "Strategy"
+  ],
+  "2026-01-04": [
+   "PM careers",
+   "Strategy"
+  ],
+  "2026-01-05": [
+   "Prototyping",
+   "Strategy"
+  ],
+  "2026-01-06": [
+   "Agents",
+   "Strategy"
+  ],
+  "2026-01-07": [
+   "AI coding",
+   "Prototyping"
+  ],
+  "2026-01-08": [
+   "Healthcare",
+   "Commerce",
+   "Strategy"
+  ],
+  "2026-01-09": [
+   "Agents",
+   "MCP & integrations"
+  ],
+  "2026-01-10": [
+   "Evals",
+   "Agents"
+  ],
+  "2026-01-11": [
+   "Evals",
+   "Enterprise"
+  ],
+  "2026-01-12": [
+   "Agents",
+   "Strategy",
+   "Multimodal"
+  ],
+  "2026-01-13": [
+   "Agents",
+   "Growth",
+   "Strategy"
+  ],
+  "2026-01-14": [
+   "Discovery",
+   "Agents",
+   "Search & browsers",
+   "Strategy"
+  ],
+  "2026-01-15": [
+   "Memory",
+   "Agents",
+   "MCP & integrations"
+  ],
+  "2026-01-16": [
+   "UX & design",
+   "Strategy"
+  ],
+  "2026-01-17": [
+   "Enterprise",
+   "Strategy"
+  ],
+  "2026-01-18": [
+   "AI coding",
+   "Prototyping",
+   "PM careers"
+  ],
+  "2026-01-19": [
+   "AI coding",
+   "Agents",
+   "Enterprise"
+  ],
+  "2026-01-20": [
+   "Agents",
+   "Growth",
+   "Evals"
+  ],
+  "2026-01-21": [
+   "Agents",
+   "AI coding",
+   "Prototyping"
+  ],
+  "2026-01-22": [
+   "Agents",
+   "AI coding",
+   "Trust & safety",
+   "Healthcare"
+  ],
+  "2026-01-23": [
+   "Agents",
+   "Evals"
+  ],
+  "2026-01-24": [
+   "Enterprise",
+   "MCP & integrations",
+   "Agents",
+   "Evals"
+  ],
+  "2026-01-25": [
+   "Growth",
+   "Agents",
+   "MCP & integrations"
+  ],
+  "2026-01-26": [
+   "Agents",
+   "Pricing",
+   "AI coding"
+  ],
+  "2026-01-27": [
+   "Agents",
+   "Open models",
+   "AI coding"
+  ],
+  "2026-01-28": [
+   "Agents",
+   "MCP & integrations",
+   "Evals",
+   "Enterprise"
+  ],
+  "2026-01-29": [
+   "Agents",
+   "AI coding",
+   "Memory",
+   "Prototyping"
+  ],
+  "2026-01-30": [
+   "Strategy",
+   "Agents",
+   "AI coding",
+   "Prototyping"
+  ],
+  "2026-01-31": [
+   "Agents",
+   "Commerce",
+   "AI coding"
+  ],
+  "2026-02-01": [
+   "PM careers",
+   "Agents",
+   "Commerce"
+  ],
+  "2026-02-02": [
+   "MCP & integrations",
+   "Discovery",
+   "Agents"
+  ],
+  "2026-02-03": [
+   "AI coding",
+   "Agents",
+   "PM careers"
+  ],
+  "2026-02-04": [
+   "Memory",
+   "Prototyping",
+   "AI coding"
+  ],
+  "2026-02-05": [
+   "Reasoning",
+   "Search & browsers",
+   "PM careers",
+   "Prototyping"
+  ],
+  "2026-02-06": [
+   "Agents",
+   "Enterprise",
+   "AI coding"
+  ],
+  "2026-02-07": [
+   "Model routing",
+   "UX & design",
+   "Agents",
+   "Enterprise"
+  ],
+  "2026-02-08": [
+   "AI coding",
+   "PM careers",
+   "Enterprise"
+  ],
+  "2026-02-09": [
+   "AI coding",
+   "Memory",
+   "Agents"
+  ],
+  "2026-02-10": [
+   "Discovery",
+   "Enterprise",
+   "AI coding",
+   "Search & browsers"
+  ],
+  "2026-02-11": [
+   "Agents",
+   "AI coding",
+   "Memory"
+  ],
+  "2026-02-12": [
+   "Agents",
+   "Enterprise",
+   "AI coding"
+  ],
+  "2026-02-13": [
+   "Agents",
+   "Evals",
+   "AI coding"
+  ],
+  "2026-02-14": [
+   "Agents",
+   "AI coding",
+   "Evals"
+  ],
+  "2026-02-15": [
+   "AI coding",
+   "Agents",
+   "Prototyping"
+  ],
+  "2026-02-16": [
+   "Agents",
+   "AI coding"
+  ],
+  "2026-02-17": [
+   "Trust & safety",
+   "Agents",
+   "AI coding"
+  ],
+  "2026-02-18": [
+   "Agents",
+   "Evals",
+   "Discovery"
+  ],
+  "2026-02-19": [
+   "Agents",
+   "Evals",
+   "Discovery"
+  ],
+  "2026-02-20": [
+   "Memory",
+   "Multimodal",
+   "Voice"
+  ],
+  "2026-02-21": [
+   "Memory",
+   "Multimodal",
+   "Agents",
+   "AI coding"
+  ],
+  "2026-02-22": [
+   "Enterprise",
+   "Strategy"
+  ],
+  "2026-02-23": [
+   "Memory",
+   "Agents",
+   "Evals",
+   "AI coding"
+  ],
+  "2026-02-24": [
+   "Agents",
+   "Memory",
+   "Trust & safety"
+  ],
+  "2026-02-28": [
+   "Voice",
+   "Pricing",
+   "Growth"
+  ],
+  "2026-03-04": [
+   "AI coding",
+   "MCP & integrations",
+   "Agents",
+   "PM careers"
+  ],
+  "2026-03-05": [
+   "Agents",
+   "MCP & integrations",
+   "Strategy",
+   "Reasoning"
+  ],
+  "2026-03-06": [
+   "AI coding",
+   "Pricing",
+   "Healthcare"
+  ],
+  "2026-03-07": [
+   "Agents",
+   "AI coding",
+   "Enterprise"
+  ],
+  "2026-03-08": [
+   "Agents",
+   "Evals",
+   "Enterprise"
+  ],
+  "2026-03-09": [
+   "Agents",
+   "AI coding",
+   "Trust & safety"
+  ],
+  "2026-03-10": [
+   "Agents",
+   "AI coding",
+   "Strategy"
+  ],
+  "2026-03-11": [
+   "Agents",
+   "Memory",
+   "Growth"
+  ],
+  "2026-03-12": [
+   "Agents",
+   "Enterprise",
+   "AI coding"
+  ],
+  "2026-03-14": [
+   "Agents",
+   "Enterprise",
+   "AI coding",
+   "Prototyping"
+  ],
+  "2026-03-18": [
+   "Agents",
+   "AI coding",
+   "Strategy"
+  ],
+  "2026-03-19": [
+   "Pricing",
+   "Agents",
+   "AI coding",
+   "Healthcare"
+  ],
+  "2026-03-20": [
+   "Agents",
+   "AI coding",
+   "Enterprise",
+   "Healthcare"
+  ],
+  "2026-03-21": [
+   "Agents",
+   "AI coding",
+   "Pricing",
+   "Voice"
+  ],
+  "2026-03-22": [
+   "AI coding",
+   "Pricing",
+   "Strategy"
+  ],
+  "2026-03-23": [
+   "Growth",
+   "Model routing",
+   "AI coding"
+  ],
+  "2026-03-24": [
+   "Agents",
+   "Enterprise",
+   "Trust & safety"
+  ],
+  "2026-03-25": [
+   "Enterprise",
+   "Commerce",
+   "PM careers"
+  ],
+  "2026-03-26": [
+   "PM careers",
+   "Trust & safety",
+   "Agents"
+  ],
+  "2026-03-27": [
+   "Pricing",
+   "Evals",
+   "Agents"
+  ],
+  "2026-03-28": [
+   "AI coding",
+   "Evals",
+   "Agents"
+  ],
+  "2026-03-29": [
+   "Reasoning",
+   "AI coding",
+   "Agents"
+  ],
+  "2026-03-30": [
+   "Agents",
+   "Pricing"
+  ],
+  "2026-03-31": [
+   "Agents",
+   "Enterprise"
+  ],
+  "2026-04-01": [
+   "AI coding",
+   "Inference costs",
+   "Model routing"
+  ],
+  "2026-04-02": [
+   "AI coding",
+   "Pricing",
+   "Prototyping"
+  ],
+  "2026-04-03": [
+   "Agents",
+   "AI coding",
+   "Pricing"
+  ],
+  "2026-04-04": [
+   "AI coding",
+   "UX & design",
+   "Agents"
+  ],
+  "2026-04-05": [
+   "Growth",
+   "Strategy",
+   "Trust & safety"
+  ],
+  "2026-04-06": [
+   "Agents",
+   "AI coding",
+   "Discovery"
+  ],
+  "2026-04-07": [
+   "Commerce",
+   "Model routing",
+   "AI coding",
+   "Enterprise"
+  ],
+  "2026-04-08": [
+   "Commerce",
+   "Strategy",
+   "AI coding"
+  ],
+  "2026-04-09": [
+   "Agents",
+   "Enterprise",
+   "Commerce",
+   "AI coding"
+  ],
+  "2026-04-10": [
+   "AI coding",
+   "Strategy",
+   "Commerce"
+  ],
+  "2026-04-11": [
+   "Prototyping",
+   "Commerce",
+   "Voice"
+  ],
+  "2026-04-12": [
+   "PM careers",
+   "Memory",
+   "AI coding",
+   "Agents"
+  ],
+  "2026-04-13": [
+   "Agents",
+   "Commerce",
+   "AI coding"
+  ],
+  "2026-04-14": [
+   "Agents",
+   "AI coding",
+   "PM careers"
+  ],
+  "2026-04-15": [
+   "Memory",
+   "Enterprise",
+   "UX & design"
+  ],
+  "2026-04-16": [
+   "AI coding",
+   "Agents",
+   "Voice",
+   "Reasoning"
+  ],
+  "2026-04-17": [
+   "Reasoning",
+   "Agents",
+   "AI coding",
+   "Strategy"
+  ],
+  "2026-04-18": [
+   "Reasoning",
+   "Agents",
+   "Enterprise"
+  ],
+  "2026-04-19": [
+   "PM careers",
+   "AI coding",
+   "Enterprise"
+  ],
+  "2026-04-20": [
+   "AI coding",
+   "Agents",
+   "Enterprise"
+  ],
+  "2026-04-21": [
+   "Enterprise",
+   "Pricing",
+   "PM careers",
+   "AI coding"
+  ],
+  "2026-04-22": [
+   "Pricing",
+   "AI coding",
+   "Trust & safety",
+   "UX & design"
+  ],
+  "2026-04-23": [
+   "PM careers",
+   "Agents",
+   "Enterprise"
+  ],
+  "2026-04-24": [
+   "Reasoning",
+   "Inference costs",
+   "Pricing"
+  ],
+  "2026-04-25": [
+   "AI coding",
+   "Agents",
+   "Growth"
+  ],
+  "2026-04-26": [
+   "Strategy",
+   "Commerce",
+   "PM careers"
+  ],
+  "2026-04-27": [
+   "Strategy",
+   "AI coding",
+   "Trust & safety"
+  ],
+  "2026-04-28": [
+   "Pricing",
+   "AI coding",
+   "Agents"
+  ],
+  "2026-04-29": [
+   "Agents",
+   "AI coding",
+   "Enterprise"
+  ],
+  "2026-04-30": [
+   "Commerce",
+   "AI coding",
+   "Trust & safety"
+  ],
+  "2026-05-01": [
+   "Trust & safety",
+   "Enterprise",
+   "AI coding"
+  ],
+  "2026-05-02": [
+   "Agents",
+   "Enterprise",
+   "Open models"
+  ],
+  "2026-05-03": [
+   "PM careers",
+   "Enterprise",
+   "AI coding",
+   "Trust & safety"
+  ],
+  "2026-05-04": [
+   "Prototyping",
+   "AI coding",
+   "Strategy"
+  ],
+  "2026-05-05": [
+   "Pricing",
+   "Enterprise",
+   "AI coding"
+  ],
+  "2026-05-06": [
+   "Enterprise",
+   "AI coding",
+   "Trust & safety"
+  ],
+  "2026-05-07": [
+   "AI coding",
+   "Agents",
+   "Evals"
+  ],
+  "2026-05-08": [
+   "AI coding",
+   "Agents",
+   "Pricing"
+  ],
+  "2026-05-09": [
+   "AI coding",
+   "Trust & safety",
+   "Agents"
+  ],
+  "2026-05-10": [
+   "PM careers",
+   "Pricing",
+   "Agents",
+   "AI coding"
+  ],
+  "2026-05-11": [
+   "AI coding",
+   "Enterprise",
+   "Strategy"
+  ],
+  "2026-05-12": [
+   "PM careers",
+   "Strategy",
+   "Growth"
+  ],
+  "2026-05-13": [
+   "Pricing",
+   "Prototyping",
+   "AI coding"
+  ],
+  "2026-05-14": [
+   "Agents",
+   "MCP & integrations",
+   "Prototyping"
+  ],
+  "2026-05-15": [
+   "Commerce",
+   "Prototyping",
+   "AI coding"
+  ],
+  "2026-05-16": [
+   "Agents",
+   "Inference costs",
+   "AI coding"
+  ],
+  "2026-05-17": [
+   "Agents",
+   "Commerce",
+   "PM careers",
+   "Growth"
+  ],
+  "2026-05-18": [
+   "AI coding",
+   "Evals",
+   "Agents"
+  ],
+  "2026-05-19": [
+   "AI coding",
+   "Agents",
+   "Pricing",
+   "Voice"
+  ],
+  "2026-05-20": [
+   "Agents",
+   "AI coding",
+   "MCP & integrations",
+   "Trust & safety"
+  ],
+  "2026-05-21": [
+   "Strategy",
+   "Agents",
+   "AI coding",
+   "Enterprise"
+  ],
+  "2026-05-22": [
+   "Agents",
+   "PM careers",
+   "Regulation",
+   "Healthcare"
+  ],
+  "2026-05-23": [
+   "PM careers",
+   "AI coding",
+   "Enterprise"
+  ],
+  "2026-05-24": [
+   "PM careers",
+   "Search & browsers",
+   "UX & design"
+  ],
+  "2026-05-25": [
+   "Agents",
+   "PM careers"
+  ],
+  "2026-05-26": [
+   "Trust & safety",
+   "Voice",
+   "Prototyping"
+  ],
+  "2026-05-27": [
+   "Agents",
+   "Commerce",
+   "MCP & integrations",
+   "Strategy"
+  ],
+  "2026-05-28": [
+   "Agents",
+   "Reasoning",
+   "AI coding"
+  ],
+  "2026-05-29": [
+   "Reasoning",
+   "Pricing",
+   "AI coding",
+   "Agents"
+  ],
+  "2026-05-30": [
+   "AI coding",
+   "Agents",
+   "Evals",
+   "Pricing"
+  ],
+  "2026-05-31": [
+   "Agents",
+   "Inference costs",
+   "Trust & safety",
+   "Evals"
+  ],
+  "2026-06-01": [
+   "Agents",
+   "Enterprise",
+   "MCP & integrations",
+   "Search & browsers"
+  ],
+  "2026-06-02": [
+   "Agents",
+   "AI coding",
+   "Evals",
+   "Trust & safety"
+  ],
+  "2026-06-03": [
+   "Inference costs",
+   "Enterprise",
+   "AI coding"
+  ],
+  "2026-06-04": [
+   "Memory",
+   "Pricing",
+   "PM careers"
+  ],
+  "2026-06-05": [
+   "Agents",
+   "AI coding",
+   "Inference costs"
+  ],
+  "2026-06-06": [
+   "Agents",
+   "AI coding",
+   "Growth"
+  ],
+  "2026-06-07": [
+   "Strategy",
+   "Inference costs",
+   "AI coding"
+  ],
+  "2026-06-08": [
+   "Agents",
+   "AI coding",
+   "Strategy"
+  ],
+  "2026-06-09": [
+   "Strategy",
+   "Growth",
+   "Voice"
+  ],
+  "2026-06-10": [
+   "Reasoning",
+   "Agents",
+   "Strategy"
+  ],
+  "2026-06-11": [
+   "Trust & safety",
+   "Agents",
+   "AI coding"
+  ],
+  "2026-06-12": [
+   "Agents",
+   "AI coding",
+   "Trust & safety"
+  ],
+  "2026-06-13": [
+   "Trust & safety",
+   "Regulation",
+   "Agents"
+  ],
+  "2026-06-14": [
+   "Strategy",
+   "Agents",
+   "MCP & integrations"
+  ],
+  "2026-06-15": [
+   "Evals",
+   "Agents",
+   "Trust & safety",
+   "MCP & integrations"
+  ],
+  "2026-06-16": [
+   "Agents",
+   "Enterprise",
+   "MCP & integrations",
+   "Evals"
+  ],
+  "2026-06-17": [
+   "Agents",
+   "Enterprise",
+   "Prototyping"
+  ],
+  "2026-06-18": [
+   "Pricing",
+   "Agents",
+   "AI coding",
+   "PM careers"
+  ],
+  "2026-06-19": [
+   "Agents",
+   "Pricing"
+  ],
+  "2026-06-20": [
+   "Agents",
+   "Pricing",
+   "Open models",
+   "Enterprise"
+  ],
+  "2026-06-21": [
+   "PM careers",
+   "Enterprise",
+   "Pricing",
+   "Growth"
+  ],
+  "2026-06-22": [
+   "Agents",
+   "Commerce",
+   "Trust & safety",
+   "AI coding"
+  ],
+  "2026-06-23": [
+   "PM careers",
+   "Discovery",
+   "Prototyping",
+   "Multimodal"
+  ],
+  "2026-06-24": [
+   "AI coding",
+   "Open models",
+   "Memory",
+   "MCP & integrations"
+  ],
+  "2026-06-25": [
+   "Agents",
+   "UX & design",
+   "Prototyping"
+  ],
+  "2026-06-26": [
+   "Agents",
+   "Evals",
+   "Enterprise",
+   "Trust & safety"
+  ],
+  "2026-06-27": [
+   "UX & design",
+   "Reasoning",
+   "Trust & safety",
+   "Inference costs"
+  ],
+  "2026-06-28": [
+   "AI coding",
+   "PM careers",
+   "Prototyping"
+  ],
+  "2026-06-29": [
+   "AI coding",
+   "Voice",
+   "Agents",
+   "PM careers"
+  ],
+  "2026-06-30": [
+   "PM careers",
+   "Strategy",
+   "Trust & safety"
+  ],
+  "2026-07-01": [
+   "Reasoning",
+   "MCP & integrations",
+   "Enterprise"
+  ],
+  "2026-07-02": [
+   "Trust & safety",
+   "Agents",
+   "MCP & integrations"
+  ],
+  "2026-07-03": [
+   "AI coding",
+   "Inference costs",
+   "Agents"
+  ],
+  "2026-07-04": [
+   "Regulation",
+   "Open models",
+   "Inference costs"
+  ],
+  "2026-07-05": [
+   "AI coding",
+   "UX & design",
+   "Strategy"
+  ],
+  "2026-07-06": [
+   "Agents",
+   "AI coding",
+   "Trust & safety"
+  ],
+  "2026-07-07": [
+   "Agents",
+   "AI coding",
+   "PM careers"
+  ],
+  "2026-07-08": [
+   "Agents",
+   "AI coding",
+   "Enterprise"
+  ],
+  "2026-07-09": [
+   "Pricing",
+   "PM careers",
+   "Voice",
+   "Inference costs"
+  ],
+  "2026-07-10": [
+   "Enterprise",
+   "AI coding",
+   "Evals"
+  ],
+  "2026-07-11": [
+   "AI coding",
+   "Prototyping",
+   "PM careers"
+  ],
+  "2026-07-12": [
+   "PM careers",
+   "Discovery",
+   "Search & browsers"
+  ],
+  "2026-07-13": [
+   "Strategy",
+   "Prototyping",
+   "PM careers"
+  ],
+  "2026-07-14": [
+   "Discovery",
+   "Enterprise",
+   "PM careers",
+   "Voice"
+  ],
+  "2026-07-15": [
+   "Agents",
+   "Trust & safety",
+   "Voice",
+   "Evals"
+  ],
+  "2026-07-16": [
+   "Agents",
+   "MCP & integrations",
+   "Trust & safety",
+   "Pricing"
+  ],
+  "2026-07-17": [
+   "Inference costs",
+   "Trust & safety",
+   "AI coding",
+   "Open models"
+  ],
+  "2026-07-18": [
+   "Open models",
+   "AI coding",
+   "Agents",
+   "Pricing"
+  ],
+  "2026-07-19": [
+   "PM careers",
+   "AI coding",
+   "Enterprise",
+   "Strategy"
+  ],
+  "2026-07-20": [
+   "Agents",
+   "Enterprise",
+   "Trust & safety",
+   "Prototyping"
+  ],
+  "2026-07-21": [
+   "AI coding",
+   "Agents",
+   "Enterprise",
+   "Inference costs"
+  ],
+  "2026-07-22": [
+   "Trust & safety",
+   "Agents",
+   "AI coding",
+   "MCP & integrations"
+  ],
+  "2026-07-23": [
+   "Model routing",
+   "Agents",
+   "Enterprise",
+   "Healthcare"
+  ],
+  "2026-07-24": [
+   "Evals",
+   "Healthcare",
+   "Trust & safety",
+   "Agents"
+  ],
+  "2026-07-25": [
+   "Agents",
+   "Reasoning",
+   "Model routing"
+  ],
+  "2026-07-26": [
+   "PM careers",
+   "Strategy",
+   "Reasoning"
+  ],
+  "2026-07-27": [
+   "Strategy",
+   "PM careers",
+   "Devices"
+  ],
+  "2026-07-28": [
+   "Pricing",
+   "AI coding",
+   "PM careers",
+   "Agents"
+  ],
+  "2026-07-29": [
+   "MCP & integrations",
+   "Trust & safety",
+   "Open models",
+   "Agents"
+  ],
+  "2026-07-30": [
+   "Inference costs",
+   "AI coding",
+   "Open models",
+   "Regulation"
+  ],
+  "2026-07-31": [
+   "Pricing",
+   "Inference costs",
+   "Agents",
+   "Trust & safety"
+  ],
+  "2026-08-01": [
+   "Agents",
+   "Pricing",
+   "Inference costs",
+   "MCP & integrations"
+  ],
+  "2026-08-02": [
+   "Agents",
+   "PM careers",
+   "Inference costs"
+  ],
+  "2026-08-03": [
+   "Agents",
+   "Enterprise",
+   "Strategy",
+   "Inference costs"
+  ],
+  "2026-08-04": [
+   "AI coding",
+   "Voice",
+   "MCP & integrations"
+  ],
+  "2026-08-05": [
+   "Agents",
+   "AI coding",
+   "Memory",
+   "Search & browsers"
+  ],
+  "2026-08-06": [
+   "Trust & safety",
+   "Agents",
+   "Voice"
+  ],
+  "2026-08-07": [
+   "Agents",
+   "Memory",
+   "Trust & safety"
+  ],
+  "2026-08-08": [
+   "Inference costs",
+   "Trust & safety",
+   "Agents"
+  ],
+  "2026-08-09": [
+   "AI coding",
+   "UX & design",
+   "Strategy"
+  ],
+  "2026-08-10": [
+   "PM careers",
+   "AI coding",
+   "Reasoning"
+  ],
+  "2026-08-11": [
+   "Open models",
+   "Multimodal",
+   "Pricing",
+   "Model routing"
+  ],
+  "2026-08-12": [
+   "Pricing",
+   "Model routing",
+   "Strategy"
+  ],
+  "2026-08-13": [
+   "Enterprise",
+   "Agents",
+   "Inference costs",
+   "Model routing"
+  ],
+  "2026-08-14": [
+   "AI coding",
+   "Inference costs",
+   "Agents"
+  ],
+  "2026-08-15": [
+   "Model routing",
+   "UX & design",
+   "Education"
+  ],
+  "2026-08-16": [
+   "AI coding",
+   "Inference costs",
+   "PM careers"
+  ],
+  "2026-08-17": [
+   "AI coding",
+   "Prototyping",
+   "Trust & safety",
+   "Pricing"
+  ],
+  "2026-08-18": [
+   "AI coding",
+   "Agents",
+   "Commerce",
+   "Trust & safety"
+  ],
+  "2026-08-19": [
+   "AI coding",
+   "Agents",
+   "Commerce",
+   "Pricing"
+  ],
+  "2026-08-20": [
+   "AI coding",
+   "Enterprise",
+   "Trust & safety",
+   "Search & browsers"
+  ],
+  "2026-08-21": [
+   "Pricing",
+   "Evals",
+   "Search & browsers",
+   "Agents"
+  ],
+  "2026-08-22": [
+   "Agents",
+   "Evals",
+   "Strategy",
+   "Voice"
+  ],
+  "2026-08-23": [
+   "MCP & integrations",
+   "AI coding",
+   "Evals",
+   "Trust & safety"
+  ],
+  "2026-08-24": [
+   "AI coding",
+   "Pricing",
+   "Growth"
+  ],
+  "2026-08-25": [
+   "AI coding",
+   "Agents",
+   "Enterprise",
+   "MCP & integrations"
+  ],
+  "2026-08-26": [
+   "Agents",
+   "Growth",
+   "AI coding",
+   "Pricing"
+  ],
+  "2026-08-27": [
+   "Agents",
+   "Model routing",
+   "AI coding",
+   "Inference costs"
+  ],
+  "2026-08-28": [
+   "Devices",
+   "Memory",
+   "Enterprise",
+   "Trust & safety"
+  ],
+  "2026-08-29": [
+   "Strategy",
+   "AI coding",
+   "Enterprise",
+   "Devices"
+  ],
+  "2026-08-30": [
+   "Agents",
+   "Strategy",
+   "Multimodal",
+   "Devices"
+  ],
+  "2026-08-31": [
+   "Agents",
+   "Memory",
+   "Pricing",
+   "Strategy"
+  ],
+  "2026-09-01": [
+   "Strategy",
+   "Enterprise",
+   "Healthcare",
+   "Pricing"
+  ],
+  "2026-09-02": [
+   "Evals",
+   "AI coding",
+   "Trust & safety"
+  ],
+  "2026-09-03": [
+   "AI coding",
+   "Evals",
+   "Enterprise",
+   "Strategy"
+  ],
+  "2026-09-04": [
+   "Reasoning",
+   "Memory",
+   "Model routing",
+   "Strategy"
+  ],
+  "2026-09-05": [
+   "Agents",
+   "Trust & safety",
+   "Memory",
+   "Reasoning"
+  ],
+  "2026-09-06": [
+   "Agents",
+   "AI coding",
+   "Strategy",
+   "Trust & safety"
+  ],
+  "2026-09-07": [
+   "Enterprise",
+   "Strategy",
+   "Growth"
+  ],
+  "2026-09-08": [
+   "Agents",
+   "Strategy",
+   "AI coding"
+  ],
+  "2026-09-09": [
+   "Prototyping",
+   "Agents",
+   "Enterprise",
+   "MCP & integrations"
+  ],
+  "2026-09-10": [
+   "Voice",
+   "Agents",
+   "Prototyping"
+  ],
+  "2026-09-11": [
+   "AI coding",
+   "Agents",
+   "Growth"
+  ],
+  "2026-09-12": [
+   "Trust & safety",
+   "Agents",
+   "Voice",
+   "Healthcare"
+  ],
+  "2026-09-13": [
+   "Trust & safety",
+   "Agents",
+   "Enterprise",
+   "Regulation"
+  ],
+  "2026-09-14": [
+   "Agents",
+   "Prototyping",
+   "Growth",
+   "Strategy"
+  ],
+  "2026-09-15": [
+   "Agents",
+   "Evals",
+   "UX & design",
+   "Trust & safety"
+  ],
+  "2026-09-16": [
+   "Agents",
+   "Trust & safety",
+   "MCP & integrations",
+   "Evals"
+  ],
+  "2026-09-17": [
+   "Prototyping",
+   "MCP & integrations",
+   "Evals"
+  ],
+  "2026-09-18": [
+   "Voice",
+   "MCP & integrations",
+   "Prototyping",
+   "Open models"
+  ],
+  "2026-09-19": [
+   "Trust & safety",
+   "Agents",
+   "Prototyping",
+   "PM careers"
+  ],
+  "2026-09-20": [
+   "Evals",
+   "Memory",
+   "PM careers",
+   "Agents"
+  ],
+  "2026-09-21": [
+   "AI coding",
+   "Discovery",
+   "Strategy",
+   "Enterprise"
+  ],
+  "2026-09-22": [
+   "Pricing",
+   "Inference costs",
+   "Evals",
+   "Strategy"
+  ],
+  "2026-09-23": [
+   "Pricing",
+   "Inference costs",
+   "Evals"
+  ],
+  "2026-09-24": [
+   "Evals",
+   "AI coding",
+   "Growth",
+   "Model routing"
+  ],
+  "2026-09-25": [
+   "UX & design",
+   "Agents",
+   "Evals",
+   "Enterprise"
+  ],
+  "2026-09-26": [
+   "PM careers",
+   "Evals",
+   "UX & design"
+  ],
+  "2026-09-27": [
+   "PM careers",
+   "AI coding",
+   "Agents",
+   "Trust & safety"
+  ],
+  "2026-09-28": [
+   "Voice",
+   "PM careers",
+   "Pricing",
+   "Inference costs"
+  ],
+  "2026-09-29": [
+   "Agents",
+   "Commerce",
+   "PM careers",
+   "Reasoning"
+  ],
+  "2026-09-30": [
+   "Agents",
+   "Reasoning",
+   "PM careers",
+   "Enterprise"
+  ],
+  "2026-10-03": [
+   "Memory",
+   "Discovery",
+   "Model routing",
+   "Agents"
+  ],
+  "2026-10-04": [
+   "Strategy",
+   "Memory",
+   "Agents",
+   "UX & design"
+  ],
+  "2026-10-05": [
+   "Pricing",
+   "Memory",
+   "Agents",
+   "Trust & safety"
+  ],
+  "2026-10-06": [
+   "Agents",
+   "Trust & safety",
+   "Reasoning",
+   "UX & design"
+  ],
+  "2026-10-07": [
+   "Reasoning",
+   "Pricing",
+   "Model routing",
+   "UX & design"
+  ],
+  "2026-10-08": [
+   "Agents",
+   "Commerce",
+   "Inference costs",
+   "Model routing"
+  ],
+  "2026-10-09": [
+   "Agents",
+   "Model routing",
+   "Enterprise",
+   "Discovery"
+  ],
+  "2026-10-10": [
+   "Agents",
+   "Model routing",
+   "Voice",
+   "Discovery"
+  ],
+  "2026-10-11": [
+   "Model routing",
+   "Inference costs",
+   "Agents",
+   "Strategy"
+  ],
+  "2026-10-12": [
+   "Agents",
+   "UX & design",
+   "Inference costs",
+   "Strategy"
+  ],
+  "2026-10-13": [
+   "Open models",
+   "Pricing",
+   "Evals",
+   "Agents"
+  ],
+  "2026-10-14": [
+   "Evals",
+   "Agents",
+   "Enterprise",
+   "MCP & integrations"
+  ],
+  "2026-10-15": [
+   "Agents",
+   "Pricing",
+   "Inference costs"
+  ],
+  "2026-10-16": [
+   "Open models",
+   "Trust & safety",
+   "AI coding"
+  ],
+  "2026-10-17": [
+   "Agents",
+   "Pricing",
+   "AI coding"
+  ],
+  "2026-10-18": [
+   "Pricing",
+   "Agents",
+   "MCP & integrations"
+  ],
+  "2026-10-19": [
+   "Pricing",
+   "Model routing",
+   "Strategy"
+  ],
+  "2026-10-20": [
+   "Pricing",
+   "Voice",
+   "Agents"
+  ],
+  "2026-10-21": [
+   "Pricing",
+   "Model routing",
+   "Strategy"
+  ],
+  "2026-10-22": [
+   "Agents",
+   "Model routing",
+   "Trust & safety"
+  ],
+  "2026-10-23": [
+   "Pricing",
+   "Model routing",
+   "Trust & safety"
+  ],
+  "2026-10-24": [
+   "Memory",
+   "Model routing",
+   "Agents"
+  ],
+  "2026-10-25": [
+   "Agents",
+   "Memory",
+   "Enterprise"
+  ],
+  "2026-10-26": [
+   "Agents",
+   "Pricing",
+   "Model routing"
+  ],
+  "2026-10-27": [
+   "Pricing",
+   "Model routing",
+   "Agents"
+  ],
+  "2026-10-28": [
+   "Agents",
+   "Evals",
+   "AI coding"
+  ],
+  "2026-10-29": [
+   "AI coding",
+   "Pricing",
+   "Agents"
+  ],
+  "2026-10-30": [
+   "Pricing",
+   "Model routing",
+   "Agents"
+  ],
+  "2026-10-31": [
+   "Model routing",
+   "Inference costs",
+   "Agents"
+  ],
+  "2026-11-01": [
+   "MCP & integrations",
+   "Agents",
+   "Trust & safety"
+  ],
+  "2026-11-02": [
+   "Pricing",
+   "Agents",
+   "PM careers"
+  ],
+  "2026-11-03": [
+   "Agents",
+   "Prototyping",
+   "PM careers"
+  ],
+  "2026-11-04": [
+   "Pricing",
+   "Inference costs",
+   "AI coding"
+  ],
+  "2026-11-05": [
+   "Agents",
+   "Strategy",
+   "Growth"
+  ],
+  "2026-11-06": [
+   "Agents",
+   "Voice",
+   "Memory",
+   "PM careers"
+  ],
+  "2026-11-07": [
+   "Agents",
+   "AI coding",
+   "Voice"
+  ],
+  "2026-11-08": [
+   "Pricing",
+   "AI coding",
+   "Agents"
+  ],
+  "2026-11-09": [
+   "Reasoning",
+   "Agents",
+   "Enterprise",
+   "Model routing"
+  ],
+  "2026-11-10": [
+   "Reasoning",
+   "Agents",
+   "Enterprise",
+   "PM careers"
+  ],
+  "2026-11-11": [
+   "Agents",
+   "Strategy",
+   "Trust & safety",
+   "Reasoning"
+  ],
+  "2026-11-12": [
+   "Inference costs",
+   "Evals",
+   "Model routing"
+  ],
+  "2026-11-13": [
+   "Commerce",
+   "Trust & safety",
+   "MCP & integrations",
+   "Strategy"
+  ],
+  "2026-11-14": [
+   "Commerce",
+   "Agents",
+   "Trust & safety",
+   "Healthcare"
+  ],
+  "2026-11-15": [
+   "Agents",
+   "Strategy",
+   "Growth",
+   "Discovery"
+  ],
+  "2026-11-16": [
+   "Agents",
+   "Strategy",
+   "Model routing",
+   "MCP & integrations"
+  ],
+  "2026-11-17": [
+   "Agents",
+   "Strategy",
+   "Pricing",
+   "Evals"
+  ],
+  "2026-11-18": [
+   "Reasoning",
+   "AI coding",
+   "Agents",
+   "Strategy"
+  ],
+  "2026-11-19": [
+   "Agents",
+   "MCP & integrations",
+   "Voice",
+   "AI coding"
+  ],
+  "2026-11-21": [
+   "Agents",
+   "Commerce",
+   "AI coding"
+  ],
+  "2026-11-22": [
+   "Commerce",
+   "Agents",
+   "Pricing"
+  ],
+  "2026-11-23": [
+   "Agents",
+   "Strategy",
+   "Evals"
+  ],
+  "2026-11-24": [
+   "Trust & safety",
+   "Voice",
+   "Devices"
+  ],
+  "2026-11-25": [
+   "Evals",
+   "Reasoning",
+   "Growth"
+  ],
+  "2026-11-26": [
+   "Enterprise",
+   "Growth",
+   "Strategy"
+  ],
+  "2026-11-27": [
+   "Agents",
+   "Evals",
+   "Model routing"
+  ],
+  "2026-11-28": [
+   "Agents",
+   "Growth",
+   "Inference costs"
+  ],
+  "2026-11-29": [
+   "AI coding",
+   "Voice",
+   "Pricing"
+  ],
+  "2026-11-30": [
+   "Agents",
+   "Evals",
+   "AI coding",
+   "Open models"
+  ],
+  "2026-12-01": [
+   "Agents",
+   "Model routing",
+   "Inference costs",
+   "Open models"
+  ],
+  "2026-12-02": [
+   "Enterprise",
+   "Memory",
+   "Strategy"
+  ]
+ }
+}
