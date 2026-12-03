@@ -114,13 +114,15 @@ Rules:
 - Return each pick's candidate index. Do not invent URLs.
 - "headline": a fresh, specific headline, at most 70 characters. Name the person or company.
 - "why": one sentence, at most 140 characters, on why it matters for a PM.
-- "source": the person or company name, short.
+- "source": the person or company name, short. For the "underrepresented" slot, use the person's name, not their company.
+- Never mention anyone's gender, race, or identity in the headline or why. Say what they built or argued.
+- Headlines in sentence case, like a news headline, not Title Case.
 - Write plainly. Never use em dashes. No hype words.
 
 Candidates:
 ${list}
 
-Reply with only JSON, no code fences:
+Do not explain your choices. Reply with only the JSON object, no code fences and no other text:
 {"strategic":{"index":0,"source":"","headline":"","why":""},"underrepresented":{"index":0,"source":"","headline":"","why":""} or null,"product":{"index":0,"source":"","headline":"","why":""}}`;
 }
 
@@ -179,11 +181,17 @@ async function generateMonthlyHighlights(year, month) {
       console.log(`✨ Picking ${monthKey} highlights from ${candidates.length} candidates (${model}, attempt ${attempt + 1})...`);
       const message = await anthropic.messages.create({
         model,
-        max_tokens: 1200,
+        max_tokens: 4000,
         messages: [{ role: 'user', content: prompt }],
       });
       const text = (message.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
-      const picks = parsePicks(text, candidates);
+      let picks;
+      try {
+        picks = parsePicks(text, candidates);
+      } catch (err) {
+        console.warn(`   stop_reason=${message.stop_reason}, reply starts: ${JSON.stringify(text.slice(0, 200))}`);
+        throw err;
+      }
       ensureDirectoryExists(outDir);
       writeFileSafe(outFile, JSON.stringify({
         month: monthKey,
