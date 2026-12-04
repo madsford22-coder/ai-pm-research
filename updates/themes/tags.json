@@ -1758,6 +1758,12 @@
    "Search & browsers",
    "Commerce",
    "Strategy"
+  ],
+  "2026-12-04": [
+   "Agents",
+   "Evals",
+   "Model routing",
+   "Trust & safety"
   ]
  }
 }
