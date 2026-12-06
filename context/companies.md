@@ -513,6 +513,25 @@ This file defines which companies and products matter for product management–f
 
 ---
 
+## Serval
+**Category:** Enterprise software
+**Why we track them:** The clearest test of whether AI-native startups can replace incumbent enterprise software, not just sit on top of it. Serval is going straight at ServiceNow for IT and employee service management. Its Catalyst agent turns plain-language requests into deterministic, governed code workflows, which is a different bet from letting agents act freely. $150M Series C at $3B led by Sequoia (Oct 2026), its third round in 12 months, plus a 100+ person automation-engineer services arm that says a lot about what enterprise AI adoption still takes.
+**What to watch for:**
+- Catalyst, Journeys and Flow launches: how far "describe it and the agent builds it" gets beyond IT into HR, finance, security and legal
+- Governance choices: approvals, access controls, simulations and testing before automations run
+- Go-to-market moves: self-serve and credit-card buying for Flow vs. enterprise rip-and-replace deals
+- ServiceNow displacement evidence: named migrations, time to switch, what customers move first
+- Pricing and packaging, especially any shift from seats to outcomes or automations
+- The services arm: whether forward-deployed automation engineers become a model others copy
+**Ignore unless:**
+- SEO listicles and "best tools" comparison posts on their blog
+- Hiring and culture posts with no product signal
+- Funding coverage that repeats the Series C without new detail
+**Primary sources:**
+- https://docs.serval.com/sections/release-notes
+
+---
+
 ## Salesforce
 **Category:** Enterprise software
 **Why we track them:** Agentforce is the most aggressive enterprise AI agent push from a major incumbent. Their approach to embedding AI agents into CRM workflows — and how enterprise buyers respond — is a live case study in what it takes to sell AI autonomy to large organizations.

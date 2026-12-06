@@ -307,6 +307,28 @@ async function scrapeChangelog(page, changelogUrl, options = {}) {
         }
       }
       
+      // Index pages (e.g. Mintlify release notes) that only list links titled
+      // with a date, each pointing to its own release page
+      if (results.length === 0) {
+        const seen = new Set();
+        const fullDate = /^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}$/i;
+        for (const a of document.querySelectorAll('a[href]')) {
+          const text = (a.textContent || '').trim();
+          if (!fullDate.test(text) || a.origin !== window.location.origin) continue;
+          if (a.href.split('#')[0] === window.location.href.split('#')[0] || seen.has(a.href)) continue;
+          const entryDate = new Date(text);
+          if (isNaN(entryDate) || entryDate < cutoffDate) continue;
+          seen.add(a.href);
+          results.push({
+            title: `${document.title.split('|')[0].split(' - ')[0].trim()}: ${text}`,
+            link: a.href,
+            published: entryDate.toISOString(),
+            description: '',
+            needsDetail: true,
+          });
+        }
+      }
+
       // If no date-based entries found, try to get first few entries
       if (results.length === 0) {
         const firstEntries = document.querySelectorAll('article, .changelog-entry, .release, [class*="changelog"]');
@@ -329,7 +351,26 @@ async function scrapeChangelog(page, changelogUrl, options = {}) {
       
       return results.slice(0, 10); // Limit to 10
     }, daysBack);
-    
+
+    // Fill in summaries for dated index links from each page's meta description
+    for (const entry of entries) {
+      if (!entry.needsDetail) continue;
+      delete entry.needsDetail;
+      try {
+        const res = await fetch(entry.link, { signal: AbortSignal.timeout(10000) });
+        const html = await res.text();
+        const meta = html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/i)
+          || html.match(/<meta[^>]+content="([^"]*)"[^>]+name="description"/i);
+        if (meta) {
+          entry.description = meta[1]
+            .replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&')
+            .substring(0, 300);
+        }
+      } catch (e) {
+        // Keep the entry without a summary
+      }
+    }
+
     return entries;
   } catch (error) {
     console.error(`  ✗ Error scraping changelog ${changelogUrl}: ${error.message}`);
