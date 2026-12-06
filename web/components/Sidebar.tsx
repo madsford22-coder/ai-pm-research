@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -8,6 +8,7 @@ import { ContentMetadata } from '@/lib/content/types';
 import SubscribeForm from './SubscribeForm';
 import MonthGrid from './MonthGrid';
 import ThemeBars, { type SidebarThemes } from './ThemeBars';
+import { useNav } from './NavContext';
 
 interface TreeNode {
   name: string;
@@ -307,157 +308,175 @@ function renderTree(node: TreeNode, pathname: string, level: number = 0): React.
   );
 }
 
+const quiet =
+  'text-xs text-[#78716c] dark:text-[#a8a29e] hover:text-[#5a7a3a] dark:hover:text-[#8db870] transition-colors';
+
+function latestMemoUrl(data: ContentMetadata[]): string | null {
+  const daily = data
+    .filter((d) => /^updates\/daily\/\d{4}\/\d{4}-\d{2}-\d{2}\.md$/.test(d.path))
+    .sort((a, b) => b.path.localeCompare(a.path));
+  return daily[0]?.url ?? null;
+}
+
 export default function Sidebar({ themes }: { themes?: SidebarThemes | null }) {
   const pathname = usePathname();
   const [tree, setTree] = useState<TreeNode | null>(null);
-  const [isOpen, setIsOpen] = useState(false);
+  const [latestUrl, setLatestUrl] = useState<string | null>(null);
+  const { open: isOpen, setOpen: setIsOpen } = useNav();
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    // Load metadata on client side
     fetch('/api/content/metadata')
       .then((res) => res.json())
       .then((data: ContentMetadata[]) => {
-        const builtTree = buildTree(data);
-        setTree(builtTree);
+        setTree(buildTree(data));
+        setLatestUrl(latestMemoUrl(data));
       })
       .catch((err) => {
         console.error('Failed to load content metadata:', err);
       });
   }, []);
 
-  // Close sidebar on mobile when pathname changes
+  // Close on navigation
   useEffect(() => {
     setIsOpen(false);
-  }, [pathname]);
+  }, [pathname, setIsOpen]);
+
+  // While open on mobile: lock the page behind, close on Escape, focus the close button
+  useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setIsOpen(false);
+    window.addEventListener('keydown', onKey);
+    closeRef.current?.focus();
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen, setIsOpen]);
+
+  const isMonthKey = (k: string) => /^\d{4}-\d{2}$/.test(k);
+  const topLinks = [
+    { label: 'Home', href: '/', active: pathname === '/' },
+    ...(latestUrl ? [{ label: "Today's memo", href: latestUrl, active: pathname === latestUrl }] : []),
+    { label: 'Archive', href: '/archive', active: pathname === '/archive' },
+  ];
 
   return (
     <>
-      {/* Mobile menu button - improved touch target */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="lg:hidden fixed top-4 left-4 z-20 p-3 bg-[#faf8f5] dark:bg-[#1e1c16] border border-[#e7e3dd] dark:border-[#2e2b24] rounded-lg shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all text-[#44403c] dark:text-[#c8c4bc]"
-        aria-label="Toggle menu"
-        style={{ minWidth: '44px', minHeight: '44px' }}
-      >
-        <svg
-          className="w-5 h-5"
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          {isOpen ? (
-            <path d="M6 18L18 6M6 6l12 12" />
-          ) : (
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          )}
-        </svg>
-      </button>
-
-      {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 h-full w-64 bg-[#faf8f5] dark:bg-[#18160f] border-r border-[#e7e3dd] dark:border-[#2e2b24] z-10 transform transition-transform duration-300 ease-in-out ${
+        id="site-menu"
+        aria-label="Site menu"
+        className={`fixed left-0 top-0 h-[100dvh] w-72 max-w-[85vw] lg:w-64 bg-[#faf8f5] dark:bg-[#18160f] border-r border-[#e7e3dd] dark:border-[#2e2b24] z-40 lg:z-10 transform transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } lg:translate-x-0 shadow-xl lg:shadow-none`}
       >
-        <div className="p-6">
-          <div className="flex items-start justify-between mb-8">
-            <Link href="/" className="block group">
-              <div className="flex items-center gap-3 mb-1">
-                <div className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-[#c8d8b8] dark:ring-[#4a6830] shrink-0">
-                  <Image
-                    src="/madison.jpeg"
-                    alt="Madison"
-                    width={32}
-                    height={32}
-                    className="w-full h-full object-cover object-top"
-                  />
+        {/* One scroll area for the whole menu. On desktop the footer stays pinned to the bottom. */}
+        <div
+          className="h-full overflow-y-auto overscroll-contain flex flex-col"
+          onClick={(e) => {
+            // Close after tapping any link, even one to the current page
+            if ((e.target as HTMLElement).closest('a')) setIsOpen(false);
+          }}
+        >
+          <div className="px-6 pt-5 lg:pt-6 pb-4">
+            <div className="flex items-start justify-between gap-2 mb-5 lg:mb-6">
+              <Link href="/" className="block group min-w-0">
+                <div className="flex items-center gap-3 mb-1">
+                  <div className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-[#c8d8b8] dark:ring-[#4a6830] shrink-0">
+                    <Image
+                      src="/madison.jpeg"
+                      alt=""
+                      width={32}
+                      height={32}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <span className="text-sm font-semibold text-[#1c1917] dark:text-[#f5f0ea] group-hover:text-[#5a7a3a] dark:group-hover:text-[#8db870] transition-colors">
+                    Madison&apos;s Morning Memo
+                  </span>
                 </div>
-                <span className="text-sm font-semibold text-[#1c1917] dark:text-[#f5f0ea] group-hover:text-[#5a7a3a] dark:group-hover:text-[#8db870] transition-colors">
-                  Madison&apos;s Morning Memo
-                </span>
-              </div>
-              <p className="text-xs text-[#78716c] dark:text-[#a8a29e] pl-11">
-                Daily AI PM signals
-              </p>
-            </Link>
-            {/* Close button for mobile inside sidebar */}
-            <button
-              onClick={() => setIsOpen(false)}
-              className="lg:hidden p-2 hover:bg-[#f0ede8] dark:hover:bg-[#2e2b24] rounded-lg transition-colors"
-              aria-label="Close menu"
-            >
-              <svg className="w-5 h-5 text-[#78716c] dark:text-[#a8a29e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+                <p className="text-xs text-[#78716c] dark:text-[#a8a29e] pl-11">Daily AI PM signals</p>
+              </Link>
+              <button
+                ref={closeRef}
+                onClick={() => setIsOpen(false)}
+                className="lg:hidden -mr-2 -mt-1 w-10 h-10 shrink-0 flex items-center justify-center hover:bg-[#f0ede8] dark:hover:bg-[#2e2b24] rounded-lg transition-colors"
+                aria-label="Close menu"
+              >
+                <svg className="w-5 h-5 text-[#78716c] dark:text-[#a8a29e]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <ul className="space-y-0.5 mb-6">
+              {topLinks.map((l) => (
+                <li key={l.label}>
+                  <Link
+                    href={l.href}
+                    aria-current={l.active ? 'page' : undefined}
+                    className={`flex items-center min-h-[40px] lg:min-h-[34px] px-3 rounded-md text-sm font-medium transition-colors ${
+                      l.active
+                        ? 'bg-[#eef4e8] dark:bg-[#1e2d16] text-[#4a6830] dark:text-[#8db870]'
+                        : 'text-[#44403c] dark:text-[#c8c4bc] hover:bg-[#f0ede8] dark:hover:bg-[#2e2b24] hover:text-[#1c1917] dark:hover:text-[#f5f0ea]'
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <nav aria-label="Monthly recaps and themes">
+              {tree ? (
+                <div className="space-y-6">
+                  <MonthGrid
+                    pathname={pathname}
+                    months={Array.from(tree.children.entries())
+                      .filter(([k]) => isMonthKey(k))
+                      .map(([k, n]) => ({ key: k, url: n.url }))}
+                  />
+                  {themes && themes.themes.length > 0 && <ThemeBars data={themes} />}
+                  {Array.from(tree.children.keys()).some((k) => !isMonthKey(k)) &&
+                    renderTree(
+                      { ...tree, children: new Map(Array.from(tree.children.entries()).filter(([k]) => !isMonthKey(k))) },
+                      pathname
+                    )}
+                </div>
+              ) : (
+                <div className="space-y-2 overflow-hidden">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <div key={i} className="h-8 animate-shimmer rounded"></div>
+                  ))}
+                </div>
+              )}
+            </nav>
           </div>
-          <nav className="overflow-y-auto max-h-[calc(100vh-14rem)]">
-            {tree ? (
-              <div className="space-y-6">
-                <MonthGrid
-                  pathname={pathname}
-                  months={Array.from(tree.children.entries())
-                    .filter(([k]) => /^\d{4}-\d{2}$/.test(k))
-                    .map(([k, n]) => ({ key: k, url: n.url }))}
-                />
-                {themes && themes.themes.length > 0 && <ThemeBars data={themes} />}
-                {Array.from(tree.children.keys()).some((k) => !/^\d{4}-\d{2}$/.test(k)) &&
-                  renderTree(
-                    { ...tree, children: new Map(Array.from(tree.children.entries()).filter(([k]) => !/^\d{4}-\d{2}$/.test(k))) },
-                    pathname
-                  )}
-              </div>
-            ) : (
-              <div className="space-y-2 overflow-hidden">
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <div key={i} className="h-8 animate-shimmer rounded"></div>
-                ))}
-              </div>
-            )}
-          </nav>
-          <div className="absolute bottom-0 left-0 right-0 px-6 py-4 border-t border-[#e7e3dd] dark:border-[#2e2b24] bg-[#faf8f5] dark:bg-[#18160f]">
+
+          <div className="mt-auto lg:sticky lg:bottom-0 px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#e7e3dd] dark:border-[#2e2b24] bg-[#faf8f5] dark:bg-[#18160f]">
             <div className="mb-2">
               <SubscribeForm />
             </div>
-            <div className="mb-3">
-              <div className="flex items-center gap-3">
-                <a
-                  href="/archive"
-                  className="text-xs text-[#78716c] dark:text-[#a8a29e] hover:text-[#5a7a3a] dark:hover:text-[#8db870] transition-colors"
-                >
-                  Archive
-                </a>
-                <a
-                  href="/feedback"
-                  className="text-xs text-[#78716c] dark:text-[#a8a29e] hover:text-[#5a7a3a] dark:hover:text-[#8db870] transition-colors"
-                >
-                  Feedback
-                </a>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <a
-                href="mailto:hello@madisoncford.com"
-                className="flex items-center gap-1.5 text-xs text-[#78716c] dark:text-[#a8a29e] hover:text-[#5a7a3a] dark:hover:text-[#8db870] transition-colors"
-                title="Email Madison"
-              >
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a href="/feedback" className={`${quiet} py-1`}>
+                Feedback
+              </a>
+              <a href="mailto:hello@madisoncford.com" className={`flex items-center gap-1.5 py-1 ${quiet}`} title="Email Madison">
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
                 Say hello
               </a>
-              <span className="text-[#e7e3dd] dark:text-[#2e2b24]">·</span>
               <a
                 href="https://www.linkedin.com/in/madison-ford-31897872/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-xs text-[#78716c] dark:text-[#a8a29e] hover:text-[#5a7a3a] dark:hover:text-[#8db870] transition-colors"
+                className={`flex items-center gap-1.5 py-1 ${quiet}`}
               >
-                <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                 </svg>
                 LinkedIn
               </a>
@@ -466,14 +485,14 @@ export default function Sidebar({ themes }: { themes?: SidebarThemes | null }) {
         </div>
       </aside>
 
-      {/* Overlay for mobile */}
+      {/* Tap outside to close */}
       {isOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-black bg-opacity-50 dark:bg-opacity-70 z-0"
+          className="lg:hidden fixed inset-0 bg-black/50 dark:bg-black/70 z-30"
           onClick={() => setIsOpen(false)}
+          aria-hidden="true"
         />
       )}
     </>
   );
 }
-

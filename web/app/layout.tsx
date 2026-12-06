@@ -8,6 +8,7 @@ import Search from "@/components/Search";
 import ThemeToggle from "@/components/ThemeToggle";
 import Footer from "@/components/Footer";
 import VisitBeacon from "@/components/VisitBeacon";
+import { NavProvider, MenuButton } from "@/components/NavContext";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -65,18 +66,22 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
-        <div className="flex min-h-screen bg-[#faf8f5] dark:bg-[#18160f] overflow-x-hidden">
+        <NavProvider>
+        {/* overflow-x: clip (not hidden) so the sticky top bar keeps working */}
+        <div className="flex min-h-screen bg-[#faf8f5] dark:bg-[#18160f] [overflow-x:clip]">
           <VisitBeacon />
           <Sidebar themes={sidebarThemes()} />
           <main className="flex-1 lg:ml-64 min-w-0">
-            <div className="sticky top-0 z-10 bg-[#faf8f5]/90 dark:bg-[#18160f]/90 backdrop-blur-xl border-b border-[#e7e3dd] dark:border-[#2e2b24] px-4 sm:px-6 lg:px-8 py-4 shadow-sm">
-              <div className="flex items-center justify-between gap-4">
+            <div className="sticky top-0 z-20 bg-[#faf8f5]/90 dark:bg-[#18160f]/90 backdrop-blur-xl border-b border-[#e7e3dd] dark:border-[#2e2b24] px-4 sm:px-6 lg:px-8 py-3 lg:py-4 shadow-sm">
+              <div className="flex items-center justify-between gap-2 sm:gap-4">
+                <MenuButton />
                 <Link
                   href="/"
-                  className="lg:hidden flex-shrink-0 p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+                  className="lg:hidden flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-lg text-[#57534e] dark:text-[#a8a29e] hover:bg-[#f0ede8] dark:hover:bg-[#2e2b24] hover:text-[#1c1917] dark:hover:text-[#f5f0ea] transition-colors"
                   aria-label="Home"
+                  title="Home"
                 >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                   </svg>
                 </Link>
@@ -92,6 +97,7 @@ export default function RootLayout({
             <Footer />
           </main>
         </div>
+        </NavProvider>
       </body>
     </html>
   );
