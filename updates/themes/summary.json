@@ -1,7 +1,7 @@
 {
  "year": 2026,
- "total": 327,
- "updatedAt": "2026-12-06T21:46:02.551Z",
+ "total": 328,
+ "updatedAt": "2026-12-08T01:46:16.774Z",
  "months": [
   "Jan",
   "Feb",
@@ -28,13 +28,13 @@
   30,
   29,
   29,
-  6
+  7
  ],
  "themes": [
   {
    "name": "Agents",
-   "count": 215,
-   "share": 0.657,
+   "count": 216,
+   "share": 0.659,
    "monthly": [
     0.677,
     0.72,
@@ -47,15 +47,15 @@
     0.567,
     0.828,
     0.759,
-    0.667
+    0.714
    ],
    "peak": "Mar",
    "peakShare": 0.833
   },
   {
    "name": "AI coding",
-   "count": 148,
-   "share": 0.453,
+   "count": 149,
+   "share": 0.454,
    "monthly": [
     0.323,
     0.6,
@@ -68,15 +68,15 @@
     0.267,
     0.138,
     0.276,
-    0.167
+    0.286
    ],
    "peak": "Apr",
    "peakShare": 0.767
   },
   {
    "name": "Enterprise",
-   "count": 73,
-   "share": 0.223,
+   "count": 74,
+   "share": 0.226,
    "monthly": [
     0.194,
     0.24,
@@ -89,7 +89,7 @@
     0.267,
     0.103,
     0.103,
-    0.167
+    0.286
    ],
    "peak": "Mar",
    "peakShare": 0.333
@@ -110,15 +110,15 @@
     0.3,
     0.172,
     0.31,
-    0.5
+    0.429
    ],
    "peak": "Dec",
-   "peakShare": 0.5
+   "peakShare": 0.429
   },
   {
    "name": "Trust & safety",
    "count": 65,
-   "share": 0.199,
+   "share": 0.198,
    "monthly": [
     0.032,
     0.08,
@@ -131,15 +131,15 @@
     0.3,
     0.172,
     0.172,
-    0.333
+    0.286
    ],
-   "peak": "Dec",
-   "peakShare": 0.333
+   "peak": "Jul",
+   "peakShare": 0.323
   },
   {
    "name": "Pricing",
    "count": 64,
-   "share": 0.196,
+   "share": 0.195,
    "monthly": [
     0.032,
     0.04,
@@ -181,7 +181,7 @@
   {
    "name": "Evals",
    "count": 50,
-   "share": 0.153,
+   "share": 0.152,
    "monthly": [
     0.194,
     0.2,
@@ -194,7 +194,7 @@
     0.367,
     0.103,
     0.207,
-    0.333
+    0.286
    ],
    "peak": "Sep",
    "peakShare": 0.367
@@ -215,7 +215,7 @@
     0.133,
     0.069,
     0.138,
-    0.167
+    0.143
    ],
    "peak": "Jun",
    "peakShare": 0.167
@@ -236,7 +236,7 @@
     0.1,
     0.172,
     0.103,
-    0.167
+    0.143
    ],
    "peak": "Aug",
    "peakShare": 0.258
@@ -257,7 +257,7 @@
     0.067,
     0.517,
     0.138,
-    0.333
+    0.286
    ],
    "peak": "Oct",
    "peakShare": 0.517
@@ -286,7 +286,7 @@
   {
    "name": "Memory",
    "count": 29,
-   "share": 0.089,
+   "share": 0.088,
    "monthly": [
     0.065,
     0.28,
@@ -299,15 +299,15 @@
     0.1,
     0.172,
     0.034,
-    0.333
+    0.286
    ],
    "peak": "Dec",
-   "peakShare": 0.333
+   "peakShare": 0.286
   },
   {
    "name": "Voice",
    "count": 27,
-   "share": 0.083,
+   "share": 0.082,
    "monthly": [
     0.032,
     0.08,
@@ -328,7 +328,7 @@
   {
    "name": "Reasoning",
    "count": 26,
-   "share": 0.08,
+   "share": 0.079,
    "monthly": [
     0,
     0.04,
@@ -362,7 +362,7 @@
     0.033,
     0.034,
     0.138,
-    0.167
+    0.143
    ],
    "peak": "Apr",
    "peakShare": 0.267
@@ -425,10 +425,10 @@
     0.033,
     0.069,
     0.034,
-    0.167
+    0.143
    ],
-   "peak": "Dec",
-   "peakShare": 0.167
+   "peak": "Jul",
+   "peakShare": 0.161
   },
   {
    "name": "Discovery",
@@ -475,7 +475,7 @@
   {
    "name": "Search & browsers",
    "count": 10,
-   "share": 0.031,
+   "share": 0.03,
    "monthly": [
     0.032,
     0.08,
@@ -488,10 +488,10 @@
     0,
     0,
     0,
-    0.167
+    0.143
    ],
    "peak": "Dec",
-   "peakShare": 0.167
+   "peakShare": 0.143
   },
   {
    "name": "Multimodal",

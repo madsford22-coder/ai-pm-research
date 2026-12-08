@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-06T21:45:59.632Z",
-  "issueCount": 6,
+  "updatedAt": "2026-12-08T01:46:14.204Z",
+  "issueCount": 7,
   "strategic": {
     "source": "Notion",
-    "headline": "Notion repositions itself as a context system for AI agents",
-    "why": "Signals productivity software is being redesigned primarily for agents, not human typists, changing roadmap priorities.",
+    "headline": "Notion bets its whole product on agents, not humans",
+    "why": "Signals productivity tools now target AI agents as primary users, reshaping how PMs design for context and access.",
     "url": "https://www.notion.com/blog/the-next-era-of-notion",
     "date": "2026-12-03",
     "issueUrl": "/updates/daily/2026/2026-12-03"
   },
   "underrepresented": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres and Petra Wille talk clarity on All Things Product",
-    "why": "Gives PMs a direct look at how two respected practitioners think through product clarity problems.",
+    "headline": "Teresa Torres and Petra Wille launch new Clarity episode",
+    "why": "Offers PMs direct guidance on discovery and product clarity from two leading voices in product practice.",
     "url": "https://www.producttalk.org/clarity-all-things-product-podcast-with-teresa-torres-petra-wille/",
     "date": "2026-12-01",
     "issueUrl": "/updates/daily/2026/2026-12-01"
   },
   "product": {
     "source": "Lenny Rachitsky",
-    "headline": "Lenny Rachitsky's framework for briefing executives under pressure",
-    "why": "Gives PMs a concrete script for high-stakes exec communication instead of vague advice.",
+    "headline": "Lenny Rachitsky shares a framework for executive communication",
+    "why": "Gives PMs a concrete script for high-stakes updates: be brief, be brilliant, be gone.",
     "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
     "date": "2026-12-01",
     "issueUrl": "/updates/daily/2026/2026-12-01"
