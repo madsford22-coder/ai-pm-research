@@ -1,14 +1,19 @@
 name: Daily Research Update
 
 on:
-  # Run daily at 6:00 AM PT (2:00 PM UTC, adjust for DST)
-  # Note: GitHub Actions uses UTC timezone
-  # 6am PT = 2pm UTC (standard time) or 1pm UTC (daylight time)
+  # Note: GitHub Actions uses UTC timezone. 6am PT = 14:00 UTC in standard time.
+  # GitHub often starts scheduled runs hours late, especially on the hour, so we
+  # try several times each morning at off-peak minutes. Each run does nothing if
+  # the day's issue already exists, so extra attempts never double-post.
+  # Runs before 6am PT file under the previous day, so start at 6:07am.
   schedule:
-    - cron: '0 14 * * *'  # 6am PT in standard time
-    # Backup run in case GitHub delays or drops the morning run.
-    # It does nothing if the day's issue already exists.
-    - cron: '0 21 * * *'  # 1pm PT in standard time
+    - cron: '7 14 * * *'   # 6:07am PT
+    - cron: '37 14 * * *'  # 6:37am PT
+    - cron: '7 15 * * *'   # 7:07am PT
+    - cron: '37 15 * * *'  # 7:37am PT
+    - cron: '17 17 * * *'  # 9:17am PT
+    # Backup in case every morning attempt is delayed or dropped
+    - cron: '13 21 * * *'  # 1:13pm PT
 
   # Allow manual trigger for testing and backfills
   workflow_dispatch:
