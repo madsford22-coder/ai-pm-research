@@ -1,7 +1,7 @@
 {
  "year": 2026,
- "total": 330,
- "updatedAt": "2026-12-10T05:10:01.178Z",
+ "total": 331,
+ "updatedAt": "2026-12-11T07:14:30.679Z",
  "months": [
   "Jan",
   "Feb",
@@ -28,13 +28,13 @@
   30,
   29,
   29,
-  9
+  10
  ],
  "themes": [
   {
    "name": "Agents",
-   "count": 218,
-   "share": 0.661,
+   "count": 219,
+   "share": 0.662,
    "monthly": [
     0.677,
     0.72,
@@ -47,7 +47,7 @@
     0.567,
     0.828,
     0.759,
-    0.778
+    0.8
    ],
    "peak": "Mar",
    "peakShare": 0.833
@@ -55,7 +55,7 @@
   {
    "name": "AI coding",
    "count": 149,
-   "share": 0.452,
+   "share": 0.45,
    "monthly": [
     0.323,
     0.6,
@@ -68,7 +68,7 @@
     0.267,
     0.138,
     0.276,
-    0.222
+    0.2
    ],
    "peak": "Apr",
    "peakShare": 0.767
@@ -89,7 +89,7 @@
     0.267,
     0.103,
     0.103,
-    0.333
+    0.3
    ],
    "peak": "Mar",
    "peakShare": 0.333
@@ -110,7 +110,7 @@
     0.3,
     0.172,
     0.31,
-    0.333
+    0.3
    ],
    "peak": "Jan",
    "peakShare": 0.419
@@ -118,7 +118,7 @@
   {
    "name": "Trust & safety",
    "count": 66,
-   "share": 0.2,
+   "share": 0.199,
    "monthly": [
     0.032,
     0.08,
@@ -131,15 +131,15 @@
     0.3,
     0.172,
     0.172,
-    0.333
+    0.3
    ],
-   "peak": "Dec",
-   "peakShare": 0.333
+   "peak": "Jul",
+   "peakShare": 0.323
   },
   {
    "name": "Pricing",
    "count": 64,
-   "share": 0.194,
+   "share": 0.193,
    "monthly": [
     0.032,
     0.04,
@@ -160,7 +160,7 @@
   {
    "name": "PM careers",
    "count": 54,
-   "share": 0.164,
+   "share": 0.163,
    "monthly": [
     0.065,
     0.16,
@@ -181,7 +181,7 @@
   {
    "name": "Evals",
    "count": 50,
-   "share": 0.152,
+   "share": 0.151,
    "monthly": [
     0.194,
     0.2,
@@ -194,15 +194,15 @@
     0.367,
     0.103,
     0.207,
-    0.222
+    0.2
    ],
    "peak": "Sep",
    "peakShare": 0.367
   },
   {
    "name": "MCP & integrations",
-   "count": 37,
-   "share": 0.112,
+   "count": 38,
+   "share": 0.115,
    "monthly": [
     0.161,
     0.04,
@@ -215,10 +215,10 @@
     0.133,
     0.069,
     0.138,
-    0.222
+    0.3
    ],
    "peak": "Dec",
-   "peakShare": 0.222
+   "peakShare": 0.3
   },
   {
    "name": "Inference costs",
@@ -236,7 +236,7 @@
     0.1,
     0.172,
     0.103,
-    0.111
+    0.1
    ],
    "peak": "Aug",
    "peakShare": 0.258
@@ -257,7 +257,7 @@
     0.067,
     0.517,
     0.138,
-    0.222
+    0.2
    ],
    "peak": "Oct",
    "peakShare": 0.517
@@ -284,6 +284,27 @@
    "peakShare": 0.2
   },
   {
+   "name": "Memory",
+   "count": 30,
+   "share": 0.091,
+   "monthly": [
+    0.065,
+    0.28,
+    0.042,
+    0.067,
+    0,
+    0.067,
+    0,
+    0.129,
+    0.1,
+    0.172,
+    0.034,
+    0.3
+   ],
+   "peak": "Dec",
+   "peakShare": 0.3
+  },
+  {
    "name": "Voice",
    "count": 29,
    "share": 0.088,
@@ -299,31 +320,10 @@
     0.133,
     0.069,
     0.172,
-    0.222
+    0.2
    ],
    "peak": "Dec",
-   "peakShare": 0.222
-  },
-  {
-   "name": "Memory",
-   "count": 29,
-   "share": 0.088,
-   "monthly": [
-    0.065,
-    0.28,
-    0.042,
-    0.067,
-    0,
-    0.067,
-    0,
-    0.129,
-    0.1,
-    0.172,
-    0.034,
-    0.222
-   ],
-   "peak": "Feb",
-   "peakShare": 0.28
+   "peakShare": 0.2
   },
   {
    "name": "Reasoning",
@@ -362,7 +362,7 @@
     0.033,
     0.034,
     0.138,
-    0.222
+    0.2
    ],
    "peak": "Apr",
    "peakShare": 0.267
@@ -391,7 +391,7 @@
   {
    "name": "UX & design",
    "count": 20,
-   "share": 0.061,
+   "share": 0.06,
    "monthly": [
     0.097,
     0.04,
@@ -425,7 +425,7 @@
     0.033,
     0.069,
     0.034,
-    0.111
+    0.1
    ],
    "peak": "Jul",
    "peakShare": 0.161
@@ -488,10 +488,10 @@
     0,
     0,
     0,
-    0.111
+    0.1
    ],
    "peak": "Dec",
-   "peakShare": 0.111
+   "peakShare": 0.1
   },
   {
    "name": "Multimodal",

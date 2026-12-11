@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-10T05:09:59.418Z",
-  "issueCount": 9,
+  "updatedAt": "2026-12-11T07:14:30.111Z",
+  "issueCount": 10,
   "strategic": {
-    "source": "Notion",
-    "headline": "Notion bets its future on being the context layer for agents",
-    "why": "Notion is shifting its whole product strategy to serve AI agents as primary users, a signal PMs should track closely.",
-    "url": "https://www.notion.com/blog/the-next-era-of-notion",
-    "date": "2026-12-03",
-    "issueUrl": "/updates/daily/2026/2026-12-03"
+    "source": "Instinct",
+    "headline": "Meta blocks personal agents from WhatsApp, Instinct scrambles",
+    "why": "Shows PMs that building an agent on someone else's chat platform means your distribution can vanish overnight.",
+    "url": "https://x.com/noahrshinn/status/2131117076299579729",
+    "date": "2026-12-10",
+    "issueUrl": "/updates/daily/2026/2026-12-10"
   },
   "underrepresented": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres closes year-long discovery habits book club",
-    "why": "Wraps a year of practical discovery habits guidance plus a new episode on solution-first discovery.",
+    "headline": "Teresa Torres closes a year of continuous discovery habits",
+    "why": "Gives PMs a full cycle of discovery practice to study, from starting small to iterating on real habits.",
     "url": "https://www.producttalk.org/chs-14-15-start-small-and-iterate/",
     "date": "2026-12-08",
     "issueUrl": "/updates/daily/2026/2026-12-08"
   },
   "product": {
     "source": "Lenny Rachitsky",
-    "headline": "Lenny Rachitsky's framework for talking to executives",
-    "why": "Gives PMs a concrete, repeatable way to communicate clearly and confidently in high-stakes moments.",
+    "headline": "Lenny Rachitsky's framework for briefing executives under pressure",
+    "why": "Gives PMs a concrete script for high-stakes exec communication instead of vague advice.",
     "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
     "date": "2026-12-01",
     "issueUrl": "/updates/daily/2026/2026-12-01"

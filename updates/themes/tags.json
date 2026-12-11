@@ -1792,6 +1792,11 @@
    "Agents",
    "Enterprise",
    "Voice"
+  ],
+  "2026-12-10": [
+   "Agents",
+   "Memory",
+   "MCP & integrations"
   ]
  }
 }
