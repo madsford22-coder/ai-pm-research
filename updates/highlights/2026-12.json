@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-11T07:14:30.111Z",
-  "issueCount": 10,
+  "updatedAt": "2026-12-12T07:12:27.112Z",
+  "issueCount": 11,
   "strategic": {
-    "source": "Instinct",
-    "headline": "Meta blocks personal agents from WhatsApp, Instinct scrambles",
-    "why": "Shows PMs that building an agent on someone else's chat platform means your distribution can vanish overnight.",
-    "url": "https://x.com/noahrshinn/status/2131117076299579729",
-    "date": "2026-12-10",
-    "issueUrl": "/updates/daily/2026/2026-12-10"
+    "source": "Notion",
+    "headline": "Notion repositions itself as the context layer for AI agents",
+    "why": "Shows a major productivity tool betting its roadmap on agents as the primary user, not humans.",
+    "url": "https://www.notion.com/blog/the-next-era-of-notion",
+    "date": "2026-12-03",
+    "issueUrl": "/updates/daily/2026/2026-12-03"
   },
   "underrepresented": {
-    "source": "Teresa Torres",
-    "headline": "Teresa Torres closes a year of continuous discovery habits",
-    "why": "Gives PMs a full cycle of discovery practice to study, from starting small to iterating on real habits.",
-    "url": "https://www.producttalk.org/chs-14-15-start-small-and-iterate/",
-    "date": "2026-12-08",
-    "issueUrl": "/updates/daily/2026/2026-12-08"
+    "source": "Sarah Guo",
+    "headline": "Sarah Guo warns the TRACE Act could end open model weights",
+    "why": "Flags a real policy risk for any PM building on open models like Llama or Mistral.",
+    "url": "https://x.com/saranormous/status/2131197667313095148",
+    "date": "2026-12-11",
+    "issueUrl": "/updates/daily/2026/2026-12-11"
   },
   "product": {
     "source": "Lenny Rachitsky",
     "headline": "Lenny Rachitsky's framework for briefing executives under pressure",
-    "why": "Gives PMs a concrete script for high-stakes exec communication instead of vague advice.",
+    "why": "Gives PMs a reusable script for high-stakes exec communication moments.",
     "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
     "date": "2026-12-01",
     "issueUrl": "/updates/daily/2026/2026-12-01"
