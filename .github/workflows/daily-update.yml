@@ -192,6 +192,15 @@ jobs:
                      -m "" \
                      -m "Co-Authored-By: GitHub Actions Bot <actions@github.com>"
 
+          # Another run may have published this day's issue while we were working.
+          # If so, keep that one and stop here without failing.
+          git fetch origin main
+          if git cat-file -e "origin/main:updates/daily/${YEAR}/${TODAY}.md" 2>/dev/null; then
+            echo "Issue for ${TODAY} was already published by another run, keeping that one."
+            echo "already_published=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
           # Pull any commits that landed while we were running, then push
           git pull --rebase origin main
           git push origin main
@@ -200,7 +209,7 @@ jobs:
 
       - name: Send Buttondown broadcast
         id: buttondown
-        if: success() && steps.target.outputs.skip != 'true' && inputs.send_emails != false
+        if: success() && steps.target.outputs.skip != 'true' && steps.commit.outputs.already_published != 'true' && (github.event_name != 'workflow_dispatch' || inputs.send_emails)
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           SITE_URL: ${{ secrets.SITE_URL }}
@@ -209,7 +218,7 @@ jobs:
           node scripts/send-buttondown-broadcast.js --date=$TODAY || true
 
       - name: Generate email preview
-        if: always() && steps.target.outputs.skip != 'true' && inputs.send_emails != false
+        if: always() && steps.target.outputs.skip != 'true' && steps.commit.outputs.already_published != 'true' && (github.event_name != 'workflow_dispatch' || inputs.send_emails)
         env:
           SITE_URL: ${{ secrets.SITE_URL }}
         run: |
@@ -233,7 +242,7 @@ jobs:
           echo "EMAIL_SUBJECT=$SUBJECT" >> $GITHUB_ENV
 
       - name: Send email notification on success
-        if: success() && steps.target.outputs.skip != 'true' && inputs.send_emails != false
+        if: success() && steps.target.outputs.skip != 'true' && steps.commit.outputs.already_published != 'true' && (github.event_name != 'workflow_dispatch' || inputs.send_emails)
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
