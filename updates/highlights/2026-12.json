@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-12T07:12:27.112Z",
-  "issueCount": 11,
+  "updatedAt": "2026-12-12T15:14:20.764Z",
+  "issueCount": 12,
   "strategic": {
-    "source": "Notion",
-    "headline": "Notion repositions itself as the context layer for AI agents",
-    "why": "Shows a major productivity tool betting its roadmap on agents as the primary user, not humans.",
-    "url": "https://www.notion.com/blog/the-next-era-of-notion",
-    "date": "2026-12-03",
-    "issueUrl": "/updates/daily/2026/2026-12-03"
+    "source": "OpenAI",
+    "headline": "GPT-6.3 Astra ships live on Bedrock and Vercel same day",
+    "why": "Same-day cross-platform availability erases the old wait for new model integrations, changing how fast PMs can adopt frontier models.",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+    "date": "2026-12-11",
+    "issueUrl": "/updates/daily/2026/2026-12-11"
   },
   "underrepresented": {
     "source": "Sarah Guo",
     "headline": "Sarah Guo warns the TRACE Act could end open model weights",
-    "why": "Flags a real policy risk for any PM building on open models like Llama or Mistral.",
+    "why": "If registration rules pass as written, any product built on open-weight models faces a real build-vs-buy shock.",
     "url": "https://x.com/saranormous/status/2131197667313095148",
     "date": "2026-12-11",
     "issueUrl": "/updates/daily/2026/2026-12-11"
   },
   "product": {
     "source": "Lenny Rachitsky",
-    "headline": "Lenny Rachitsky's framework for briefing executives under pressure",
-    "why": "Gives PMs a reusable script for high-stakes exec communication moments.",
+    "headline": "Lenny Rachitsky's framework for briefing executives fast",
+    "why": "Gives PMs a concrete, reusable structure for high-stakes exec communication instead of vague advice.",
     "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
     "date": "2026-12-01",
     "issueUrl": "/updates/daily/2026/2026-12-01"
