@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-12T15:14:20.764Z",
-  "issueCount": 12,
+  "updatedAt": "2026-12-13T16:50:52.058Z",
+  "issueCount": 13,
   "strategic": {
     "source": "OpenAI",
-    "headline": "GPT-6.3 Astra ships live on Bedrock and Vercel same day",
-    "why": "Same-day cross-platform availability erases the old wait for new model integrations, changing how fast PMs can adopt frontier models.",
+    "headline": "GPT-6.3 Astra ships everywhere on day one",
+    "why": "Same-day availability on Bedrock and Vercel erases the old wait for model integration, changing how PMs plan launches.",
     "url": "https://openai.com/index/introducing-gpt-6-3-astra",
     "date": "2026-12-11",
     "issueUrl": "/updates/daily/2026/2026-12-11"
   },
   "underrepresented": {
     "source": "Sarah Guo",
-    "headline": "Sarah Guo warns the TRACE Act could end open model weights",
-    "why": "If registration rules pass as written, any product built on open-weight models faces a real build-vs-buy shock.",
+    "headline": "Sarah Guo warns the TRACE Act could end open models",
+    "why": "If passed, registration rules would reshape build-vs-buy decisions for anyone using open-weight models.",
     "url": "https://x.com/saranormous/status/2131197667313095148",
     "date": "2026-12-11",
     "issueUrl": "/updates/daily/2026/2026-12-11"
   },
   "product": {
     "source": "Lenny Rachitsky",
-    "headline": "Lenny Rachitsky's framework for briefing executives fast",
-    "why": "Gives PMs a concrete, reusable structure for high-stakes exec communication instead of vague advice.",
+    "headline": "Lenny Rachitsky's framework for executive communication",
+    "why": "Gives PMs a concrete playbook for being clear and concise in high-stakes exec conversations.",
     "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
     "date": "2026-12-01",
     "issueUrl": "/updates/daily/2026/2026-12-01"
