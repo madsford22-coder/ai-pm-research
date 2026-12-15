@@ -1,18 +1,18 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-14T14:15:30.393Z",
-  "issueCount": 14,
+  "updatedAt": "2026-12-15T14:15:19.561Z",
+  "issueCount": 15,
   "strategic": {
     "source": "OpenAI",
     "headline": "GPT-6.3 Astra ships and is live on Bedrock and Vercel same day",
-    "why": "Shows the model-to-platform lag is disappearing, changing how fast PMs can plan around new model releases.",
+    "why": "Same-day cross-platform distribution ends the usual weeks-long wait for new frontier models.",
     "url": "https://openai.com/index/introducing-gpt-6-3-astra",
     "date": "2026-12-11",
     "issueUrl": "/updates/daily/2026/2026-12-11"
   },
   "underrepresented": {
     "source": "Sarah Guo",
-    "headline": "Sarah Guo warns the TRACE Act could end open-weight models",
+    "headline": "Sarah Guo warns the TRACE Act could end open model weights",
     "why": "PMs building on open models face a real policy risk to their build-vs-buy economics.",
     "url": "https://x.com/saranormous/status/2131197667313095148",
     "date": "2026-12-11",
@@ -20,10 +20,10 @@
   },
   "product": {
     "source": "Lenny Rachitsky",
-    "headline": "Lenny Rachitsky's framework for briefing executives under pressure",
-    "why": "Gives PMs a concrete script for high-stakes exec communication instead of vague advice.",
-    "url": "https://www.lennysnewsletter.com/p/be-brief-be-brilliant-be-gone",
-    "date": "2026-12-01",
-    "issueUrl": "/updates/daily/2026/2026-12-01"
+    "headline": "Jeff Patton explains why to ditch the user story template",
+    "why": "Gives PMs a concrete, practical alternative to a format many teams use on autopilot.",
+    "url": "https://www.lennysnewsletter.com/p/a-grounding-conversation-on-what",
+    "date": "2026-12-14",
+    "issueUrl": "/updates/daily/2026/2026-12-14"
   }
 }
