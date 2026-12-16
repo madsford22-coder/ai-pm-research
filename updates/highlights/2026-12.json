@@ -1,29 +1,29 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-15T14:15:19.561Z",
-  "issueCount": 15,
+  "updatedAt": "2026-12-16T14:16:00.733Z",
+  "issueCount": 16,
   "strategic": {
     "source": "OpenAI",
-    "headline": "GPT-6.3 Astra ships and is live on Bedrock and Vercel same day",
-    "why": "Same-day cross-platform distribution ends the usual weeks-long wait for new frontier models.",
-    "url": "https://openai.com/index/introducing-gpt-6-3-astra",
-    "date": "2026-12-11",
-    "issueUrl": "/updates/daily/2026/2026-12-11"
+    "headline": "OpenAI launches Skydive, letting ChatGPT control your Mac live",
+    "why": "It shifts ChatGPT from answering questions to directly operating a user's desktop in real time.",
+    "url": "https://openai.com/index/meet-skydive",
+    "date": "2026-12-15",
+    "issueUrl": "/updates/daily/2026/2026-12-15"
   },
   "underrepresented": {
     "source": "Sarah Guo",
-    "headline": "Sarah Guo warns the TRACE Act could end open model weights",
-    "why": "PMs building on open models face a real policy risk to their build-vs-buy economics.",
+    "headline": "Sarah Guo warns the TRACE Act would end open AI models",
+    "why": "Her argument on registration rules is a live policy risk for any product built on open-weight models.",
     "url": "https://x.com/saranormous/status/2131197667313095148",
     "date": "2026-12-11",
     "issueUrl": "/updates/daily/2026/2026-12-11"
   },
   "product": {
-    "source": "Lenny Rachitsky",
-    "headline": "Jeff Patton explains why to ditch the user story template",
-    "why": "Gives PMs a concrete, practical alternative to a format many teams use on autopilot.",
-    "url": "https://www.lennysnewsletter.com/p/a-grounding-conversation-on-what",
-    "date": "2026-12-14",
-    "issueUrl": "/updates/daily/2026/2026-12-14"
+    "source": "Teresa Torres",
+    "headline": "Teresa Torres: discovery doesn't need a blank page",
+    "why": "She gives PMs permission to start discovery from a solution or need, countering the urge to skip it entirely.",
+    "url": "https://www.producttalk.org/where-discovery-starts/",
+    "date": "2026-12-16",
+    "issueUrl": "/updates/daily/2026/2026-12-16"
   }
 }
