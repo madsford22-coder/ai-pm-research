@@ -93,6 +93,11 @@
 .ag-sign text { font: 800 13px/1 system-ui, sans-serif; fill: #1c1917; text-anchor: middle; }
 .ag-sign { animation: wiggle 1.2s ease-in-out .6s infinite; transform-origin: 70% 100%; transform-box: fill-box; }
 .pose-point .ag-arm-r { transform: rotate(-62deg); animation: jab 1.2s ease-in-out .8s infinite; }
+.pose-wave .ag-arm-r { transform: rotate(-120deg); animation: cheer-r 900ms ease-in-out 1.8s infinite; }
+.pose-wave .ag-arm-l { transform: rotate(120deg); animation: cheer-l 900ms ease-in-out 1.8s infinite; }
+.pose-wave .ag-body { animation: hop 1.4s cubic-bezier(.3,0,.3,1) 1.8s infinite; }
+@keyframes cheer-r { 50% { transform: rotate(-135deg); } }
+@keyframes cheer-l { 50% { transform: rotate(135deg); } }
 .pose-proud .ag-body { animation: hop 1.6s cubic-bezier(.3,0,.3,1) .6s infinite; }
 .ag-medal { fill: var(--sun); }
 .ag-check { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -106,12 +111,13 @@
 .bug-spot { fill: #1c1917; }
 .bug-legs { fill: none; stroke: var(--fg); stroke-width: 1.6; stroke-linecap: round; }
 
-.sc-team { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.sc-people { display: flex; gap: 10px; }
-.person { width: 38px; height: 54px; fill: var(--accent); animation: pop 600ms cubic-bezier(.34,1.56,.64,1) calc(150ms + var(--i) * 130ms) both; }
-.sc-weeks { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; width: min(280px, 78vw); }
-.sc-weeks span { height: 18px; border-radius: 5px; background: color-mix(in srgb, var(--fg) 10%, transparent); position: relative; overflow: hidden; }
-.sc-weeks span::after { content: ''; position: absolute; inset: 0; background: var(--sun); transform-origin: left; animation: grow 220ms ease-out calc(850ms + var(--i) * 70ms) both; }
+.growth-row { align-items: flex-end; gap: 14px; }
+.sc-growth { display: flex; align-items: flex-end; gap: 6px; height: 150px; width: min(200px, 52vw); }
+.gbar { flex: 1; height: var(--h); min-height: 6px; border-radius: 5px 5px 2px 2px; background: color-mix(in srgb, var(--accent) 55%, transparent); position: relative; transform-origin: bottom; animation: grow-up 450ms cubic-bezier(.34,1.4,.64,1) calc(150ms + var(--i) * 130ms) both; }
+.gbar.top { background: var(--sun); }
+.gbar em { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -6px); font-style: normal; font-size: 13px; font-weight: 800; color: var(--fg); white-space: nowrap; }
+.gbar.top em { font-size: 16px; }
+@keyframes grow-up { from { transform: scaleY(0); } }
 
 .sc-cars { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; max-width: 300px; }
 .car { width: 44px; height: 24px; fill: var(--fg); opacity: .9; animation: drive-in 500ms cubic-bezier(.2,.7,.2,1) calc(100ms + var(--i) * 95ms) both, recall 500ms ease-in-out calc(2600ms + var(--i) * 40ms) both; }
@@ -140,15 +146,24 @@
 /* guess cards */
 .ask { display: grid; width: 100%; justify-items: center; }
 .ask-front, .ask-reveal { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; width: 100%; }
-.ask-front { align-self: center; animation: fade-out 400ms ease 3400ms both; }
+.ask-front { align-self: center; }
+.ask:not(.answered) .ask-reveal { visibility: hidden; }
+.ask.answered .ask-front { animation: fade-out 400ms ease 1300ms both; pointer-events: none; }
 .ask-opts { display: flex; gap: 10px; margin-top: 26px; }
-.opt { min-width: 84px; padding: 12px 18px; border-radius: 999px; font-size: 22px; font-weight: 800; background: var(--card); border: 2px solid var(--line); animation: pop 500ms cubic-bezier(.34,1.56,.64,1) var(--d) both; }
-.opt:not(.right) { animation: pop 500ms cubic-bezier(.34,1.56,.64,1) var(--d) both, dim-opt 400ms ease 2600ms both; }
-.opt.right { animation: pop 500ms cubic-bezier(.34,1.56,.64,1) var(--d) both, pick 500ms cubic-bezier(.34,1.56,.64,1) 2600ms both; }
-.ask-reveal > * { animation: rise 650ms cubic-bezier(.2,.7,.2,1) both; }
-.ask-reveal > :nth-child(1) { animation-delay: 3700ms; }
-.ask-reveal > :nth-child(2) { animation-delay: 3950ms; animation-name: pop; animation-timing-function: cubic-bezier(.34,1.56,.64,1); }
-.ask-reveal > :nth-child(3) { animation-delay: 4700ms; }
+.opt { font: inherit; color: var(--fg); cursor: pointer; min-width: 84px; padding: 12px 18px; border-radius: 999px; font-size: 22px; font-weight: 800; background: var(--card); border: 2px solid var(--line); animation: pop 500ms cubic-bezier(.34,1.56,.64,1) var(--d) both; transition: border-color 150ms, transform 150ms; }
+.opt:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-2px); }
+.opt:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.ask.answered .opt:not(.right) { animation: dim-opt 400ms ease 350ms both; }
+.ask.answered .opt.chosen:not(.right) { animation: shake 400ms ease both, dim-opt 400ms ease 450ms both; border-color: var(--sun); }
+.ask.answered .opt.right { animation: pick 500ms cubic-bezier(.34,1.56,.64,1) 250ms both; }
+.verdict { margin-top: 18px; font-size: 15px; font-weight: 700; color: var(--muted); animation: rise 500ms ease 1100ms both; }
+.verdict.show { font-size: 22px; font-weight: 800; color: var(--fg); animation: pop 400ms cubic-bezier(.34,1.56,.64,1) 300ms both; }
+.ask.answered .ask-reveal > * { animation: rise 650ms cubic-bezier(.2,.7,.2,1) both; }
+.ask.answered .ask-reveal > :nth-child(1) { animation-delay: 1600ms; }
+.ask.answered .ask-reveal > :nth-child(2) { animation-delay: 1850ms; animation-name: pop; animation-timing-function: cubic-bezier(.34,1.56,.64,1); }
+.ask.answered .ask-reveal > :nth-child(3) { animation-delay: 2500ms; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 
 /* you */
 .row.you { align-items: center; gap: 4px; }
@@ -231,5 +246,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .yir *, .yir *::before, .yir *::after { animation: none !important; transition: none !important; }
-  .ask-front { display: none; }
+  .ask.answered .ask-front { display: none; }
 }

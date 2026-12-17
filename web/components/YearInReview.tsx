@@ -103,17 +103,16 @@ function Bugs() {
   );
 }
 
-function TinyTeam() {
+function Growth() {
+  const bars = [1, 1.6, 2.5, 3.8, 5.6, 8.2, 12, 19];
   return (
-    <div className="sc-team" aria-hidden="true">
-      <div className="sc-people">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <svg key={i} viewBox="0 0 20 28" className="person" style={{ ['--i' as string]: i }}><circle cx="10" cy="6" r="5" /><path d="M2,27 q0,-13 8,-13 q8,0 8,13z" /></svg>
-        ))}
-      </div>
-      <div className="sc-weeks">
-        {Array.from({ length: 10 }).map((_, i) => <span key={i} style={{ ['--i' as string]: i }} />)}
-      </div>
+    <div className="sc-growth" aria-hidden="true">
+      {bars.map((v, k) => (
+        <div key={k} className={k === bars.length - 1 ? 'gbar top' : 'gbar'} style={{ ['--h' as string]: `${(v / 19) * 100}%`, ['--i' as string]: k }}>
+          {k === 0 && <em>$1B</em>}
+          {k === bars.length - 1 && <em>$19B</em>}
+        </div>
+      ))}
     </div>
   );
 }
@@ -189,19 +188,28 @@ function Sun() {
   );
 }
 
-function Guess({ q, options, answer, children }: { q: string; options: string[]; answer: string; children: React.ReactNode }) {
+function Guess({ q, options, answer, picked, onPick, children }: {
+  q: string; options: string[]; answer: string; picked?: string; onPick: (o: string) => void; children: React.ReactNode;
+}) {
+  const num = (x: string) => parseFloat(x);
+  const verdict = !picked ? '' : picked === answer ? 'You got it.' : num(answer) > num(picked) ? 'Even higher.' : 'Way lower.';
   return (
-    <div className="ask">
+    <div className={picked ? 'ask answered' : 'ask'}>
       <div className="ask-front">
-        <p className="kicker rise" style={d(50)}>Guess</p>
+        <p className="kicker rise" style={d(50)}>Take a guess</p>
         <p className="t-mid strong rise" style={d(150)}>{q}</p>
-        <div className="ask-opts">
+        <div className="ask-opts" role="group" aria-label="Your guess">
           {options.map((o, k) => (
-            <span key={o} className={o === answer ? 'opt right' : 'opt'} style={d(700 + k * 180)}>{o}</span>
+            <button
+              type="button" key={o} disabled={!!picked} onClick={() => onPick(o)}
+              className={['opt', o === answer ? 'right' : '', o === picked ? 'chosen' : ''].join(' ')}
+              style={d(500 + k * 150)}
+            >{o}</button>
           ))}
         </div>
+        <p className={picked ? 'verdict show' : 'verdict'} aria-live="polite">{verdict || 'Tap one'}</p>
       </div>
-      <div className="ask-reveal">{children}</div>
+      <div className="ask-reveal" aria-hidden={!picked}>{children}</div>
     </div>
   );
 }
@@ -209,7 +217,14 @@ function Guess({ q, options, answer, children }: { q: string; options: string[];
 /* ---------- the story ---------- */
 
 export default function YearInReview({ memos, items, topTheme, topShare }: Props) {
-  const slides: { tone: Tone; ms: number; label: string; body: React.ReactNode }[] = [
+  const [picks, setPicks] = useState<Record<string, string>>({});
+  const elapsed = useRef(0);
+  const pick = useCallback((id: string, o: string) => {
+    setPicks((p) => (p[id] ? p : { ...p, [id]: o }));
+    elapsed.current = 0;
+  }, []);
+
+  const slides: { tone: Tone; ms: number; label: string; guess?: string; body: React.ReactNode }[] = [
     {
       tone: 'dawn', ms: 4500, label: 'Cover',
       body: (
@@ -232,9 +247,9 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       ),
     },
     {
-      tone: 'sage', ms: 7600, label: 'Guess the bugs',
+      tone: 'sage', ms: 5000, label: 'Guess the bugs', guess: 'bugs',
       body: (
-        <Guess q="By April, how many of Linear’s bugs did it fix on its own?" options={['12%', '31%', '57%']} answer="57%">
+        <Guess q="By April, how many of Linear’s bugs did it fix on its own?" options={['12%', '31%', '57%']} answer="57%" picked={picks.bugs} onPick={(o) => pick('bugs', o)}>
           <div className="row">
             <Agent pose="net" size={120} />
             <Bugs />
@@ -245,12 +260,15 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       ),
     },
     {
-      tone: 'cream', ms: 5200, label: 'Tiny teams',
+      tone: 'cream', ms: 6000, label: 'Anthropic',
       body: (
         <>
-          <TinyTeam />
-          <h2 className="t-big rise" style={d(1500)}>5 people. 10 weeks.</h2>
-          <p className="t-sub rise" style={d(2100)}>That’s how Gusto shipped a whole AI product line.</p>
+          <div className="row growth-row">
+            <div className="pop" style={d(1500)}><Agent pose="wave" size={96} /></div>
+            <Growth />
+          </div>
+          <h2 className="t-big rise" style={d(1700)}>$1B to $19B in 14 months.</h2>
+          <p className="t-sub rise" style={d(2400)}>That’s Anthropic’s revenue. Part of the trick: making sign-up harder, on purpose.</p>
         </>
       ),
     },
@@ -310,9 +328,9 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       ),
     },
     {
-      tone: 'cream', ms: 7600, label: 'Guess the model',
+      tone: 'cream', ms: 5000, label: 'Guess the model', guess: 'model',
       body: (
-        <Guess q="How much of an agent’s work needs the smartest model?" options={['90%', '40%', '7%']} answer="7%">
+        <Guess q="How much of an agent’s work needs the smartest model?" options={['90%', '40%', '7%']} answer="7%" picked={picks.model} onPick={(o) => pick('model', o)}>
           <Grid100 />
           <p className="t-num">7%</p>
           <p className="t-sub">The rest runs fine on cheaper ones.</p>
@@ -374,7 +392,6 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
   const [i, setI] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);
   const [paused, setPaused] = useState(false);
-  const elapsed = useRef(0);
   const fill = useRef<HTMLSpanElement | null>(null);
   const hold = useRef<number | null>(null);
   const held = useRef(false);
@@ -390,11 +407,13 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
     });
   }, [n]);
 
-  const restart = useCallback(() => { setDir(-1); elapsed.current = 0; setI(0); setPaused(false); }, []);
+  const restart = useCallback(() => { setDir(-1); elapsed.current = 0; setI(0); setPaused(false); setPicks({}); }, []);
 
   // autoplay clock
   useEffect(() => {
     const ms = slides[i].ms;
+    const g = slides[i].guess;
+    if (g && !picks[g]) { if (fill.current) fill.current.style.width = '0%'; return; }
     if (!ms || !autoplay) { if (fill.current) fill.current.style.width = ms ? '0%' : '100%'; return; }
     let raf = 0;
     let last = performance.now();
@@ -409,10 +428,19 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [i, paused, go, autoplay]);
+  }, [i, paused, go, autoplay, picks]);
+
+  const keyPick = useRef<(k: number) => void>(() => {});
+  keyPick.current = (k: number) => {
+    const g = slides[i].guess;
+    if (!g || picks[g]) return;
+    const b = document.querySelectorAll<HTMLButtonElement>('.ask-opts .opt')[k];
+    b?.click();
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (['1', '2', '3'].includes(e.key)) { keyPick.current(Number(e.key) - 1); return; }
       if ((e.target as HTMLElement)?.closest('input, textarea')) return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(1); }
       if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
