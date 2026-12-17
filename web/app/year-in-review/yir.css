@@ -58,7 +58,8 @@
 .row { display: flex; align-items: flex-end; justify-content: center; gap: 8px; }
 
 /* the agent */
-.ag { overflow: visible; display: block; }
+.ag { overflow: visible; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ag:focus { outline: none; }
 .ag-body { animation: bob 2.4s ease-in-out infinite; transform-origin: 80px 110px; }
 .ag-shell { fill: #5a7a3a; }
 .yir-ink .ag-shell, .dark .yir .ag-shell { fill: #7da35c; }
@@ -71,7 +72,18 @@
 .ag-mouth { fill: none; stroke: #1c1917; stroke-width: 3; stroke-linecap: round; }
 .ag-mouth-o { fill: #1c1917; }
 .ag-stem { stroke: #5a7a3a; stroke-width: 3; stroke-linecap: round; }
-.ag-bulb { fill: var(--sun); animation: glow 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.ag-bulb { fill: var(--sun); }
+.ag-petal { fill: #fff; stroke: #e2dccf; stroke-width: .6; }
+.ag-daisy { transform-box: fill-box; transform-origin: center; animation: sway 3.2s ease-in-out infinite; }
+.ag-cheeks ellipse { fill: #f2a3a0; opacity: .55; }
+.ag-heart { font: 800 16px/1 system-ui, sans-serif; fill: #e0716c; animation: heart 900ms ease-out both; }
+.ag.giggle .ag-daisy { animation: twirl 700ms cubic-bezier(.34,1.56,.64,1); }
+.ag.giggle .ag-cheeks ellipse { opacity: .95; transition: opacity 200ms; }
+.ag.giggle { animation: giggle 500ms ease-in-out; transform-origin: 50% 90%; }
+@keyframes sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes twirl { to { transform: rotate(360deg) scale(1.15); } }
+@keyframes giggle { 25% { transform: rotate(-5deg) translateY(-4px); } 50% { transform: rotate(4deg); } 75% { transform: rotate(-2deg) translateY(-2px); } }
+@keyframes heart { from { opacity: 0; transform: translateY(6px) scale(.6); } 40% { opacity: 1; } to { opacity: 0; transform: translateY(-14px) scale(1.1); } }
 .ag-arm { fill: none; stroke: #5a7a3a; stroke-width: 7; stroke-linecap: round; }
 .yir-ink .ag-arm, .yir-ink .ag-stem { stroke: #7da35c; }
 .ag-arm-r { transform-origin: 0 0; transform-box: fill-box; }
@@ -189,6 +201,7 @@
 .wrap-foot { margin-top: 16px; }
 .wrap-foot > p { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
 .wrap-sub { user-select: text; -webkit-user-select: text; }
+.wrap-foot .wrap-ps { margin-top: 12px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--muted); font-style: normal; }
 .wrap-links { display: flex; gap: 18px; margin-top: 12px; font-size: 14px; font-weight: 700; }
 .wrap-links a, .wrap-links button { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 

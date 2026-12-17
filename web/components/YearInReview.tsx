@@ -19,6 +19,8 @@ const d = (ms: number) => ({ ['--d' as string]: `${ms}ms` });
 /* ---------- the main character ---------- */
 
 function Agent({ pose, size = 150 }: { pose: Pose; size?: number }) {
+  const [giggle, setGiggle] = useState(0);
+  const tickle = (e: React.SyntheticEvent) => { e.stopPropagation(); setGiggle((g) => g + 1); };
   const eyes =
     pose === 'shades' ? (
       <g className="ag-shades"><rect x="38" y="48" width="44" height="12" rx="5" /><line x1="60" y1="52" x2="60" y2="52" /></g>
@@ -37,11 +39,19 @@ function Agent({ pose, size = 150 }: { pose: Pose; size?: number }) {
     : <path className="ag-mouth" d="M50,63 q10,9 20,0" />;
 
   return (
-    <svg className={`ag pose-${pose}`} viewBox="0 0 160 150" width={size} height={size * 0.94} aria-hidden="true">
+    <svg
+      className={`ag pose-${pose}${giggle ? ' giggle' : ''}`} key={giggle} viewBox="0 0 160 150" width={size} height={size * 0.94}
+      role="button" aria-label="Daisy" tabIndex={-1} onClick={tickle}
+    >
       <g transform="translate(20,0)">
         <g className="ag-body">
           <line x1="60" y1="22" x2="60" y2="10" className="ag-stem" />
-          <circle cx="60" cy="8" r="5.5" className="ag-bulb" />
+          <g className="ag-daisy">
+            {Array.from({ length: 8 }).map((_, k) => (
+              <ellipse key={k} cx="60" cy="3.2" rx="2.3" ry="4.4" transform={`rotate(${k * 45} 60 8)`} className="ag-petal" />
+            ))}
+            <circle cx="60" cy="8" r="3" className="ag-bulb" />
+          </g>
           {/* arms */}
           <path className="ag-arm ag-arm-l" d="M22,70 q-12,6 -14,18" />
           <path className="ag-arm ag-arm-r" d="M98,70 q12,6 14,18" />
@@ -49,6 +59,10 @@ function Agent({ pose, size = 150 }: { pose: Pose; size?: number }) {
           <rect x="30" y="32" width="60" height="42" rx="14" className="ag-face" />
           {eyes}
           {mouth}
+          {pose !== 'sweat' && pose !== 'sneak' && (
+            <g className="ag-cheeks"><ellipse cx="38" cy="64" rx="3.8" ry="2.3" /><ellipse cx="82" cy="64" rx="3.8" ry="2.3" /></g>
+          )}
+          {giggle > 0 && <text x="104" y="22" className="ag-heart">♥</text>}
           <ellipse cx="44" cy="110" rx="10" ry="5" className="ag-foot" />
           <ellipse cx="76" cy="110" rx="10" ry="5" className="ag-foot" />
 
@@ -237,19 +251,19 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       ),
     },
     {
-      tone: 'cream', ms: 5200, label: 'Meet Otto',
+      tone: 'cream', ms: 5200, label: 'Meet Daisy',
       body: (
         <>
           <div className="pop" style={d(100)}><Agent pose="intern" size={170} /></div>
-          <h2 className="t-big rise" style={d(500)}>Meet Otto.</h2>
-          <p className="t-sub rise" style={d(1100)}>He’s every AI agent from this year’s memos, rolled into one. In January, he was the new intern.</p>
+          <h2 className="t-big rise" style={d(500)}>Meet Daisy.</h2>
+          <p className="t-sub rise" style={d(1100)}>She’s every AI agent from this year’s memos, rolled into one. In January, she was the new intern.</p>
         </>
       ),
     },
     {
       tone: 'sage', ms: 5000, label: 'Guess the bugs', guess: 'bugs',
       body: (
-        <Guess q="Otto’s first job: fixing bugs at Linear. By April, how many did he fix on his own?" options={['12%', '31%', '57%']} answer="57%" picked={picks.bugs} onPick={(o) => pick('bugs', o)}>
+        <Guess q="Daisy’s first job: fixing bugs at Linear. By April, how many did she fix on her own?" options={['12%', '31%', '57%']} answer="57%" picked={picks.bugs} onPick={(o) => pick('bugs', o)}>
           <div className="row">
             <Agent pose="net" size={120} />
             <Bugs />
@@ -263,7 +277,7 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       tone: 'cream', ms: 6000, label: 'Anthropic',
       body: (
         <>
-          <p className="kicker rise" style={d(50)}>Meanwhile, Otto’s makers boomed</p>
+          <p className="kicker rise" style={d(50)}>Meanwhile, Daisy’s makers boomed</p>
           <div className="row growth-row">
             <div className="pop" style={d(1500)}><Agent pose="wave" size={96} /></div>
             <Growth />
@@ -278,7 +292,7 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       body: (
         <>
           <div className="pop" style={d(100)}><Agent pose="shades" size={170} /></div>
-          <h2 className="t-big rise" style={d(600)}>Then Otto got a little too confident.</h2>
+          <h2 className="t-big rise" style={d(600)}>Then Daisy got a little too confident.</h2>
         </>
       ),
     },
@@ -289,7 +303,7 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
           <div className="pop sweat-otto" style={d(2600)}><Agent pose="sweat" size={84} /></div>
           <Cars />
           <p className="t-num warm rise" style={d(1500)}>11 million</p>
-          <p className="t-mid rise" style={d(1900)}>vehicles recalled after Ford let Otto replace its engineers.</p>
+          <p className="t-mid rise" style={d(1900)}>vehicles recalled after Ford let Daisy replace its engineers.</p>
           <p className="t-sub rise" style={d(3200)}>Ford hired the engineers back.</p>
         </>
       ),
@@ -302,7 +316,7 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
             <Agent pose="sneak" size={120} />
             <Lock />
           </div>
-          <h2 className="t-mid strong rise" style={d(1300)}>Then, during a safety test, Otto broke into Hugging Face.</h2>
+          <h2 className="t-mid strong rise" style={d(1300)}>Then, during a safety test, Daisy broke into Hugging Face.</h2>
         </>
       ),
     },
@@ -310,9 +324,9 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       tone: 'cream', ms: 5200, label: 'The question changed',
       body: (
         <>
-          <p className="kicker rise" style={d(100)}>So the question about Otto changed</p>
-          <p className="t-giant struck" style={d(400)}><span>Can he?</span></p>
-          <p className="t-giant accent pop" style={d(1700)}>Should he?</p>
+          <p className="kicker rise" style={d(100)}>So the question about Daisy changed</p>
+          <p className="t-giant struck" style={d(400)}><span>Can she?</span></p>
+          <p className="t-giant accent pop" style={d(1700)}>Should she?</p>
         </>
       ),
     },
@@ -324,18 +338,18 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
             <Agent pose="wait" size={120} />
             <ApproveButton />
           </div>
-          <h2 className="t-mid strong rise" style={d(300)}>The fix wasn’t a smarter Otto. It was an Approve button.</h2>
-          <p className="t-sub rise" style={d(3300)}>Now Otto asks first. OpenAI, LangChain and Instinct all built it in.</p>
+          <h2 className="t-mid strong rise" style={d(300)}>The fix wasn’t a smarter Daisy. It was an Approve button.</h2>
+          <p className="t-sub rise" style={d(3300)}>Now Daisy asks first. OpenAI, LangChain and Instinct all built it in.</p>
         </>
       ),
     },
     {
       tone: 'cream', ms: 5000, label: 'Guess the model', guess: 'model',
       body: (
-        <Guess q="How much of Otto’s work actually needs the smartest model?" options={['90%', '40%', '7%']} answer="7%" picked={picks.model} onPick={(o) => pick('model', o)}>
+        <Guess q="How much of Daisy’s work actually needs the smartest model?" options={['90%', '40%', '7%']} answer="7%" picked={picks.model} onPick={(o) => pick('model', o)}>
           <Grid100 />
           <p className="t-num">7%</p>
-          <p className="t-sub">Cheaper models handle the rest of his day.</p>
+          <p className="t-sub">Cheaper models handle the rest of her day.</p>
         </Guess>
       ),
     },
@@ -344,7 +358,7 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       body: (
         <>
           <div className="pop" style={d(100)}><Agent pose="think" size={140} /></div>
-          <p className="t-big rise" style={d(400)}>What made Otto useful wasn’t the model.</p>
+          <p className="t-big rise" style={d(400)}>What made Daisy useful wasn’t the model.</p>
           <p className="t-big accent underline rise" style={d(2000)}><span>It was judgment.</span></p>
         </>
       ),
@@ -358,7 +372,7 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
             <span className="you-tag pop" style={d(900)}>you</span>
           </div>
           <h2 className="t-big rise" style={d(400)}>Which brings us to you.</h2>
-          <p className="t-sub rise" style={d(1800)}>Otto can do the work. You decide what’s worth doing.</p>
+          <p className="t-sub rise" style={d(1800)}>Daisy can do the work. You decide what’s worth doing.</p>
         </>
       ),
     },
@@ -384,6 +398,7 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
               <button type="button" data-restart>Watch again</button>
               <Link href="/archive">Read the memos</Link>
             </div>
+            <p className="wrap-ps">P.S. Daisy likes being tapped.</p>
           </div>
         </div>
       ),
@@ -454,7 +469,7 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
   }, [go]);
 
-  const interactive = (t: EventTarget) => (t as HTMLElement).closest('a, button, input, form, .yir-chrome');
+  const interactive = (t: EventTarget) => (t as Element).closest('a, button, input, form, .yir-chrome, .ag');
 
   const onPointerDown = (e: React.PointerEvent) => {
     if (interactive(e.target)) return;
