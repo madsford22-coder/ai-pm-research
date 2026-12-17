@@ -31,21 +31,13 @@ function itemsTracked(): number {
 
 export default function YearInReviewPage() {
   const s = getThemesSummary();
-  const themes = s
-    ? [...s.themes].sort((a, b) => b.count - a.count).slice(0, 8).map((t) => ({ name: t.name, share: t.share, count: t.count }))
-    : [];
-  const trend = (name: string) => s?.themes.find((t) => t.name === name)?.monthly.map((v) => v ?? 0) ?? [];
+  const top = s ? [...s.themes].sort((a, b) => b.count - a.count)[0] : null;
   return (
     <YearInReview
       memos={s?.total ?? 0}
       items={itemsTracked()}
-      memosPerMonth={s?.memosPerMonth ?? []}
-      themes={themes}
-      trends={[
-        { name: 'AI coding', values: trend('AI coding'), note: 'peaked in April, then faded' },
-        { name: 'Trust & safety', values: trend('Trust & safety'), note: 'grew 10x from January' },
-        { name: 'Model routing', values: trend('Model routing'), note: 'spiked in October' },
-      ]}
+      topTheme={top?.name ?? 'Agents'}
+      topShare={top?.share ?? 0}
     />
   );
 }
