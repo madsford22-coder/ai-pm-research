@@ -361,6 +361,7 @@ export default function Sidebar({ themes }: { themes?: SidebarThemes | null }) {
     { label: 'Home', href: '/', active: pathname === '/' },
     ...(latestUrl ? [{ label: "Today's memo", href: latestUrl, active: pathname === latestUrl }] : []),
     { label: 'Archive', href: '/archive', active: pathname === '/archive' },
+    { label: '2026 in review', href: '/year-in-review', active: pathname === '/year-in-review' },
   ];
 
   return (
