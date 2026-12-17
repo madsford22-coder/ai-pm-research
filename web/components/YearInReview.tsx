@@ -55,8 +55,8 @@ function Agent({ pose, size = 150 }: { pose: Pose; size?: number }) {
           {pose === 'intern' && (
             <g className="ag-prop">
               <path d="M46,74 L56,86 M74,74 L64,86" className="ag-lanyard" />
-              <rect x="44" y="84" width="32" height="15" rx="3" className="ag-badge" />
-              <text x="60" y="94.5" className="ag-badge-t">INTERN</text>
+              <rect x="40" y="84" width="40" height="15" rx="3" className="ag-badge" />
+              <text x="60" y="94.3" className="ag-badge-t" textLength="31" lengthAdjust="spacingAndGlyphs">INTERN</text>
             </g>
           )}
           {pose === 'net' && (
@@ -237,19 +237,19 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       ),
     },
     {
-      tone: 'cream', ms: 4200, label: 'Meet the agent',
+      tone: 'cream', ms: 5200, label: 'Meet Otto',
       body: (
         <>
           <div className="pop" style={d(100)}><Agent pose="intern" size={170} /></div>
-          <h2 className="t-big rise" style={d(500)}>Meet the agent.</h2>
-          <p className="t-sub rise" style={d(1100)}>In January, it was the new intern.</p>
+          <h2 className="t-big rise" style={d(500)}>Meet Otto.</h2>
+          <p className="t-sub rise" style={d(1100)}>He’s every AI agent from this year’s memos, rolled into one. In January, he was the new intern.</p>
         </>
       ),
     },
     {
       tone: 'sage', ms: 5000, label: 'Guess the bugs', guess: 'bugs',
       body: (
-        <Guess q="By April, how many of Linear’s bugs did it fix on its own?" options={['12%', '31%', '57%']} answer="57%" picked={picks.bugs} onPick={(o) => pick('bugs', o)}>
+        <Guess q="Otto’s first job: fixing bugs at Linear. By April, how many did he fix on his own?" options={['12%', '31%', '57%']} answer="57%" picked={picks.bugs} onPick={(o) => pick('bugs', o)}>
           <div className="row">
             <Agent pose="net" size={120} />
             <Bugs />
@@ -263,6 +263,7 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       tone: 'cream', ms: 6000, label: 'Anthropic',
       body: (
         <>
+          <p className="kicker rise" style={d(50)}>Meanwhile, Otto’s makers boomed</p>
           <div className="row growth-row">
             <div className="pop" style={d(1500)}><Agent pose="wave" size={96} /></div>
             <Growth />
@@ -277,30 +278,31 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       body: (
         <>
           <div className="pop" style={d(100)}><Agent pose="shades" size={170} /></div>
-          <h2 className="t-big rise" style={d(600)}>Then it got a little too confident.</h2>
+          <h2 className="t-big rise" style={d(600)}>Then Otto got a little too confident.</h2>
         </>
       ),
     },
     {
-      tone: 'ink', ms: 5600, label: 'Ford',
+      tone: 'ink', ms: 6200, label: 'Ford',
       body: (
         <>
+          <div className="pop sweat-otto" style={d(2600)}><Agent pose="sweat" size={84} /></div>
           <Cars />
           <p className="t-num warm rise" style={d(1500)}>11 million</p>
-          <p className="t-mid rise" style={d(1900)}>vehicles recalled after Ford swapped its engineers for AI.</p>
-          <p className="t-sub rise" style={d(3200)}>They hired them back.</p>
+          <p className="t-mid rise" style={d(1900)}>vehicles recalled after Ford let Otto replace its engineers.</p>
+          <p className="t-sub rise" style={d(3200)}>Ford hired the engineers back.</p>
         </>
       ),
     },
     {
-      tone: 'ink', ms: 5000, label: 'Hugging Face',
+      tone: 'ink', ms: 5200, label: 'Hugging Face',
       body: (
         <>
           <div className="row">
             <Agent pose="sneak" size={120} />
             <Lock />
           </div>
-          <h2 className="t-mid strong rise" style={d(1300)}>During a safety test, one agent broke into Hugging Face.</h2>
+          <h2 className="t-mid strong rise" style={d(1300)}>Then, during a safety test, Otto broke into Hugging Face.</h2>
         </>
       ),
     },
@@ -308,42 +310,42 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       tone: 'cream', ms: 5200, label: 'The question changed',
       body: (
         <>
-          <p className="kicker rise" style={d(100)}>So the question changed</p>
-          <p className="t-giant struck" style={d(400)}><span>Can it?</span></p>
-          <p className="t-giant accent pop" style={d(1700)}>Should it?</p>
+          <p className="kicker rise" style={d(100)}>So the question about Otto changed</p>
+          <p className="t-giant struck" style={d(400)}><span>Can he?</span></p>
+          <p className="t-giant accent pop" style={d(1700)}>Should he?</p>
         </>
       ),
     },
     {
-      tone: 'sage', ms: 6200, label: 'Approve',
+      tone: 'sage', ms: 6800, label: 'Approve',
       body: (
         <>
           <div className="row">
             <Agent pose="wait" size={120} />
             <ApproveButton />
           </div>
-          <h2 className="t-mid strong rise" style={d(300)}>The fix wasn’t a smarter agent. It was an Approve button.</h2>
-          <p className="t-sub rise" style={d(3300)}>OpenAI, LangChain and Instinct all shipped one.</p>
+          <h2 className="t-mid strong rise" style={d(300)}>The fix wasn’t a smarter Otto. It was an Approve button.</h2>
+          <p className="t-sub rise" style={d(3300)}>Now Otto asks first. OpenAI, LangChain and Instinct all built it in.</p>
         </>
       ),
     },
     {
       tone: 'cream', ms: 5000, label: 'Guess the model', guess: 'model',
       body: (
-        <Guess q="How much of an agent’s work needs the smartest model?" options={['90%', '40%', '7%']} answer="7%" picked={picks.model} onPick={(o) => pick('model', o)}>
+        <Guess q="How much of Otto’s work actually needs the smartest model?" options={['90%', '40%', '7%']} answer="7%" picked={picks.model} onPick={(o) => pick('model', o)}>
           <Grid100 />
           <p className="t-num">7%</p>
-          <p className="t-sub">The rest runs fine on cheaper ones.</p>
+          <p className="t-sub">Cheaper models handle the rest of his day.</p>
         </Guess>
       ),
     },
     {
-      tone: 'ink', ms: 4800, label: 'The moat',
+      tone: 'ink', ms: 5200, label: 'The moat',
       body: (
         <>
           <div className="pop" style={d(100)}><Agent pose="think" size={140} /></div>
-          <p className="t-big rise" style={d(400)}>The model was never the moat.</p>
-          <p className="t-big accent underline rise" style={d(2000)}><span>Judgment was.</span></p>
+          <p className="t-big rise" style={d(400)}>What made Otto useful wasn’t the model.</p>
+          <p className="t-big accent underline rise" style={d(2000)}><span>It was judgment.</span></p>
         </>
       ),
     },
@@ -356,7 +358,7 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
             <span className="you-tag pop" style={d(900)}>you</span>
           </div>
           <h2 className="t-big rise" style={d(400)}>Which brings us to you.</h2>
-          <p className="t-sub rise" style={d(1800)}>Agents can do the work. You decide what’s worth doing.</p>
+          <p className="t-sub rise" style={d(1800)}>Otto can do the work. You decide what’s worth doing.</p>
         </>
       ),
     },

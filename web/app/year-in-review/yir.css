@@ -111,7 +111,7 @@
 .bug-spot { fill: #1c1917; }
 .bug-legs { fill: none; stroke: var(--fg); stroke-width: 1.6; stroke-linecap: round; }
 
-.growth-row { align-items: flex-end; gap: 14px; }
+.growth-row { align-items: flex-end; gap: 14px; margin-top: 22px; }
 .sc-growth { display: flex; align-items: flex-end; gap: 6px; height: 150px; width: min(200px, 52vw); }
 .gbar { flex: 1; height: var(--h); min-height: 6px; border-radius: 5px 5px 2px 2px; background: color-mix(in srgb, var(--accent) 55%, transparent); position: relative; transform-origin: bottom; animation: grow-up 450ms cubic-bezier(.34,1.4,.64,1) calc(150ms + var(--i) * 130ms) both; }
 .gbar.top { background: var(--sun); }
@@ -248,3 +248,5 @@
   .yir *, .yir *::before, .yir *::after { animation: none !important; transition: none !important; }
   .ask.answered .ask-front { display: none; }
 }
+
+.sweat-otto { margin-bottom: 10px; }
