@@ -46,6 +46,8 @@
 .t-num { font-size: clamp(84px, 20vw, 160px); line-height: .9; font-weight: 800; letter-spacing: -0.05em; color: var(--accent); margin-top: 6px; }
 .t-num.warm { color: var(--sun); font-size: clamp(64px, 15vw, 128px); }
 .t-giant { font-size: clamp(64px, 15vw, 132px); line-height: 1; font-weight: 800; letter-spacing: -0.045em; }
+.t-giant.q { font-size: clamp(40px, 10.5vw, 58px); line-height: 1.02; text-wrap: balance; }
+.t-giant.q + .t-giant.q { margin-top: 10px; }
 .accent { color: var(--accent); }
 .t-giant.struck { animation: rise 600ms cubic-bezier(.2,.7,.2,1) var(--d) both, dim 500ms ease calc(var(--d) + 900ms) both; }
 .t-giant.struck span { background: linear-gradient(var(--sun), var(--sun)) no-repeat 0 56% / 100% 8px; animation: strike 500ms cubic-bezier(.6,0,.3,1) calc(var(--d) + 800ms) both; }

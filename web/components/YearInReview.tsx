@@ -256,14 +256,14 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
         <>
           <div className="pop" style={d(100)}><Agent pose="intern" size={170} /></div>
           <h2 className="t-big rise" style={d(500)}>Meet Daisy.</h2>
-          <p className="t-sub rise" style={d(1100)}>She’s every AI agent from this year’s memos, rolled into one. In January, she was the new intern.</p>
+          <p className="t-sub rise" style={d(1100)}>Daisy is every AI agent from this year’s memos, rolled into one. In January, they were the new intern.</p>
         </>
       ),
     },
     {
       tone: 'sage', ms: 5000, label: 'Guess the bugs', guess: 'bugs',
       body: (
-        <Guess q="Daisy’s first job: fixing bugs at Linear. By April, how many did she fix on her own?" options={['12%', '31%', '57%']} answer="57%" picked={picks.bugs} onPick={(o) => pick('bugs', o)}>
+        <Guess q="Daisy’s first job: fixing bugs at Linear. By April, how many did Daisy fix on their own?" options={['12%', '31%', '57%']} answer="57%" picked={picks.bugs} onPick={(o) => pick('bugs', o)}>
           <div className="row">
             <Agent pose="net" size={120} />
             <Bugs />
@@ -324,9 +324,9 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       tone: 'cream', ms: 5200, label: 'The question changed',
       body: (
         <>
-          <p className="kicker rise" style={d(100)}>So the question about Daisy changed</p>
-          <p className="t-giant struck" style={d(400)}><span>Can she?</span></p>
-          <p className="t-giant accent pop" style={d(1700)}>Should she?</p>
+          <p className="kicker rise" style={d(100)}>So the question changed</p>
+          <p className="t-giant q struck" style={d(400)}><span>Can they build it?</span></p>
+          <p className="t-giant q accent pop" style={d(1700)}>Should they build it?</p>
         </>
       ),
     },
@@ -349,7 +349,7 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
         <Guess q="How much of Daisy’s work actually needs the smartest model?" options={['90%', '40%', '7%']} answer="7%" picked={picks.model} onPick={(o) => pick('model', o)}>
           <Grid100 />
           <p className="t-num">7%</p>
-          <p className="t-sub">Cheaper models handle the rest of her day.</p>
+          <p className="t-sub">Cheaper models handle the rest of Daisy’s day.</p>
         </Guess>
       ),
     },
