@@ -29,6 +29,24 @@ function itemsTracked(): number {
     }, 0);
 }
 
+/** Sums underrepresented_voices (or legacy women_voices) from 2026 daily frontmatter. */
+function voicesFeatured(): number {
+  const dirs = [
+    path.resolve(process.cwd(), 'updates', 'daily', '2026'),
+    path.resolve(process.cwd(), '..', 'updates', 'daily', '2026'),
+  ];
+  const dir = dirs.find((d) => fs.existsSync(d));
+  if (!dir) return 0;
+  return fs
+    .readdirSync(dir)
+    .filter((f) => /^2026-\d{2}-\d{2}\.md$/.test(f))
+    .reduce((sum, f) => {
+      const head = fs.readFileSync(path.join(dir, f), 'utf8').slice(0, 2000);
+      const m = head.match(/^(?:underrepresented_voices|women_voices):\s*(\d+)/m);
+      return sum + (m ? Number(m[1]) : 0);
+    }, 0);
+}
+
 export default function YearInReviewPage() {
   const s = getThemesSummary();
   const top = s ? [...s.themes].sort((a, b) => b.count - a.count)[0] : null;
@@ -36,6 +54,7 @@ export default function YearInReviewPage() {
     <YearInReview
       memos={s?.total ?? 0}
       items={itemsTracked()}
+      voices={voicesFeatured()}
       topTheme={top?.name ?? 'Agents'}
       topShare={top?.share ?? 0}
     />

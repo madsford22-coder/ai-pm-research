@@ -265,3 +265,22 @@
 }
 
 .sweat-otto { margin-bottom: 10px; }
+
+/* rollout + voices */
+.sc-org { width: min(280px, 76vw); height: auto; overflow: visible; margin: 4px 0 18px; }
+.org-line { stroke: color-mix(in srgb, var(--fg) 25%, transparent); stroke-width: 2; }
+.org-exec rect { fill: color-mix(in srgb, var(--fg) 10%, transparent); stroke: color-mix(in srgb, var(--fg) 25%, transparent); stroke-width: 1.5; }
+.org-exec text { font: 700 11px/1 var(--font-sans, Inter, sans-serif); fill: var(--muted); text-anchor: middle; }
+.org-node circle:first-child { fill: color-mix(in srgb, var(--fg) 12%, transparent); }
+.org-petal { fill: #fff; stroke: #e2dccf; stroke-width: .6; }
+.org-bloom { transform-box: fill-box; transform-origin: center; animation: bloom 450ms cubic-bezier(.34,1.56,.64,1) calc(1300ms + var(--i) * 280ms) both; }
+.org-node { animation: none; }
+.org-core { fill: var(--sun); animation: pop 400ms cubic-bezier(.34,1.56,.64,1) calc(1250ms + var(--i) * 280ms) both; }
+@keyframes bloom { from { opacity: 0; transform: scale(0); } }
+.yq { max-width: 30ch; margin: 20px auto 0; text-align: center; }
+.yq p { text-wrap: balance; font-size: 18px; line-height: 1.35; font-weight: 600; font-style: normal; color: var(--fg); }
+.yq cite { text-wrap: balance; display: block; margin-top: 6px; font-size: 13px; font-style: normal; color: var(--muted); }
+.yq cite a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.yq-list .yq { margin-top: 18px; }
+.yq-list { margin-top: 4px; }
+@media (max-height: 700px) { .yq p { font-size: 16px; } .yq-list .yq { margin-top: 12px; } }

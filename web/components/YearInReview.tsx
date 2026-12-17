@@ -7,6 +7,7 @@ import SubscribeForm from '@/components/SubscribeForm';
 interface Props {
   memos: number;
   items: number;
+  voices: number;
   topTheme: string;
   topShare: number;
 }
@@ -202,6 +203,33 @@ function Sun() {
   );
 }
 
+function OrgChart() {
+  const team = [0, 1, 2, 3, 4];
+  const order = [2, 1, 3, 0, 4];
+  return (
+    <svg className="sc-org" viewBox="0 0 260 120" aria-hidden="true">
+      <line x1="130" y1="34" x2="130" y2="58" className="org-line" />
+      <line x1="30" y1="58" x2="230" y2="58" className="org-line" />
+      {team.map((k) => <line key={k} x1={30 + k * 50} y1="58" x2={30 + k * 50} y2="80" className="org-line" />)}
+      <g className="org-exec">
+        <rect x="104" y="6" width="52" height="28" rx="8" />
+        <text x="130" y="24">AI plan</text>
+      </g>
+      {team.map((k) => (
+        <g key={k} className="org-node" style={{ ['--i' as string]: order.indexOf(k) }}>
+          <circle cx={30 + k * 50} cy="96" r="14" />
+          <g className="org-bloom">
+            {Array.from({ length: 6 }).map((_, j) => (
+              <ellipse key={j} cx={30 + k * 50} cy="88.5" rx="2.6" ry="4.6" transform={`rotate(${j * 60} ${30 + k * 50} 96)`} className="org-petal" />
+            ))}
+          </g>
+          <circle cx={30 + k * 50} cy="96" r="3.6" className="org-core" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 function Guess({ q, options, answer, picked, onPick, children }: {
   q: string; options: string[]; answer: string; picked?: string; onPick: (o: string) => void; children: React.ReactNode;
 }) {
@@ -230,7 +258,7 @@ function Guess({ q, options, answer, picked, onPick, children }: {
 
 /* ---------- the story ---------- */
 
-export default function YearInReview({ memos, items, topTheme, topShare }: Props) {
+export default function YearInReview({ memos, items, voices, topTheme, topShare }: Props) {
   const [picks, setPicks] = useState<Record<string, string>>({});
   const elapsed = useRef(0);
   const pick = useCallback((id: string, o: string) => {
@@ -354,6 +382,20 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       ),
     },
     {
+      tone: 'sage', ms: 7600, label: 'Rollout',
+      body: (
+        <>
+          <p className="kicker rise" style={d(50)}>Then came the hard part</p>
+          <OrgChart />
+          <h2 className="t-mid strong rise" style={d(500)}>Getting a whole company to actually use Daisy.</h2>
+          <blockquote className="yq rise" style={d(3000)}>
+            <p>“The people closest to the process are the ones leaning into Notion AI.”</p>
+            <cite><a href="https://www.notion.com/blog/research-on-the-shape-of-ai-at-work" target="_blank" rel="noopener noreferrer">Jessica Zhang, Notion</a>, on who really drives AI adoption</cite>
+          </blockquote>
+        </>
+      ),
+    },
+    {
       tone: 'ink', ms: 5200, label: 'The moat',
       body: (
         <>
@@ -377,6 +419,26 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
       ),
     },
     {
+      tone: 'cream', ms: 10500, label: 'Voices',
+      body: (
+        <>
+          <p className="kicker rise" style={d(50)}>This year’s story was told by</p>
+          <p className="t-num rise" style={d(300)}>{voices}</p>
+          <p className="t-mid strong rise" style={d(700)}>underrepresented voices, featured since March.</p>
+          <div className="yq-list">
+            <blockquote className="yq rise" style={d(2200)}>
+              <p>“When AI agents act for us, their loyalty becomes part of our freedom.”</p>
+              <cite><a href="https://ideas.imbue.com/p/who-does-your-ai-serve" target="_blank" rel="noopener noreferrer">Kanjun Qiu, Imbue</a></cite>
+            </blockquote>
+            <blockquote className="yq rise" style={d(5200)}>
+              <p>“The key is to prioritize opportunities, not solutions.”</p>
+              <cite><a href="https://www.producttalk.org/where-discovery-starts/" target="_blank" rel="noopener noreferrer">Teresa Torres, Product Talk</a></cite>
+            </blockquote>
+          </div>
+        </>
+      ),
+    },
+    {
       tone: 'sage', ms: 0, label: '2026, wrapped',
       body: (
         <div className="wrap-card flip" style={d(100)}>
@@ -386,7 +448,7 @@ export default function YearInReview({ memos, items, topTheme, topShare }: Props
           </div>
           <dl className="wrap-grid">
             <div className="rise" style={d(400)}><dt>Mornings</dt><dd>{memos}</dd></div>
-            <div className="rise" style={d(550)}><dt>Updates read</dt><dd>{items}</dd></div>
+            <div className="rise" style={d(550)}><dt>Voices amplified</dt><dd>{voices}</dd><small>underrepresented, since March</small></div>
             <div className="rise" style={d(700)}><dt>Top theme</dt><dd>{topTheme}</dd><small>in {Math.round(topShare * 100)}% of memos</small></div>
             <div className="rise" style={d(850)}><dt>Word of the year</dt><dd>Control</dd></div>
             <div className="wide rise" style={d(1000)}><dt>Plot twist</dt><dd>11M recalled vehicles</dd></div>
