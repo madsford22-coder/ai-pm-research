@@ -247,6 +247,21 @@
 
 @media (min-width: 900px) and (min-height: 760px) {
   .yir-inner { zoom: 1.2; }
+  .wrap-card { zoom: .88; }
+}
+@media (min-width: 1200px) and (min-height: 860px) {
+  .yir-inner { zoom: 1.38; }
+  .yir-progress, .yir-bar-row { max-width: 960px; }
+  .yir-top { padding-top: 18px; }
+  .yir-brand, .yir-hint { font-size: 13px; }
+}
+@media (min-width: 1500px) and (min-height: 960px) {
+  .yir-inner { zoom: 1.55; }
+  .yir-progress, .yir-bar-row { max-width: 1120px; }
+}
+@media (min-width: 1800px) and (min-height: 1100px) {
+  .yir-inner { zoom: 1.75; }
+  .yir-progress, .yir-bar-row { max-width: 1280px; }
 }
 @media (max-width: 640px) {
   .yir-slide { padding: 0 18px; }
