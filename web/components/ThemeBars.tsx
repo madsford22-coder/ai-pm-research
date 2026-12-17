@@ -17,7 +17,7 @@ export default function ThemeBars({ data }: { data: SidebarThemes }) {
         <Link href="/themes" className="text-xs text-[#5a7a3a] dark:text-[#8db870] hover:underline">See all</Link>
       </div>
       <ul className="space-y-1.5 px-3">
-        {data.themes.map((t) => (
+        {data.themes.slice(0, 5).map((t) => (
           <li key={t.name} title={`${t.name}: in ${Math.round(t.share * 100)}% of memos (${t.count} of ${data.total})${t.peak ? `. Peak ${t.peak}.` : ''}`}>
             <div className="flex justify-between text-[13px] text-[#44403c] dark:text-[#c8c4bc]">
               <span>{t.name}</span>

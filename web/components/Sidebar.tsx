@@ -375,7 +375,7 @@ export default function Sidebar({ themes }: { themes?: SidebarThemes | null }) {
       >
         {/* One scroll area for the whole menu. On desktop the footer stays pinned to the bottom. */}
         <div
-          className="h-full overflow-y-auto overscroll-contain flex flex-col"
+          className="h-full overflow-y-auto overscroll-contain flex flex-col lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden"
           onClick={(e) => {
             // Close after tapping any link, even one to the current page
             if ((e.target as HTMLElement).closest('a')) setIsOpen(false);
