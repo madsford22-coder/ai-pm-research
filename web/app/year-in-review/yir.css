@@ -152,7 +152,7 @@
 
 /* you */
 .row.you { align-items: center; gap: 4px; }
-.you-tag { padding: 10px 18px; border-radius: 999px; background: var(--fg); color: var(--bg); font-weight: 800; font-size: 22px; transform: rotate(-4deg); }
+.you-tag { padding: 10px 18px; border-radius: 999px; background: #5a7a3a; color: #faf8f5; font-weight: 800; font-size: 22px; transform: rotate(-4deg); }
 
 /* sun */
 .sc-sun { width: min(100%, 380px); height: auto; overflow: visible; margin-bottom: 8px; }
