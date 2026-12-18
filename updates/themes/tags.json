@@ -1837,6 +1837,12 @@
    "Evals",
    "Agents",
    "Inference costs"
+  ],
+  "2026-12-18": [
+   "Agents",
+   "Memory",
+   "MCP & integrations",
+   "Trust & safety"
   ]
  }
 }

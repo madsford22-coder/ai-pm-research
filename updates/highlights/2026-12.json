@@ -1,11 +1,11 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-17T14:15:56.885Z",
-  "issueCount": 17,
+  "updatedAt": "2026-12-18T14:15:58.391Z",
+  "issueCount": 18,
   "strategic": {
     "source": "OpenAI",
-    "headline": "GPT-6.3 Astra ships, lands on Bedrock and Vercel same day",
-    "why": "Same-day multi-platform availability shows the old model-rollout lag has disappeared.",
+    "headline": "GPT-6.3 Astra launches on three platforms the same day",
+    "why": "Same-day availability on Bedrock, Vercel, and ChatGPT shows model-release lag for vendors has nearly vanished.",
     "url": "https://openai.com/index/introducing-gpt-6-3-astra",
     "date": "2026-12-11",
     "issueUrl": "/updates/daily/2026/2026-12-11"
@@ -13,15 +13,15 @@
   "underrepresented": {
     "source": "Kanjun Qiu",
     "headline": "Kanjun Qiu asks who personal AI agents really serve",
-    "why": "Raises a design question PMs must answer before shipping agent features that act for users.",
+    "why": "Raises a core design question for anyone building agents that act on a user's behalf: whose interests they serve.",
     "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
     "date": "2026-12-17",
     "issueUrl": "/updates/daily/2026/2026-12-17"
   },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres: discovery doesn't need a blank-page start",
-    "why": "Gives PMs permission and a guide to start discovery from a solution or need, not just an outcome.",
+    "headline": "Teresa Torres says discovery can start from a solution",
+    "why": "Gives PMs a practical guide to start discovery from an idea instead of forcing a blank-slate process.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
