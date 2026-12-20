@@ -704,6 +704,22 @@ This file defines which companies and products matter for product management–f
 
 ---
 
+## Nori
+**Category:** Consumer AI agents
+**Why we track them:** San Francisco startup (Domus Next Inc.) behind the Nori family app and the 15.6-inch Nori Family Hub screen, used by 200,000+ families. On Dec 8, 2026 it launched SuperNori, an agent built around shared family context: it plans meals around allergies, sends grocery lists to Instacart, places calls, and buys things only after a family member approves. A leading case of a personal agent moving from organizing tasks to doing them, outside work and coding.
+**What to watch for:**
+- SuperNori rollout to app-only users without a Hub (promised for January 2027)
+- Pricing: Nori AI Plus at $59.99/year and the add-on for browser, calls and email
+- Approval and autonomy design: what needs a yes, and what families let it do on its own
+- New actions, integrations and trust or safety issues with shared household data
+**Ignore unless:**
+- Hardware sales, holiday discounts or funding news with no agent or product signal
+**Primary sources:**
+- https://heynori.com/article (feed_url: scrape)
+- https://supernori.heynori.com/ (feed_url: scrape)
+
+---
+
 ## The AI Daily Brief
 **Category:** Media / Signal aggregation
 **Why we track them:** Top-ranked daily AI podcast (#4 in US Technology). Nathaniel Whittemore surfaces product-relevant signals across the AI landscape daily — useful for catching launches and patterns that RSS feeds from tracked companies may miss.
