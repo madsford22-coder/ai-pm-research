@@ -1170,3 +1170,15 @@ This file defines whose public thinking and product commentary should be treated
 **Primary platforms:**
 - Twitter/X: @rsg
 
+---
+
+## Mira Murati
+**Role:** CEO, Thinking Machines Lab (former OpenAI CTO)
+**Why they matter:** Leads one of the few independent frontier labs. Announces Inkling and Tinker releases and the lab's product direction.
+**Signal types to watch for:**
+- Inkling Interaction and Tinker launches and access changes
+- Views on real-time, collaborative AI products
+**Primary platforms:**
+- Twitter/X: @miramurati
+- Blog: https://thinkingmachines.ai/blog/
+

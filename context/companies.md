@@ -689,6 +689,21 @@ This file defines which companies and products matter for product management–f
 
 ---
 
+## Thinking Machines Lab
+**Category:** Frontier AI lab
+**Why we track them:** Mira Murati's lab (former OpenAI CTO). Makes Tinker, a fine-tuning API, and the Inkling models. On Dec 17, 2026 it opened a free US preview of Inkling Interaction, a real-time voice, video and screen model that listens and talks at once while running tools. It competes with GPT-Live and Gemini Live Duplex.
+**What to watch for:**
+- Inkling Interaction access: playground limits, Interaction API waitlist opening, pricing
+- New Inkling models and Tinker features developers can use
+- Open-weights decisions and research posts that change how products get built
+**Ignore unless:**
+- Funding, valuation or staffing news with no product signal
+**Primary sources:**
+- https://thinkingmachines.ai/blog/ (feed_url: scrape)
+- https://thinkingmachines.ai/news/ (feed_url: scrape)
+
+---
+
 ## The AI Daily Brief
 **Category:** Media / Signal aggregation
 **Why we track them:** Top-ranked daily AI podcast (#4 in US Technology). Nathaniel Whittemore surfaces product-relevant signals across the AI landscape daily — useful for catching launches and patterns that RSS feeds from tracked companies may miss.
