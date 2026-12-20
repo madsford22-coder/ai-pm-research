@@ -21,7 +21,8 @@ if (fs.existsSync(toolingNodeModules)) {
   require('module')._initPaths();
 }
 
-const { google } = require('googleapis');
+// googleapis is loaded lazily so the email builder can be used (and tested) without it
+const getGoogle = () => require('googleapis').google;
 
 const CONFIG = {
   recipientEmail: process.env.NOTIFICATION_EMAIL || 'YOUR_EMAIL@gmail.com',
@@ -33,7 +34,7 @@ const CONFIG = {
 function getOAuth2Client() {
   const credentials = JSON.parse(fs.readFileSync(CONFIG.credentialsPath, 'utf-8'));
   const { client_secret, client_id, redirect_uris } = credentials.installed || credentials.web;
-  return new google.auth.OAuth2(client_id, client_secret, redirect_uris[0]);
+  return new (getGoogle().auth.OAuth2)(client_id, client_secret, redirect_uris[0]);
 }
 
 async function getGmailClient() {
@@ -43,7 +44,7 @@ async function getGmailClient() {
   }
   const token = JSON.parse(fs.readFileSync(CONFIG.tokenPath, 'utf-8'));
   oAuth2Client.setCredentials(token);
-  return google.gmail({ version: 'v1', auth: oAuth2Client });
+  return getGoogle().gmail({ version: 'v1', auth: oAuth2Client });
 }
 
 function createMessage(to, subject, body) {
@@ -177,7 +178,65 @@ function formatDate(dateStr) {
   });
 }
 
-function generatePreviewEmail({ date, title, shortVersion, items, quickHits, readMoreUrl }) {
+/**
+ * Pipeline health block for Madison's notification email only. It is built
+ * from /tmp/source-health-DATE.json and never touches the memo file, so it can
+ * never reach the Buttondown broadcast to subscribers.
+ *
+ * Shows when something needs attention (a new self-heal, a source that just
+ * broke, or a missed model launch). On Mondays it always shows the weekly
+ * summary line.
+ */
+function generateHealthBlock(report, date) {
+  if (!report) return '';
+  const sh = report.sourceHealth;
+  const sweep = report.launchSweep;
+  const isMonday = new Date(date + 'T12:00:00Z').getUTCDay() === 1;
+  const newFixes = sh ? sh.fixes.filter(f => (sh.newFixes || []).includes(f.url)) : [];
+  const broke = sh ? sh.newlyUnhealthy.filter(b => !sh.fixes.some(f => f.url === b.url)) : [];
+  const missed = sweep ? sweep.uncovered : [];
+  if (!isMonday && !newFixes.length && !broke.length && !missed.length) return '';
+
+  const li = t => `<li style="font-size:13px; line-height:1.6; color:#444; margin:0 0 6px;">${t}</li>`;
+  const list = items => items.length ? `<ul style="margin:6px 0 14px; padding-left:18px;">${items.join('')}</ul>` : '';
+  const h = t => `<p style="margin:10px 0 0; font-size:13px; font-weight:bold; color:#1a1a1a;">${t}</p>`;
+  let html = '';
+
+  if (sh && isMonday) {
+    const t = sh.totals;
+    const stale = sh.results.filter(r => r.status === 'broken' || r.status === 'stale').length;
+    html += `<p style="margin:0 0 6px; font-size:14px; color:#1a1a1a;">Weekly check: ${t.companiesHealthy} of ${t.companies} companies have a working source. ${t.healthy || 0} of ${t.sources} sources posted in the last 14 days, ${stale} broken or stale, ${sh.fixes.length} running on an automatic fix.</p>`;
+    if (sh.blind.length) html += `<p style="margin:0 0 6px; font-size:13px; color:#555;">No working feed (web search only): ${escapeHtml(sh.blind.join(', '))}</p>`;
+  }
+  if (missed.length) {
+    html += h('Missed model launches, added to today\'s memo as catch-up');
+    html += list(missed.map(l => li(`<strong>${escapeHtml(l.lab)}</strong>: ${l.url ? `<a href="${escapeHtml(l.url)}" style="color:#555;">${escapeHtml(l.model)}</a>` : escapeHtml(l.model)}${l.date ? ` (${escapeHtml(l.date)})` : ''}`)));
+  }
+  const fixesToShow = isMonday && sh ? sh.fixes : newFixes;
+  if (fixesToShow.length) {
+    html += h(isMonday ? 'Automatic fixes in use (ask Computer to make them permanent)' : 'New automatic fix (used automatically; ask Computer to make it permanent)');
+    html += list(fixesToShow.map(f => li(`<strong>${escapeHtml(f.company)}</strong>: ${escapeHtml(f.url)} now read from ${escapeHtml(f.newFeed)}`)));
+  }
+  if (broke.length) {
+    html += h('Sources that just stopped working (no fix found)');
+    html += list(broke.map(b => li(`<strong>${escapeHtml(b.company)}</strong>: ${escapeHtml(b.url)} (${escapeHtml(b.detail || b.status)})`)));
+  }
+  return `
+    <div style="border:1px solid #e3e3e3; border-radius:6px; padding:18px 22px; margin:0 0 32px;">
+      <p style="margin:0 0 10px; font-size:11px; font-weight:bold; letter-spacing:0.08em; text-transform:uppercase; color:#888;">Pipeline health &middot; only you get this</p>
+      ${html}
+    </div>`;
+}
+
+function readHealthReport(healthPath) {
+  try {
+    return healthPath && fs.existsSync(healthPath) ? JSON.parse(fs.readFileSync(healthPath, 'utf-8')) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function generatePreviewEmail({ date, title, shortVersion, items, quickHits, readMoreUrl, healthHtml = '' }) {
   const formattedDate = formatDate(date);
   const previewItems = items.slice(0, 3);
 
@@ -223,6 +282,8 @@ function generatePreviewEmail({ date, title, shortVersion, items, quickHits, rea
       <p style="margin:0; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#888; font-weight:600;">AI PM Research</p>
       <p style="margin:4px 0 0; font-size:13px; color:#888;">${formattedDate}</p>
     </div>
+
+    ${healthHtml}
 
     <h1 style="font-size:24px; line-height:1.35; margin:0 0 20px; font-weight:700;">${escapeHtml(title || 'Daily PM Research Update')}</h1>
 
@@ -306,7 +367,7 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function buildEmailFromFile(date, success, errors, steps = {}, runUrl = null) {
+function buildEmailFromFile(date, success, errors, steps = {}, runUrl = null, healthReport = null) {
   const filePath = path.join(__dirname, '..', `updates/daily/${date.split('-')[0]}/${date}.md`);
 
   if (!success) {
@@ -338,7 +399,7 @@ function buildEmailFromFile(date, success, errors, steps = {}, runUrl = null) {
 
   return {
     subject,
-    html: generatePreviewEmail({ date, title, shortVersion, items, quickHits, readMoreUrl }),
+    html: generatePreviewEmail({ date, title, shortVersion, items, quickHits, readMoreUrl, healthHtml: generateHealthBlock(healthReport, date) }),
   };
 }
 
@@ -372,7 +433,9 @@ async function main() {
   }
 
   const runUrl = runUrlArg ? runUrlArg.split('=').slice(1).join('=') : null;
-  const { subject, html } = buildEmailFromFile(today, success, errors, steps, runUrl);
+  const healthArg = args.find(a => a.startsWith('--health='));
+  const healthReport = readHealthReport(healthArg ? healthArg.split('=').slice(1).join('=') : `/tmp/source-health-${today}.json`);
+  const { subject, html } = buildEmailFromFile(today, success, errors, steps, runUrl, healthReport);
 
   if (generateOnly) {
     const outputPath = outputArg ? outputArg.split('=')[1] : '/tmp/email-preview.html';
@@ -394,4 +457,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { parseShortVersion, parseItems, parseQuickHits, stripMarkdown, buildEmailFromFile, generatePreviewEmail, generateFailureEmail };
+module.exports = { generateHealthBlock, parseShortVersion, parseItems, parseQuickHits, stripMarkdown, buildEmailFromFile, generatePreviewEmail, generateFailureEmail };

@@ -1,0 +1,140 @@
+/**
+ * Frontier model launch sweep
+ *
+ * A backstop that does not depend on our configured sources. Once a day it asks
+ * Claude (with web search) which frontier models launched in the last 14 days,
+ * then checks the last 14 days of memos for each one. Anything never mentioned
+ * becomes a required catch-up item for today's memo.
+ *
+ * This would have caught Gemini 4 Neon (Nov 18, 2026) the next morning even
+ * though the Google source was broken.
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+const SWEEP_DAYS = 14;
+const MODEL = 'claude-sonnet-5';
+const FALLBACK_MODEL = 'claude-haiku-4-5-20251001';
+const LABS = ['OpenAI', 'Anthropic', 'Google / Google DeepMind', 'Meta', 'xAI', 'Mistral', 'DeepSeek', 'Alibaba Qwen', 'Microsoft', 'Amazon'];
+
+function buildPrompt(today, days = SWEEP_DAYS) {
+  const since = new Date(new Date(today + 'T12:00:00Z').getTime() - days * 86400000).toISOString().slice(0, 10);
+  return `Today is ${today}. List every new AI model or model version that was publicly released or made generally available between ${since} and ${today} by these labs: ${LABS.join(', ')}.
+
+Include: new frontier models, new versions or point releases (for example "4.1"), new model tiers (fast, small, reasoning, cyber, voice, image, video, music), and major rollouts of an existing model to a new product surface (for example a model coming to Search or to an API).
+Exclude: rumors, leaks, research papers with no release, benchmarks, and funding news.
+
+Rules:
+- Use at most 5 web searches.
+- Only report launches you found a first-party source or reputable news report for. Do not guess.
+- Use the official model name exactly as the lab writes it.
+
+Reply with only a JSON array, no prose. Each element:
+{"lab": "...", "model": "...", "date": "YYYY-MM-DD", "what": "one sentence on what shipped", "url": "https://..."}
+If there were none, reply [].`;
+}
+
+function parseLaunches(text) {
+  const start = text.indexOf('[');
+  const end = text.lastIndexOf(']');
+  if (start === -1 || end <= start) return [];
+  try {
+    const arr = JSON.parse(text.slice(start, end + 1));
+    return arr.filter(x => x && x.model && x.lab).map(x => ({
+      lab: String(x.lab).trim(),
+      model: String(x.model).trim(),
+      date: x.date ? String(x.date).slice(0, 10) : null,
+      what: x.what ? String(x.what).trim() : '',
+      url: x.url ? String(x.url).trim() : null,
+    }));
+  } catch (_) {
+    return [];
+  }
+}
+
+async function findLaunches(anthropic, today) {
+  const prompt = buildPrompt(today);
+  let lastErr = null;
+  for (const model of [MODEL, FALLBACK_MODEL]) {
+    try {
+      const request = {
+        model,
+        max_tokens: 2048,
+        tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 5 }],
+        messages: [{ role: 'user', content: prompt }],
+      };
+      if (model.startsWith('claude-sonnet-5')) request.thinking = { type: 'disabled' };
+      const response = await anthropic.messages.create(request);
+      const text = response.content.filter(b => b.type === 'text').map(b => b.text).join('\n');
+      return parseLaunches(text);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error('launch sweep failed');
+}
+
+const LAB_WORDS = /\b(google|deepmind|openai|anthropic|meta|xai|mistral|deepseek|alibaba|qwen|microsoft|amazon|ai)\b/gi;
+
+/**
+ * Search terms for a model name, strictest first. "Gemini 4 Neon" ->
+ * ["gemini 4 neon", "gemini-4-neon", "neon"]. A distinctive last word is only
+ * used when it is not a generic tier word.
+ */
+const GENERIC = new Set(['pro', 'mini', 'flash', 'lite', 'max', 'nano', 'turbo', 'plus', 'ultra', 'preview', 'model', 'fast', 'large', 'small', 'medium', 'opus', 'sonnet', 'haiku', 'live', 'image', 'video']);
+function matchTerms(modelName) {
+  const base = modelName.replace(LAB_WORDS, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  const terms = new Set([base, base.replace(/\s+/g, '-')]);
+  const words = base.split(' ').filter(w => /[a-z]/.test(w));
+  const distinctive = words.filter(w => w.length >= 4 && !GENERIC.has(w) && !/^(gemini|gpt|claude|llama|grok|codestral|phi|nova|veo|imagen)$/.test(w));
+  // Only fall back to a single distinctive word when the name has a version number elsewhere
+  if (distinctive.length === 1 && words.length > 1) terms.add(distinctive[0]);
+  return [...terms].filter(Boolean);
+}
+
+/** Read memo text for the window ending today (exclusive), plus the current monthly summary */
+function recentMemoText(updatesDir, today, days = SWEEP_DAYS) {
+  const end = new Date(today + 'T12:00:00Z');
+  let text = '';
+  for (let i = 1; i <= days; i++) {
+    const d = new Date(end.getTime() - i * 86400000).toISOString().slice(0, 10);
+    const f = path.join(updatesDir, 'daily', d.slice(0, 4), `${d}.md`);
+    if (fs.existsSync(f)) text += '\n' + fs.readFileSync(f, 'utf-8');
+  }
+  return text.toLowerCase();
+}
+
+function findUncovered(launches, memoText) {
+  return launches.filter(l => !matchTerms(l.model).some(t => memoText.includes(t)));
+}
+
+async function launchSweepPipeline({ anthropic, today, updatesDir }) {
+  const launches = await findLaunches(anthropic, today);
+  const memoText = recentMemoText(updatesDir, today);
+  const uncovered = findUncovered(launches, memoText);
+  return { today, launches, uncovered };
+}
+
+function formatSweepMarkdown(result) {
+  if (!result.uncovered.length) {
+    return `Checked ${result.launches.length} frontier model launches from the last ${SWEEP_DAYS} days. All were already covered in recent memos.`;
+  }
+  const lines = [
+    `REQUIRED CATCH-UP: these frontier model launches from the last ${SWEEP_DAYS} days never appeared in a memo. Cover each one today as a short catch-up item (label it "Catch-up"), with what shipped, pricing and availability if known, and why it matters for PMs. Verify each against its source before writing.`,
+    '',
+  ];
+  result.uncovered.forEach(l => lines.push(`- ${l.lab}: ${l.model} (${l.date || 'date unknown'}) - ${l.what} ${l.url || ''}`.trim()));
+  return lines.join('\n');
+}
+
+module.exports = {
+  launchSweepPipeline,
+  formatSweepMarkdown,
+  // exported for tests
+  buildPrompt,
+  parseLaunches,
+  matchTerms,
+  findUncovered,
+  recentMemoText,
+};

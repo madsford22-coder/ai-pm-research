@@ -1,0 +1,44 @@
+const { generateHealthBlock, buildEmailFromFile } = require('../send-email-notification');
+
+const report = {
+  sourceHealth: {
+    totals: { sources: 67, companies: 39, companiesHealthy: 36, healthy: 40 },
+    results: [{ status: 'broken' }],
+    fixes: [{ company: 'Vercel', url: 'https://vercel.com/changelog', newFeed: 'https://vercel.com/changelog/feed' }],
+    newFixes: ['https://vercel.com/changelog'],
+    newlyUnhealthy: [{ company: 'Adobe', url: 'https://blog.adobe.com/', status: 'broken', detail: 'HTTP 404' }],
+    blind: ['Perplexity'],
+  },
+  launchSweep: { uncovered: [{ lab: 'Google', model: 'Gemini Titanium', date: '2026-12-16', url: 'https://deepmind.google/' }] },
+};
+
+describe('pipeline health in the notification email', () => {
+  test('shows missed launches, new fixes and new breakages', () => {
+    const html = generateHealthBlock(report, '2026-12-20'); // Sunday
+    expect(html).toContain('only you get this');
+    expect(html).toContain('Gemini Titanium');
+    expect(html).toContain('vercel.com/changelog/feed');
+    expect(html).toContain('Adobe');
+    expect(html).not.toContain('Weekly check');
+  });
+
+  test('stays out of the email on a clean non-Monday', () => {
+    const clean = { sourceHealth: { ...report.sourceHealth, newFixes: [], newlyUnhealthy: [] }, launchSweep: { uncovered: [] } };
+    expect(generateHealthBlock(clean, '2026-12-20')).toBe('');
+  });
+
+  test('Mondays always get the weekly summary line', () => {
+    const clean = { sourceHealth: { ...report.sourceHealth, newFixes: [], newlyUnhealthy: [] }, launchSweep: { uncovered: [] } };
+    const html = generateHealthBlock(clean, '2026-12-21');
+    expect(html).toContain('Weekly check: 36 of 39 companies have a working source');
+    expect(html).toContain('Perplexity');
+  });
+
+  test('the subscriber broadcast path never includes pipeline health', () => {
+    // send-buttondown-broadcast.js calls buildEmailFromFile(today, true, null) with no report
+    const { html } = buildEmailFromFile('2026-12-20', true, null);
+    expect(html).not.toContain('Pipeline health');
+    const withReport = buildEmailFromFile('2026-12-20', true, null, {}, null, report).html;
+    expect(withReport).toContain('Pipeline health');
+  });
+});

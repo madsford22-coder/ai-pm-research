@@ -62,11 +62,35 @@ echo "## Company Updates (Last 2 Days)" >> "$OUTPUT_FILE"
 echo "==========================================" >> "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
 
-node scripts/check-company-updates.js --days 2 --format markdown >> "$OUTPUT_FILE" 2>&1 || {
+# Source health check: classify every source and self-heal broken feeds for
+# today. Writes a healed copy of companies.md; context/companies.md is never
+# edited automatically. The report goes to Madison's notification email only.
+HEALED_FILE="/tmp/companies-healed-${TODAY}.md"
+HEALTH_REPORT="/tmp/source-health-${TODAY}.json"
+rm -f "$HEALTH_REPORT"
+# Output goes to the job log, not $OUTPUT_FILE, so it can never end up in the memo
+echo "Checking source health..."
+node scripts/check-source-health.js --date "$TODAY" --healed-file "$HEALED_FILE" --report-file "$HEALTH_REPORT" || true
+
+COMPANIES_ARG=""
+if [ -s "$HEALED_FILE" ]; then
+    COMPANIES_ARG="--companies-file $HEALED_FILE"
+fi
+
+node scripts/check-company-updates.js --days 2 --format markdown $COMPANIES_ARG >> "$OUTPUT_FILE" 2>&1 || {
     echo "ERROR: Failed to collect company updates" >> "$OUTPUT_FILE"
     echo "Continuing..."
 }
 
+echo "" >> "$OUTPUT_FILE"
+echo "" >> "$OUTPUT_FILE"
+
+# Section 2b: Frontier model launch sweep (backstop independent of sources)
+echo "Running frontier model launch sweep..."
+echo "## Frontier Model Launch Sweep (Last 14 Days)" >> "$OUTPUT_FILE"
+echo "==========================================" >> "$OUTPUT_FILE"
+echo "" >> "$OUTPUT_FILE"
+node scripts/check-model-launches.js --date "$TODAY" --report-file "$HEALTH_REPORT" >> "$OUTPUT_FILE" 2>&1 || true
 echo "" >> "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
 

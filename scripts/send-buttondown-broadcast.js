@@ -17,6 +17,8 @@ async function main() {
     process.exit(1);
   }
 
+  // No health report here on purpose: pipeline health is for Madison's
+  // notification email only and must never reach subscribers.
   const { subject, html } = buildEmailFromFile(today, true, null);
 
   console.log(`📧 Sending Buttondown broadcast: "${subject}"`);

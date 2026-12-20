@@ -1,0 +1,41 @@
+name: Pipeline Health Test
+
+# Manual only. Runs the source health check and the frontier model launch sweep
+# and prints the results. It never commits, never writes a memo and never sends
+# any email.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Date to test as (YYYY-MM-DD). Blank for today.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: tooling/package-lock.json
+      - name: Install dependencies
+        run: cd tooling && npm ci
+      - name: Source health check
+        run: |
+          export TZ=America/Los_Angeles
+          D="${{ inputs.date }}"; [ -z "$D" ] && D=$(date +%Y-%m-%d)
+          echo "D=$D" >> $GITHUB_ENV
+          node scripts/check-source-health.js --date "$D" --state-file /tmp/state.json
+      - name: Launch sweep
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          node scripts/check-model-launches.js --date "$D"
+          echo "---- all launches found ----"
+          node -e "const r=require('/tmp/source-health-$D.json').launchSweep||{};(r.launches||[]).forEach(l=>console.log('-',l.lab,'|',l.model,'|',l.date,'|',l.url))"

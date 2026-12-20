@@ -1,0 +1,608 @@
+{
+  "updated": "2026-12-20",
+  "sources": {
+    "OpenAI | https://openai.com/blog": {
+      "company": "OpenAI",
+      "url": "https://openai.com/blog",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "OpenAI | https://platform.openai.com/docs/changelog": {
+      "company": "OpenAI",
+      "url": "https://platform.openai.com/docs/changelog",
+      "status": "stale",
+      "latest": "2026-05-05",
+      "detail": "newest item 229 days old",
+      "fix": null,
+      "unhealthySince": "2026-12-20"
+    },
+    "Anthropic | https://www.anthropic.com/news": {
+      "company": "Anthropic",
+      "url": "https://www.anthropic.com/news",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Anthropic | https://claude.com/blog": {
+      "company": "Anthropic",
+      "url": "https://claude.com/blog",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 1 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Anthropic | https://docs.anthropic.com/en/release-notes/api": {
+      "company": "Anthropic",
+      "url": "https://docs.anthropic.com/en/release-notes/api",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Google | https://blog.google/innovation-and-ai/models-and-research/gemini-models/": {
+      "company": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Google | https://blog.google/innovation-and-ai/products/gemini-app/": {
+      "company": "Google",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/",
+      "status": "healthy",
+      "latest": "2026-12-14",
+      "detail": "newest item 6 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Google | https://blog.google/innovation-and-ai/": {
+      "company": "Google",
+      "url": "https://blog.google/innovation-and-ai/",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Google | https://blog.google/products-and-platforms/products/search/": {
+      "company": "Google",
+      "url": "https://blog.google/products-and-platforms/products/search/",
+      "status": "healthy",
+      "latest": "2026-12-17",
+      "detail": "newest item 3 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Google | https://blog.google/technology/google-labs/": {
+      "company": "Google",
+      "url": "https://blog.google/technology/google-labs/",
+      "status": "healthy",
+      "latest": "2026-12-15",
+      "detail": "newest item 4 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Google | https://deepmind.google/blog/": {
+      "company": "Google",
+      "url": "https://deepmind.google/blog/",
+      "status": "healthy",
+      "latest": "2026-12-16",
+      "detail": "newest item 3 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Google | https://antigravity.google/blog/": {
+      "company": "Google",
+      "url": "https://antigravity.google/blog/",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Google | https://workspace.google.com/blog": {
+      "company": "Google",
+      "url": "https://workspace.google.com/blog",
+      "status": "broken",
+      "latest": null,
+      "detail": "not a feed: https://workspace.google.com/blog/rss",
+      "fix": null,
+      "unhealthySince": "2026-12-20"
+    },
+    "Google | https://ai.google.dev/gemini-api/docs/changelog": {
+      "company": "Google",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Google | https://antigravity.google/docs/changelog/": {
+      "company": "Google",
+      "url": "https://antigravity.google/docs/changelog/",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Google | https://cloud.google.com/vertex-ai/docs/release-notes": {
+      "company": "Google",
+      "url": "https://cloud.google.com/vertex-ai/docs/release-notes",
+      "status": "healthy",
+      "latest": "2026-12-14",
+      "detail": "newest item 6 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Microsoft | https://blogs.microsoft.com/ai/": {
+      "company": "Microsoft",
+      "url": "https://blogs.microsoft.com/ai/",
+      "status": "healthy",
+      "latest": "2026-12-17",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Microsoft | https://github.blog/category/product/copilot/": {
+      "company": "Microsoft",
+      "url": "https://github.blog/category/product/copilot/",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Microsoft | https://azure.microsoft.com/en-us/updates": {
+      "company": "Microsoft",
+      "url": "https://azure.microsoft.com/en-us/updates",
+      "status": "broken",
+      "latest": null,
+      "detail": "timeout on https://azure.microsoft.com/en-us/updates/?feed=rss",
+      "fix": null,
+      "unhealthySince": "2026-12-20"
+    },
+    "Meta | https://about.fb.com/news/": {
+      "company": "Meta",
+      "url": "https://about.fb.com/news/",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 1 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Meta | https://ai.meta.com/blog/": {
+      "company": "Meta",
+      "url": "https://ai.meta.com/blog/",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "GitHub | https://github.blog/category/product/copilot/": {
+      "company": "GitHub",
+      "url": "https://github.blog/category/product/copilot/",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "GitHub | https://github.blog/changelog/": {
+      "company": "GitHub",
+      "url": "https://github.blog/changelog/",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 1 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Cursor | https://cursor.com/changelog": {
+      "company": "Cursor",
+      "url": "https://cursor.com/changelog",
+      "status": "healthy",
+      "latest": "2026-12-07",
+      "detail": "newest item 13 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Vercel | https://vercel.com/blog": {
+      "company": "Vercel",
+      "url": "https://vercel.com/blog",
+      "status": "healthy",
+      "latest": "2026-12-19",
+      "detail": "newest item 1 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Vercel | https://vercel.com/changelog": {
+      "company": "Vercel",
+      "url": "https://vercel.com/changelog",
+      "status": "healthy",
+      "latest": "2026-12-19",
+      "detail": "newest item 1 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Replicate | https://replicate.com/blog": {
+      "company": "Replicate",
+      "url": "https://replicate.com/blog",
+      "status": "quiet",
+      "latest": "2026-11-03",
+      "detail": "newest item 47 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "LangChain / LangSmith | https://blog.langchain.dev/": {
+      "company": "LangChain / LangSmith",
+      "url": "https://blog.langchain.dev/",
+      "status": "healthy",
+      "latest": "2026-12-19",
+      "detail": "newest item 0 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Mastra | https://mastra.ai/blog": {
+      "company": "Mastra",
+      "url": "https://mastra.ai/blog",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Notion | https://www.notion.com/blog": {
+      "company": "Notion",
+      "url": "https://www.notion.com/blog",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Notion | https://www.notion.com/releases": {
+      "company": "Notion",
+      "url": "https://www.notion.com/releases",
+      "status": "healthy",
+      "latest": "2026-12-16",
+      "detail": "newest item 4 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Perplexity | https://www.perplexity.ai/hub/blog": {
+      "company": "Perplexity",
+      "url": "https://www.perplexity.ai/hub/blog",
+      "status": "broken",
+      "latest": null,
+      "detail": "HTTP 403",
+      "fix": null,
+      "unhealthySince": "2026-12-20"
+    },
+    "Character.AI | https://blog.character.ai": {
+      "company": "Character.AI",
+      "url": "https://blog.character.ai",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Midjourney | https://www.midjourney.com/updates": {
+      "company": "Midjourney",
+      "url": "https://www.midjourney.com/updates",
+      "status": "broken",
+      "latest": null,
+      "detail": "HTTP 403",
+      "fix": null,
+      "unhealthySince": "2026-12-20"
+    },
+    "Runway | https://runway.com/blog": {
+      "company": "Runway",
+      "url": "https://runway.com/blog",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Pika | https://pika.art/blog": {
+      "company": "Pika",
+      "url": "https://pika.art/blog",
+      "status": "quiet",
+      "latest": "2026-11-23",
+      "detail": "newest item 27 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Luma AI | https://lumalabs.ai/blog": {
+      "company": "Luma AI",
+      "url": "https://lumalabs.ai/blog",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "HeyGen | https://www.heygen.com/blog": {
+      "company": "HeyGen",
+      "url": "https://www.heygen.com/blog",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Synthesia | https://www.synthesia.io/blog": {
+      "company": "Synthesia",
+      "url": "https://www.synthesia.io/blog",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Stripe | https://stripe.com/blog": {
+      "company": "Stripe",
+      "url": "https://stripe.com/blog",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Plaid | https://plaid.com/blog/": {
+      "company": "Plaid",
+      "url": "https://plaid.com/blog/",
+      "status": "healthy",
+      "latest": "2026-12-16",
+      "detail": "newest item 4 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Mistral AI | https://mistral.ai/news": {
+      "company": "Mistral AI",
+      "url": "https://mistral.ai/news",
+      "status": "healthy",
+      "latest": "2026-12-17",
+      "detail": "newest item 3 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Cohere | https://cohere.com/blog": {
+      "company": "Cohere",
+      "url": "https://cohere.com/blog",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Lovable | https://lovable.dev/blog": {
+      "company": "Lovable",
+      "url": "https://lovable.dev/blog",
+      "status": "healthy",
+      "latest": "2026-12-17",
+      "detail": "newest item 3 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Lovable | https://docs.lovable.dev/changelog": {
+      "company": "Lovable",
+      "url": "https://docs.lovable.dev/changelog",
+      "status": "healthy",
+      "latest": "2026-12-19",
+      "detail": "newest item 0 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Wispr Flow | https://wisprflow.ai/blog": {
+      "company": "Wispr Flow",
+      "url": "https://wisprflow.ai/blog",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Wispr Flow | https://roadmap.wisprflow.ai/": {
+      "company": "Wispr Flow",
+      "url": "https://roadmap.wisprflow.ai/",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Windsurf (Codeium) | https://windsurf.com/blog": {
+      "company": "Windsurf (Codeium)",
+      "url": "https://windsurf.com/blog",
+      "status": "stale",
+      "latest": "2026-05-12",
+      "detail": "newest item 222 days old",
+      "fix": "https://devin.ai/rss.xml",
+      "unhealthySince": "2026-12-20"
+    },
+    "Replit | https://blog.replit.com": {
+      "company": "Replit",
+      "url": "https://blog.replit.com",
+      "status": "healthy",
+      "latest": "2026-12-17",
+      "detail": "newest item 3 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Apple | https://www.apple.com/newsroom/": {
+      "company": "Apple",
+      "url": "https://www.apple.com/newsroom/",
+      "status": "healthy",
+      "latest": "2026-12-17",
+      "detail": "newest item 3 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Apple | https://developer.apple.com/news/releases/": {
+      "company": "Apple",
+      "url": "https://developer.apple.com/news/releases/",
+      "status": "healthy",
+      "latest": "2026-12-15",
+      "detail": "newest item 4 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Amazon / AWS | https://aws.amazon.com/blogs/machine-learning/": {
+      "company": "Amazon / AWS",
+      "url": "https://aws.amazon.com/blogs/machine-learning/",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 1 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Amazon / AWS | https://aws.amazon.com/new/": {
+      "company": "Amazon / AWS",
+      "url": "https://aws.amazon.com/new/",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 1 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Serval | https://docs.serval.com/sections/release-notes": {
+      "company": "Serval",
+      "url": "https://docs.serval.com/sections/release-notes",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Salesforce | https://www.salesforce.com/blog/": {
+      "company": "Salesforce",
+      "url": "https://www.salesforce.com/blog/",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Salesforce | https://help.salesforce.com/s/articleView?id=release-notes.salesforce_release_notes.htm": {
+      "company": "Salesforce",
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.salesforce_release_notes.htm",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Adobe | https://blog.adobe.com/": {
+      "company": "Adobe",
+      "url": "https://blog.adobe.com/",
+      "status": "broken",
+      "latest": null,
+      "detail": "HTTP 404 on https://blog.adobe.com/en/feed",
+      "fix": null,
+      "unhealthySince": "2026-12-20"
+    },
+    "Adobe | https://helpx.adobe.com/creative-cloud/release-notes.html": {
+      "company": "Adobe",
+      "url": "https://helpx.adobe.com/creative-cloud/release-notes.html",
+      "status": "broken",
+      "latest": null,
+      "detail": "HTTP 403",
+      "fix": null,
+      "unhealthySince": "2026-12-20"
+    },
+    "Figma | https://www.figma.com/blog/": {
+      "company": "Figma",
+      "url": "https://www.figma.com/blog/",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Figma | https://www.figma.com/release-notes/": {
+      "company": "Figma",
+      "url": "https://www.figma.com/release-notes/",
+      "status": "healthy",
+      "latest": "2026-12-17",
+      "detail": "newest item 3 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "ElevenLabs | https://elevenlabs.io/blog": {
+      "company": "ElevenLabs",
+      "url": "https://elevenlabs.io/blog",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "ElevenLabs | https://elevenlabs.io/changelog": {
+      "company": "ElevenLabs",
+      "url": "https://elevenlabs.io/changelog",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 2 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Slack | https://slack.com/blog": {
+      "company": "Slack",
+      "url": "https://slack.com/blog",
+      "status": "healthy",
+      "latest": "2026-12-16",
+      "detail": "newest item 3 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Slack | https://slack.com/release-notes/": {
+      "company": "Slack",
+      "url": "https://slack.com/release-notes/",
+      "status": "healthy",
+      "latest": "2026-12-07",
+      "detail": "newest item 13 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Instinct | https://instinct.com": {
+      "company": "Instinct",
+      "url": "https://instinct.com",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "The AI Daily Brief | https://aidailybrief.beehiiv.com/": {
+      "company": "The AI Daily Brief",
+      "url": "https://aidailybrief.beehiiv.com/",
+      "status": "healthy",
+      "latest": "2026-12-20",
+      "detail": "newest item 0 days old",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Invest Like the Best | https://colossus.com/series/invest-like-the-best/": {
+      "company": "Invest Like the Best",
+      "url": "https://colossus.com/series/invest-like-the-best/",
+      "status": "healthy",
+      "latest": "2026-12-15",
+      "detail": "newest item 5 days old",
+      "fix": null,
+      "unhealthySince": null
+    }
+  }
+}

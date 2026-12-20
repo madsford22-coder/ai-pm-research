@@ -167,7 +167,7 @@ This file defines which companies and products matter for product management–f
 - General platform features without AI implications
 **Primary sources:**
 - https://vercel.com/blog (feed_url: https://vercel.com/atom)
-- https://vercel.com/changelog
+- https://vercel.com/changelog (feed_url: https://vercel.com/changelog/feed)
 
 ---
 
@@ -198,7 +198,7 @@ This file defines which companies and products matter for product management–f
 - Pure documentation updates
 - Community events without product implications
 **Primary sources:**
-- https://blog.langchain.dev/
+- https://blog.langchain.dev/ (feed_url: https://www.langchain.com/blog/rss.xml)
 
 ---
 
@@ -377,7 +377,7 @@ This file defines which companies and products matter for product management–f
 - General payment infrastructure updates
 - Non-AI product launches
 **Primary sources:**
-- https://stripe.com/blog (feed_url: scrape)
+- https://stripe.com/blog (feed_url: https://stripe.com/blog/feed.rss)
 
 ---
 
@@ -392,7 +392,7 @@ This file defines which companies and products matter for product management–f
 - General infrastructure updates
 - Non-AI product launches
 **Primary sources:**
-- https://plaid.com/blog/ (feed_url: scrape)
+- https://plaid.com/blog/ (feed_url: https://plaid.com/blog/rss.xml)
 
 ---
 
@@ -510,7 +510,7 @@ This file defines which companies and products matter for product management–f
 - Marketing without product changes
 **Primary sources:**
 - https://www.apple.com/newsroom/ (feed_url: https://www.apple.com/newsroom/rss-feed.rss)
-- https://developer.apple.com/news/releases/
+- https://developer.apple.com/news/releases/ (feed_url: https://developer.apple.com/news/releases/rss)
 
 ---
 
@@ -600,7 +600,7 @@ This file defines which companies and products matter for product management–f
 - Infrastructure or performance updates without feature implications
 - Marketing campaigns without product changes
 **Primary sources:**
-- https://www.figma.com/blog/ (feed_url: https://www.figma.com/blog/rss.xml)
+- https://www.figma.com/blog/ (feed_url: https://www.figma.com/blog/feed/atom.xml)
 - https://www.figma.com/release-notes/
 
 ---
@@ -619,7 +619,7 @@ This file defines which companies and products matter for product management–f
 - Marketing campaigns without product changes
 **Primary sources:**
 - https://elevenlabs.io/blog (feed_url: scrape)
-- https://elevenlabs.io/changelog
+- https://elevenlabs.io/changelog (feed_url: https://elevenlabs.io/blog/rss.xml)
 
 ---
 
@@ -636,8 +636,8 @@ This file defines which companies and products matter for product management–f
 - General Slack platform updates without AI implications
 - Marketing campaigns
 **Primary sources:**
-- https://slack.com/blog (feed_url: scrape)
-- https://slack.com/release-notes/
+- https://slack.com/blog (feed_url: https://slack.com/blog/rss)
+- https://slack.com/release-notes/ (feed_url: https://slack.com/release-notes/mac/rss)
 
 ---
 

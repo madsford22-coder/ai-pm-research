@@ -157,6 +157,9 @@ jobs:
           # Add the year themes (tags cache + summary) if they were updated
           git add updates/themes/ 2>/dev/null || true
 
+          # Source health state (lets alerts fire once when a source breaks)
+          git add tooling/data/source-health.json 2>/dev/null || true
+
           # Check if monthly summary was regenerated and add it too
           MONTHLY_FILE="updates/monthly/${MONTH_KEY}.md"
           if [ -f "$MONTHLY_FILE" ]; then
@@ -231,6 +234,7 @@ jobs:
             --step-commit=${{ steps.commit.outcome }} \
             --step-buttondown=${{ steps.buttondown.outcome }} \
             --run-url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --health=/tmp/source-health-$TODAY.json \
             --generate-only \
             --output=/tmp/email-preview.html
           SUBJECT=$(cat /tmp/email-preview.html.subject 2>/dev/null || echo "Daily PM Research — $TODAY")
