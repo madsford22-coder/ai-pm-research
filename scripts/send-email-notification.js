@@ -47,10 +47,18 @@ async function getGmailClient() {
   return getGoogle().gmail({ version: 'v1', auth: oAuth2Client });
 }
 
+function replyToAddress(to) {
+  const m = /^([^@+\s]+)@(gmail\.com)$/i.exec(String(to).trim());
+  return m ? `${m[1]}+computer@${m[2]}` : null;
+}
+
 function createMessage(to, subject, body) {
   const encodedSubject = `=?UTF-8?B?${Buffer.from(subject).toString('base64')}?=`;
   const message = [
     `To: ${to}`,
+    // Replies go to the +computer alias; a Gmail filter labels them "Computer",
+    // which wakes the Computer conversation that maintains this pipeline.
+    ...(replyToAddress(to) ? [`Reply-To: ${replyToAddress(to)}`] : []),
     'Content-Type: text/html; charset=utf-8',
     'MIME-Version: 1.0',
     `Subject: ${encodedSubject}`,
@@ -474,4 +482,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { REPLY_MARKER, addReplyHint, generateHealthBlock, parseShortVersion, parseItems, parseQuickHits, stripMarkdown, buildEmailFromFile, generatePreviewEmail, generateFailureEmail };
+module.exports = { replyToAddress, createMessage, REPLY_MARKER, addReplyHint, generateHealthBlock, parseShortVersion, parseItems, parseQuickHits, stripMarkdown, buildEmailFromFile, generatePreviewEmail, generateFailureEmail };

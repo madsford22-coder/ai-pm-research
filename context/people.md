@@ -1159,3 +1159,14 @@ This file defines whose public thinking and product commentary should be treated
 - Twitter/X: @adcock_brett
 - Blog: https://hark.com/articles
 
+---
+
+## Bobby Goodlatte
+**Role:** Co-founder and CEO, Sunflower
+**Why they matter:** Early Facebook product designer now building Sunflower, an AI email client. Shares product philosophy and ships features on X first (Signal Layer, Editions).
+**Signal types to watch for:**
+- Sunflower launches and features
+- Thinking on calm, attention-respecting AI product design
+**Primary platforms:**
+- Twitter/X: @rsg
+

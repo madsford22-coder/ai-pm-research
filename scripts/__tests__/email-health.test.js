@@ -63,3 +63,13 @@ describe('reply hint', () => {
     expect(html).not.toContain(REPLY_MARKER);
   });
 });
+
+describe('reply-to alias', () => {
+  const { replyToAddress, createMessage } = require('../send-email-notification');
+  test('gmail gets the +computer alias', () => {
+    expect(replyToAddress('madsford22@gmail.com')).toBe('madsford22+computer@gmail.com');
+    expect(replyToAddress('someone@example.com')).toBeNull();
+    const raw = Buffer.from(createMessage('madsford22@gmail.com', 'Hi', '<p>x</p>').replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString();
+    expect(raw).toContain('Reply-To: madsford22+computer@gmail.com');
+  });
+});

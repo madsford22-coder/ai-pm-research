@@ -21,7 +21,8 @@ This file defines which companies and products matter for product management–f
 - Partnership announcements without product changes
 **Primary sources:**
 - https://openai.com/blog (feed_url: https://openai.com/news/rss.xml)
-- https://platform.openai.com/docs/changelog
+- https://developers.openai.com/changelog (feed_url: scrape)
+- https://help.openai.com/en/articles/6825453-chatgpt-release-notes (feed_url: scrape)
 
 ---
 
@@ -76,7 +77,8 @@ This file defines which companies and products matter for product management–f
 - https://antigravity.google/blog/ (feed_url: https://antigravity.google/blog/rss.xml)
 - https://ai.google.dev/gemini-api/docs/changelog
 - https://antigravity.google/docs/changelog/
-- https://workspace.google.com/blog (feed_url: https://workspace.google.com/blog/rss)
+- https://blog.google/products/workspace/ (feed_url: https://blog.google/products/workspace/rss/)
+- https://workspaceupdates.googleblog.com/ (feed_url: https://workspaceupdates.googleblog.com/feeds/posts/default)
 - https://cloud.google.com/vertex-ai/docs/release-notes
 **Key people:** Logan Kilpatrick, Josh Woodward, Tulsee Doshi, Varun Mohan, Paige Bailey (see context/people.md)
 
@@ -97,7 +99,7 @@ This file defines which companies and products matter for product management–f
 **Primary sources:**
 - https://blogs.microsoft.com/ai/
 - https://github.blog/category/product/copilot/
-- https://azure.microsoft.com/en-us/updates (feed_url: https://azure.microsoft.com/en-us/updates/?feed=rss)
+- https://azure.microsoft.com/en-us/blog/ (feed_url: https://azure.microsoft.com/en-us/blog/feed/)
 
 ---
 
@@ -281,7 +283,7 @@ This file defines which companies and products matter for product management–f
 - Community events
 - Art showcases without product implications
 **Primary sources:**
-- https://www.midjourney.com/updates (feed_url: scrape)
+- https://updates.midjourney.com/ (feed_url: scrape)
 
 ---
 
@@ -582,8 +584,7 @@ This file defines which companies and products matter for product management–f
 - Marketing campaigns without product changes
 - Pure creative showcase without product implications
 **Primary sources:**
-- https://blog.adobe.com/ (feed_url: https://blog.adobe.com/en/feed)
-- https://helpx.adobe.com/creative-cloud/release-notes.html
+- https://news.adobe.com/ (feed_url: scrape)
 
 ---
 
@@ -670,6 +671,21 @@ This file defines which companies and products matter for product management–f
 - Funding news with no product, pricing or usage signal
 **Primary sources:**
 - https://hark.com/articles (feed_url: scrape)
+
+---
+
+## Sunflower
+**Category:** Consumer & productivity software
+**Why we track them:** AI-native email client from Bobby Goodlatte (early Facebook product designer). Launched publicly Dec 10, 2026 on iPhone for Gmail: a Home tab that shows only what needs you, an assistant (Sunny) that drafts replies in your voice, and mail stored on device. A clear case study in calm, AI-first UX that hides the AI.
+**What to watch for:**
+- New features (Signal Layer, Editions newsletter digest, Sunny) and platforms beyond iPhone and Gmail
+- Pricing: free app vs. the roughly $10/month Pro plan
+- Privacy and on-device design choices
+- Competitive moves vs. Gmail AI Inbox, Superhuman and other AI inboxes
+**Ignore unless:**
+- Funding news with no product, pricing or usage signal
+**Primary sources:**
+- https://sunflower.me (feed_url: scrape)
 
 ---
 

@@ -10,14 +10,23 @@
       "fix": null,
       "unhealthySince": null
     },
-    "OpenAI | https://platform.openai.com/docs/changelog": {
+    "OpenAI | https://developers.openai.com/changelog": {
       "company": "OpenAI",
-      "url": "https://platform.openai.com/docs/changelog",
+      "url": "https://developers.openai.com/changelog",
       "status": "stale",
       "latest": "2026-05-05",
       "detail": "newest item 229 days old",
       "fix": null,
       "unhealthySince": "2026-12-20"
+    },
+    "OpenAI | https://help.openai.com/en/articles/6825453-chatgpt-release-notes": {
+      "company": "OpenAI",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
     },
     "Anthropic | https://www.anthropic.com/news": {
       "company": "Anthropic",
@@ -109,14 +118,23 @@
       "fix": null,
       "unhealthySince": null
     },
-    "Google | https://workspace.google.com/blog": {
+    "Google | https://blog.google/products/workspace/": {
       "company": "Google",
-      "url": "https://workspace.google.com/blog",
-      "status": "broken",
-      "latest": null,
-      "detail": "not a feed: https://workspace.google.com/blog/rss",
+      "url": "https://blog.google/products/workspace/",
+      "status": "healthy",
+      "latest": "2026-12-16",
+      "detail": "newest item 4 days old",
       "fix": null,
-      "unhealthySince": "2026-12-20"
+      "unhealthySince": null
+    },
+    "Google | https://workspaceupdates.googleblog.com/": {
+      "company": "Google",
+      "url": "https://workspaceupdates.googleblog.com/",
+      "status": "healthy",
+      "latest": "2026-12-18",
+      "detail": "newest item 1 days old",
+      "fix": null,
+      "unhealthySince": null
     },
     "Google | https://ai.google.dev/gemini-api/docs/changelog": {
       "company": "Google",
@@ -163,12 +181,12 @@
       "fix": null,
       "unhealthySince": null
     },
-    "Microsoft | https://azure.microsoft.com/en-us/updates": {
+    "Microsoft | https://azure.microsoft.com/en-us/blog/": {
       "company": "Microsoft",
-      "url": "https://azure.microsoft.com/en-us/updates",
+      "url": "https://azure.microsoft.com/en-us/blog/",
       "status": "broken",
       "latest": null,
-      "detail": "timeout on https://azure.microsoft.com/en-us/updates/?feed=rss",
+      "detail": "timeout on https://azure.microsoft.com/en-us/blog/feed/",
       "fix": null,
       "unhealthySince": "2026-12-20"
     },
@@ -249,7 +267,7 @@
       "url": "https://blog.langchain.dev/",
       "status": "healthy",
       "latest": "2026-12-19",
-      "detail": "newest item 0 days old",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -298,14 +316,14 @@
       "fix": null,
       "unhealthySince": null
     },
-    "Midjourney | https://www.midjourney.com/updates": {
+    "Midjourney | https://updates.midjourney.com/": {
       "company": "Midjourney",
-      "url": "https://www.midjourney.com/updates",
-      "status": "broken",
+      "url": "https://updates.midjourney.com/",
+      "status": "page-only",
       "latest": null,
-      "detail": "HTTP 403",
+      "detail": "no feed configured or advertised",
       "fix": null,
-      "unhealthySince": "2026-12-20"
+      "unhealthySince": null
     },
     "Runway | https://runway.com/blog": {
       "company": "Runway",
@@ -505,23 +523,14 @@
       "fix": null,
       "unhealthySince": null
     },
-    "Adobe | https://blog.adobe.com/": {
+    "Adobe | https://news.adobe.com/": {
       "company": "Adobe",
-      "url": "https://blog.adobe.com/",
-      "status": "broken",
+      "url": "https://news.adobe.com/",
+      "status": "page-only",
       "latest": null,
-      "detail": "HTTP 404 on https://blog.adobe.com/en/feed",
+      "detail": "no feed configured or advertised",
       "fix": null,
-      "unhealthySince": "2026-12-20"
-    },
-    "Adobe | https://helpx.adobe.com/creative-cloud/release-notes.html": {
-      "company": "Adobe",
-      "url": "https://helpx.adobe.com/creative-cloud/release-notes.html",
-      "status": "broken",
-      "latest": null,
-      "detail": "HTTP 403",
-      "fix": null,
-      "unhealthySince": "2026-12-20"
+      "unhealthySince": null
     },
     "Figma | https://www.figma.com/blog/": {
       "company": "Figma",
@@ -580,6 +589,24 @@
     "Instinct | https://instinct.com": {
       "company": "Instinct",
       "url": "https://instinct.com",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Hark | https://hark.com/articles": {
+      "company": "Hark",
+      "url": "https://hark.com/articles",
+      "status": "page-only",
+      "latest": null,
+      "detail": "no feed configured or advertised",
+      "fix": null,
+      "unhealthySince": null
+    },
+    "Sunflower | https://sunflower.me": {
+      "company": "Sunflower",
+      "url": "https://sunflower.me",
       "status": "page-only",
       "latest": null,
       "detail": "no feed configured or advertised",
