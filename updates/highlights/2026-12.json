@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-20T14:15:40.769Z",
+  "updatedAt": "2026-12-20T16:43:55.957Z",
   "issueCount": 20,
   "strategic": {
     "source": "OpenAI",
-    "headline": "GPT-6.3 Astra ships day one on Bedrock and Vercel",
-    "why": "Same-day cross-platform availability shows the model-integration lag PMs used to plan around is disappearing.",
+    "headline": "GPT-6.3 Astra ships day-zero across Bedrock and Vercel",
+    "why": "Model launches now reach every major platform same day, shrinking integration lag for PMs.",
     "url": "https://openai.com/index/introducing-gpt-6-3-astra",
     "date": "2026-12-11",
     "issueUrl": "/updates/daily/2026/2026-12-11"
   },
   "underrepresented": {
-    "source": "Sarah Guo",
-    "headline": "Sarah Guo warns the TRACE Act could end open models",
-    "why": "Anyone building on open-weight models faces a real registration policy risk to their build-vs-buy math.",
-    "url": "https://x.com/saranormous/status/2131197667313095148",
-    "date": "2026-12-11",
-    "issueUrl": "/updates/daily/2026/2026-12-11"
+    "source": "Kanjun Qiu",
+    "headline": "Kanjun Qiu asks who AI agents really serve",
+    "why": "Raises the governance question of whether personal agents serve users or their makers.",
+    "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
+    "date": "2026-12-17",
+    "issueUrl": "/updates/daily/2026/2026-12-17"
   },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres: discovery doesn't need a blank page",
-    "why": "Gives PMs permission and a guide to start discovery from a solution instead of skipping it under AI-speed pressure.",
+    "headline": "Teresa Torres says discovery can start from a solution",
+    "why": "Gives PMs permission and a guide to skip the blank-page trap in product discovery.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
