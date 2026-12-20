@@ -52,3 +52,14 @@ describe('tracking scout in the notification email', () => {
     expect(html).toContain('(Company)');
   });
 });
+
+describe('reply hint', () => {
+  const { addReplyHint, REPLY_MARKER } = require('../send-email-notification');
+  test('personal email gets the reply marker', () => {
+    expect(addReplyHint('<html><body>x</body></html>')).toContain(REPLY_MARKER);
+  });
+  test('subscriber email never has it', () => {
+    const { html } = buildEmailFromFile('2026-12-20', true, null);
+    expect(html).not.toContain(REPLY_MARKER);
+  });
+});

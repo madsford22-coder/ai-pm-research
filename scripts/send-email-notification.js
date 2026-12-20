@@ -373,6 +373,15 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// Marker that the Gmail trigger watches for. Only goes in Madison's personal
+// notification, never the Buttondown broadcast (which also uses buildEmailFromFile).
+const REPLY_MARKER = 'Reply to this email to ask Computer for changes';
+
+function addReplyHint(html) {
+  const hint = `<div style="max-width:600px;margin:16px auto 32px;padding:12px 16px;border-top:1px solid #eee;font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:13px;color:#666;">${REPLY_MARKER}, like "add Sunflower" or "rerun today, no emails". Computer will make the change and email you back.</div>`;
+  return html.includes('</body>') ? html.replace('</body>', `${hint}</body>`) : html + hint;
+}
+
 function buildEmailFromFile(date, success, errors, steps = {}, runUrl = null, healthReport = null) {
   const filePath = path.join(__dirname, '..', `updates/daily/${date.split('-')[0]}/${date}.md`);
 
@@ -441,7 +450,9 @@ async function main() {
   const runUrl = runUrlArg ? runUrlArg.split('=').slice(1).join('=') : null;
   const healthArg = args.find(a => a.startsWith('--health='));
   const healthReport = readHealthReport(healthArg ? healthArg.split('=').slice(1).join('=') : `/tmp/source-health-${today}.json`);
-  const { subject, html } = buildEmailFromFile(today, success, errors, steps, runUrl, healthReport);
+  const built = buildEmailFromFile(today, success, errors, steps, runUrl, healthReport);
+  const subject = built.subject;
+  const html = addReplyHint(built.html);
 
   if (generateOnly) {
     const outputPath = outputArg ? outputArg.split('=')[1] : '/tmp/email-preview.html';
@@ -463,4 +474,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { generateHealthBlock, parseShortVersion, parseItems, parseQuickHits, stripMarkdown, buildEmailFromFile, generatePreviewEmail, generateFailureEmail };
+module.exports = { REPLY_MARKER, addReplyHint, generateHealthBlock, parseShortVersion, parseItems, parseQuickHits, stripMarkdown, buildEmailFromFile, generatePreviewEmail, generateFailureEmail };
