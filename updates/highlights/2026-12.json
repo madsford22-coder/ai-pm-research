@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-19T14:15:15.816Z",
-  "issueCount": 19,
+  "updatedAt": "2026-12-20T14:15:40.769Z",
+  "issueCount": 20,
   "strategic": {
     "source": "OpenAI",
-    "headline": "GPT-6.3 Astra ships and lands on three platforms same day",
-    "why": "Same-day availability on OpenAI, Bedrock, and Vercel shows the model-to-platform lag is basically gone.",
+    "headline": "GPT-6.3 Astra ships day one on Bedrock and Vercel",
+    "why": "Same-day cross-platform availability shows the model-integration lag PMs used to plan around is disappearing.",
     "url": "https://openai.com/index/introducing-gpt-6-3-astra",
     "date": "2026-12-11",
     "issueUrl": "/updates/daily/2026/2026-12-11"
   },
   "underrepresented": {
-    "source": "Kanjun Qiu",
-    "headline": "Kanjun Qiu asks who personal AI agents really serve",
-    "why": "Argues architecture choices, not visibility, decide whether an agent serves the user or the company that built it.",
-    "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
-    "date": "2026-12-17",
-    "issueUrl": "/updates/daily/2026/2026-12-17"
+    "source": "Sarah Guo",
+    "headline": "Sarah Guo warns the TRACE Act could end open models",
+    "why": "Anyone building on open-weight models faces a real registration policy risk to their build-vs-buy math.",
+    "url": "https://x.com/saranormous/status/2131197667313095148",
+    "date": "2026-12-11",
+    "issueUrl": "/updates/daily/2026/2026-12-11"
   },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres says discovery can start from a solution",
-    "why": "Gives PMs a practical way to run real discovery even when a prototype already exists.",
+    "headline": "Teresa Torres: discovery doesn't need a blank page",
+    "why": "Gives PMs permission and a guide to start discovery from a solution instead of skipping it under AI-speed pressure.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
