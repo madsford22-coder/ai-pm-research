@@ -1002,3 +1002,146 @@ This file defines whose public thinking and product commentary should be treated
 - Personal content unrelated to Instinct or agent product design
 
 ---
+
+## Logan Kilpatrick
+**Role:** Product Lead, Google AI Studio and the Gemini API (Google DeepMind)
+**Why they matter:** The most public voice for Gemini launches. Usually the first to post new Gemini models, API pricing and AI Studio features, often before the official blog.
+**Signal types to watch for:**
+- New Gemini model and version launches (including point releases)
+- Gemini API pricing, limits and developer tooling
+- AI Studio features and vibe-coding workflows
+- Developer adoption signals
+**Primary platforms:**
+- Twitter/X: @OfficialLoganK
+- Blog: https://blog.google/authors/logan-kilpatrick/
+
+---
+
+## Josh Woodward
+**Role:** VP, Google Labs, Gemini app and AI Studio
+**Why they matter:** Runs the consumer and experimental side of Google AI. Shares the product thinking behind the Gemini app, the Gemini agent and Labs experiments like Flow and Stitch.
+**Signal types to watch for:**
+- Gemini app and Gemini agent launches
+- Google Labs experiments and what graduates into products
+- Consumer AI product strategy at Google scale
+**Primary platforms:**
+- Twitter/X: @joshwoodward
+- Blog: https://blog.google/authors/josh-woodward/
+
+---
+
+## Tulsee Doshi
+**Role:** Senior Director and Head of Product, Gemini Models (Google DeepMind)
+**Why they matter:** Owns product for the Gemini models themselves. Announces model launches like Gemini Titanium and explains the tradeoffs behind each model tier.
+**Signal types to watch for:**
+- Gemini model launches and tier positioning (Neon, Helium, Titanium)
+- How model capabilities get turned into product decisions
+- Responsible AI and evaluation practices for frontier models
+**Primary platforms:**
+- Twitter/X: @tulseedoshi
+- LinkedIn: https://www.linkedin.com/in/tulsee-doshi
+- Blog: https://blog.google/authors/tulsee-doshi/
+
+---
+
+## Varun Mohan
+**Role:** Lead, Google Antigravity (Google DeepMind); co-founder of Windsurf (Codeium)
+**Why they matter:** Leads Google's agentic coding product. Shares how autonomous agents are changing software engineering and what Antigravity ships next.
+**Signal types to watch for:**
+- Antigravity launches and agent features
+- Agentic coding workflows and adoption
+- New Gemini models landing in developer tools
+**Primary platforms:**
+- Twitter/X: @_mohansolo
+- LinkedIn: https://www.linkedin.com/in/varunkmohan
+
+---
+
+## Paige Bailey
+**Role:** Developer Relations Lead, Google DeepMind
+**Why they matter:** Hands-on builder who demos new Gemini capabilities the day they ship. Good early read on what developers can actually do with a new model.
+**Signal types to watch for:**
+- Practical demos of new Gemini models and APIs
+- Developer experience and AI for software development
+- Hackathon and community signals
+**Primary platforms:**
+- Twitter/X: @DynamicWebPaige
+- Blog: https://webpaige.dev/
+
+---
+
+## Nick Turley
+**Role:** VP and Head of ChatGPT, OpenAI
+**Why they matter:** Runs the most-used AI product in the world. Shares product decisions behind ChatGPT launches, vertical products and usage patterns.
+**Signal types to watch for:**
+- ChatGPT feature launches and product strategy
+- Usage and adoption signals
+- How OpenAI decides what to build into ChatGPT
+**Primary platforms:**
+- Twitter/X: @nickaturley
+
+---
+
+## Cat Wu
+**Role:** Product Lead, Core Products, OpenAI (previously product lead for Claude Code at Anthropic)
+**Why they matter:** Built Claude Code's product practice and moved to lead core products at OpenAI in November 2026. Rare view into AI coding and product craft at two frontier labs.
+**Signal types to watch for:**
+- OpenAI core product launches
+- AI coding product lessons
+- How AI-native product teams operate
+**Primary platforms:**
+- Twitter/X: @_catwu
+- LinkedIn: https://www.linkedin.com/in/cat-wu
+
+---
+
+## Ami Vora
+**Role:** Chief Product Officer, Anthropic
+**Why they matter:** Leads the product organization that turns Claude's capabilities into products. Signals where Claude apps, Claude Code and enterprise products are heading.
+**Signal types to watch for:**
+- Claude product launches and strategy
+- How Anthropic's product org is structured and prioritizes
+- Enterprise AI adoption
+**Primary platforms:**
+- Twitter/X: @asvora
+- Blog: https://www.anthropic.com/company/leadership
+
+---
+
+## Boris Cherny
+**Role:** Creator of Claude Code and Claude Cowork, Anthropic
+**Why they matter:** Built one of the fastest-growing AI products of 2026. Shares concrete workflows and the product decisions behind Claude Code.
+**Signal types to watch for:**
+- Claude Code and Cowork launches
+- Agentic coding workflows he actually uses
+- Lessons from scaling an AI developer product
+**Primary platforms:**
+- Twitter/X: @bcherny
+- Blog: https://borischerny.com/
+
+---
+
+## Claire Vo
+**Role:** Founder and CEO, ChatPRD; host of How I AI; 3x Chief Product and Technology Officer
+**Why they matter:** PM-first voice on how product teams actually use AI. Her podcast walks through real AI workflows from operators.
+**Signal types to watch for:**
+- AI workflows for product managers
+- How I AI episodes with practical demos
+- AI product tooling for PMs
+**Primary platforms:**
+- Twitter/X: @clairevo
+- Blog: https://clairevo.com/
+
+---
+
+## Peter Yang
+**Role:** Product leader and writer, Behind the Craft (previously Roblox, Reddit, Meta)
+**Why they matter:** Publishes hands-on AI tutorials and interviews with builders. Usually tests new models and agents within days of launch.
+**Signal types to watch for:**
+- Hands-on reviews of new models and agents
+- Interviews with AI product builders
+- Practical AI workflows for PMs
+**Primary platforms:**
+- Twitter/X: @petergyang
+- Blog: https://creatoreconomy.so/
+- RSS Feed: https://creatoreconomy.so/feed

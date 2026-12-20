@@ -36,27 +36,29 @@ function parseRSSFeed(feedContent, options = {}) {
       const itemContent = match[1];
       
       // RSS format
-      let titleMatch = itemContent.match(/<title>(.*?)<\/title>/i);
+      let titleMatch = itemContent.match(/<title>([\s\S]*?)<\/title>/i);
       let linkMatch = itemContent.match(/<link>(.*?)<\/link>/i);
-      let pubDateMatch = itemContent.match(/<pubDate>(.*?)<\/pubDate>/i);
-      let descriptionMatch = itemContent.match(/<description>(.*?)<\/description>/i);
+      let pubDateMatch = itemContent.match(/<pubDate>([\s\S]*?)<\/pubDate>/i);
+      let descriptionMatch = itemContent.match(/<description>([\s\S]*?)<\/description>/i);
       
       // Atom format fallback
-      if (!titleMatch) titleMatch = itemContent.match(/<title[^>]*>(.*?)<\/title>/i);
+      if (!titleMatch) titleMatch = itemContent.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
       if (!linkMatch) {
         // Atom links can be in <link href="..."/> format
         const linkEl = itemContent.match(/<link[^>]*href=["']([^"']+)["']/i);
         if (linkEl) linkMatch = [null, linkEl[1]];
       }
-      if (!pubDateMatch) pubDateMatch = itemContent.match(/<published>(.*?)<\/published>/i);
-      if (!pubDateMatch) pubDateMatch = itemContent.match(/<updated>(.*?)<\/updated>/i);
+      if (!pubDateMatch) pubDateMatch = itemContent.match(/<published>([\s\S]*?)<\/published>/i);
+      if (!pubDateMatch) pubDateMatch = itemContent.match(/<updated>([\s\S]*?)<\/updated>/i);
       
       if (titleMatch && linkMatch) {
         const link = linkMatch[1] || linkMatch[0];
-        const pubDate = pubDateMatch ? new Date(pubDateMatch[1]) : null;
+        // Dates can be wrapped in CDATA (e.g. Apple Newsroom); unparseable dates count as undated
+        const parsedDate = pubDateMatch ? new Date(pubDateMatch[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1').trim()) : null;
+        const pubDate = parsedDate && !isNaN(parsedDate) ? parsedDate : null;
         if (!pubDate || pubDate >= cutoffDate) {
           posts.push({
-            title: titleMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/gi, '$1').trim(),
+            title: titleMatch[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1').trim(),
             link: link.replace(/<!\[CDATA\[(.*?)\]\]>/gi, '$1').trim(),
             published: pubDate ? pubDate.toISOString() : null,
             source: 'blog_rss',

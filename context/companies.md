@@ -40,26 +40,45 @@ This file defines which companies and products matter for product management–f
 **Primary sources:**
 - https://www.anthropic.com/news (feed_url: scrape)
 - https://docs.anthropic.com/en/release-notes/api
+- https://claude.com/blog (feed_url: https://claude.com/blog/rss.xml)
 
 ---
 
 ## Google
 **Category:** Foundation models / AI platforms
-**Why we track them:** Massive distribution and integration into existing products. Their approach to embedding AI into search, workspace, and developer tools shows how incumbents adapt.
+**Why we track them:** Massive distribution and integration into existing products. Their approach to embedding AI into search, workspace, and developer tools shows how incumbents adapt. Gemini became a daily-driver contender in late 2026, so model launches here now shape what every other AI product ships.
+**Products to track:**
+- Gemini models (Gemini 4 Neon, Hydrogen, Carbon, Helium, Titanium, Live) and the Gemini API
+- Google AI Studio and Google Antigravity (agentic coding IDE and CLI)
+- Gemini app, including the Gemini agent, Tasks and Gemini Live
+- AI Mode and Search Live in Google Search
+- Google Labs (Flow, Stitch, Pomelli, NotebookLM)
+- Nano Banana, Veo and Lyria creative models
+- Google Workspace AI (Docs, Sheets, Gmail) and Vertex AI
 **What to watch for:**
-- Gemini model releases and capabilities
-- Google Workspace AI features (Docs, Sheets, Gmail)
-- Search Generative Experience (SGE) changes
-- Vertex AI platform updates
-- Android and Chrome AI integrations
+- Any new Gemini model or version (including point releases like 4.1) with pricing, context window and positioning
+- Gemini model rollouts into Search, the Gemini app, Workspace and Android
+- Gemini API and AI Studio changes that affect builders (pricing, rate limits, new tools)
+- Antigravity releases and agent features
+- Gemini app agent and assistant features
+- Google Labs experiments that graduate into products
 **Ignore unless:**
-- Research-only announcements
+- Research-only announcements with no product path
 - Hardware launches (unless they enable new product capabilities)
 - Internal org changes
 **Primary sources:**
-- https://blog.google/technology/ai/
-- https://cloud.google.com/vertex-ai/docs/release-notes
+- https://blog.google/innovation-and-ai/models-and-research/gemini-models/ (feed_url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/rss/)
+- https://blog.google/innovation-and-ai/products/gemini-app/ (feed_url: https://blog.google/innovation-and-ai/products/gemini-app/rss/)
+- https://blog.google/innovation-and-ai/ (feed_url: https://blog.google/innovation-and-ai/rss/)
+- https://blog.google/products-and-platforms/products/search/ (feed_url: https://blog.google/products-and-platforms/products/search/rss/)
+- https://blog.google/technology/google-labs/ (feed_url: https://blog.google/technology/google-labs/rss/)
+- https://deepmind.google/blog/ (feed_url: https://deepmind.google/blog/rss.xml)
+- https://antigravity.google/blog/ (feed_url: https://antigravity.google/blog/rss.xml)
+- https://ai.google.dev/gemini-api/docs/changelog
+- https://antigravity.google/docs/changelog/
 - https://workspace.google.com/blog (feed_url: https://workspace.google.com/blog/rss)
+- https://cloud.google.com/vertex-ai/docs/release-notes
+**Key people:** Logan Kilpatrick, Josh Woodward, Tulsee Doshi, Varun Mohan, Paige Bailey (see context/people.md)
 
 ---
 
@@ -114,8 +133,8 @@ This file defines which companies and products matter for product management–f
 - Infrastructure updates without AI implications
 - General platform features unrelated to AI
 **Primary sources:**
-- https://github.blog/category/product/copilot/
-- https://github.blog/changelog/
+- https://github.blog/category/product/copilot/ (feed_url: https://github.blog/category/product/copilot/feed/)
+- https://github.blog/changelog/ (feed_url: https://github.blog/changelog/feed/)
 
 ---
 
@@ -422,8 +441,8 @@ This file defines which companies and products matter for product management–f
 - Marketing campaigns without product changes
 - Generic AI hype content
 **Primary sources:**
-- https://lovable.dev/blog (feed_url: scrape)
-- https://docs.lovable.dev/changelog
+- https://lovable.dev/blog (feed_url: https://lovable.dev/blog/rss.xml)
+- https://docs.lovable.dev/changelog (feed_url: https://docs.lovable.dev/changelog/rss.xml)
 
 ---
 

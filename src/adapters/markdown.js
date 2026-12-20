@@ -136,7 +136,8 @@ function parseCompaniesFile(filePath, options = {}) {
             }
 
             // Categorize URLs
-            if (cleanUrl.includes('blog') || cleanUrl.includes('news') || cleanUrl.includes('updates')) {
+            // An explicit feed_url always means "read this as a feed", whatever the URL looks like
+            if (explicitFeedUrl || cleanUrl.includes('blog') || cleanUrl.includes('news') || cleanUrl.includes('updates')) {
               company.blogs.push(cleanUrl);
               if (explicitFeedUrl) {
                 company.blogFeedUrls[cleanUrl] = explicitFeedUrl;
