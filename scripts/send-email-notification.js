@@ -195,7 +195,8 @@ function generateHealthBlock(report, date) {
   const newFixes = sh ? sh.fixes.filter(f => (sh.newFixes || []).includes(f.url)) : [];
   const broke = sh ? sh.newlyUnhealthy.filter(b => !sh.fixes.some(f => f.url === b.url)) : [];
   const missed = sweep ? sweep.uncovered : [];
-  if (!isMonday && !newFixes.length && !broke.length && !missed.length) return '';
+  const scout = report.trackingScout ? report.trackingScout.suggestions : [];
+  if (!isMonday && !newFixes.length && !broke.length && !missed.length && !scout.length) return '';
 
   const li = t => `<li style="font-size:13px; line-height:1.6; color:#444; margin:0 0 6px;">${t}</li>`;
   const list = items => items.length ? `<ul style="margin:6px 0 14px; padding-left:18px;">${items.join('')}</ul>` : '';
@@ -216,6 +217,11 @@ function generateHealthBlock(report, date) {
   if (fixesToShow.length) {
     html += h(isMonday ? 'Automatic fixes in use (ask Computer to make them permanent)' : 'New automatic fix (used automatically; ask Computer to make it permanent)');
     html += list(fixesToShow.map(f => li(`<strong>${escapeHtml(f.company)}</strong>: ${escapeHtml(f.url)} now read from ${escapeHtml(f.newFeed)}`)));
+  }
+  if (scout.length) {
+    const label = { company: 'Company', person: 'Person', topic: 'Topic' };
+    html += h('Suggested for tracking this week (ask Computer to add any you want)');
+    html += list(scout.map(x => li(`<strong>${escapeHtml(x.name)}</strong> <span style="color:#888;">(${escapeHtml(label[x.type] || x.type)})</span>: ${escapeHtml(x.why)}${x.url ? ` <a href="${escapeHtml(x.url)}" style="color:#555;">Source</a>` : ''}`)));
   }
   if (broke.length) {
     html += h('Sources that just stopped working (no fix found)');

@@ -658,6 +658,21 @@ This file defines which companies and products matter for product management–f
 
 ---
 
+## Hark
+**Category:** Consumer & productivity software
+**Why we track them:** Personal AI lab founded by Brett Adcock (Figure AI, Archer) building its own models plus AI-native hardware. Hark Pro launched Oct 6, 2026 as a free, ad-free assistant that acts on your behalf, a direct rival to Instinct and Meta Muse with a privacy-first pitch.
+**What to watch for:**
+- Hark Pro product changes: channels (iMessage, RCS), Handoff, panels, computer-use agent, what it does autonomously
+- Privacy and memory decisions, and how they differ from Muse and Instinct
+- Business model: free with no ads, paid tiers, Hark Card
+- Hardware plans (device promised for 2027) and carrier or chip partnerships with product impact
+**Ignore unless:**
+- Funding news with no product, pricing or usage signal
+**Primary sources:**
+- https://hark.com/articles (feed_url: scrape)
+
+---
+
 ## The AI Daily Brief
 **Category:** Media / Signal aggregation
 **Why we track them:** Top-ranked daily AI podcast (#4 in US Technology). Nathaniel Whittemore surfaces product-relevant signals across the AI landscape daily — useful for catching launches and patterns that RSS feeds from tracked companies may miss.

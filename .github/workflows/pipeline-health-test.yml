@@ -39,3 +39,7 @@ jobs:
           node scripts/check-model-launches.js --date "$D"
           echo "---- all launches found ----"
           node -e "const r=require('/tmp/source-health-$D.json').launchSweep||{};(r.launches||[]).forEach(l=>console.log('-',l.lab,'|',l.model,'|',l.date,'|',l.url))"
+      - name: Tracking scout
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/check-tracking-gaps.js --date "$D" --force --history-file /tmp/history.json

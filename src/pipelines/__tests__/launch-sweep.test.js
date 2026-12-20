@@ -35,3 +35,30 @@ describe('launch sweep', () => {
     expect(parseLaunches('[{bad json}]')).toEqual([]);
   });
 });
+
+describe('launch sweep robustness', () => {
+  const { launchSweepPipeline: run } = require('../launch-sweep');
+  test('rebuilds JSON split across citation blocks', async () => {
+    const claude = { messages: { create: async () => ({ stop_reason: 'end_turn', content: [
+      { type: 'text', text: '[{"lab":"Google","model":"Gemini ' },
+      { type: 'text', text: 'Titanium","date":"2026-12-16","what":"Cyber model",\n"url":"https://deepmind.google/"}]' },
+    ] }) } };
+    const r = await run({ anthropic: claude, today: '2026-12-21', updatesDir: UPDATES });
+    expect(r.launches.map(l => l.model)).toEqual(['Gemini Titanium']);
+  });
+
+  test('continues a paused search turn', async () => {
+    let calls = 0;
+    const claude = { messages: { create: async () => (++calls === 1
+      ? { stop_reason: 'pause_turn', content: [{ type: 'server_tool_use' }] }
+      : { stop_reason: 'end_turn', content: [{ type: 'text', text: '[{"lab":"xAI","model":"Grok 6","date":"2026-12-15"}]' }] }) } };
+    const r = await run({ anthropic: claude, today: '2026-12-21', updatesDir: UPDATES });
+    expect(calls).toBe(2);
+    expect(r.launches).toHaveLength(1);
+  });
+
+  test('an unreadable answer is a failure, not "nothing launched"', async () => {
+    const claude = { messages: { create: async () => ({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'I found several launches including Gemini Helium.' }] }) } };
+    await expect(run({ anthropic: claude, today: '2026-12-21', updatesDir: UPDATES })).rejects.toThrow('unreadable');
+  });
+});

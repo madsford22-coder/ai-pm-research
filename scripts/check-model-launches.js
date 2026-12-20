@@ -41,7 +41,9 @@ async function main() {
   const Anthropic = require('@anthropic-ai/sdk');
   const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
-  const result = await launchSweepPipeline({ anthropic, today, updatesDir: path.join(__dirname, '..', 'updates') });
+  // Diagnostics go to stderr so they show in the job log but never in the memo input
+  const result = await launchSweepPipeline({ anthropic, today, updatesDir: path.join(__dirname, '..', 'updates'), log: m => console.error(m) });
+  console.error(`Launch sweep: ${result.launches.length} launches found via ${result.model}, ${result.uncovered.length} uncovered`);
 
   const existing = fs.existsSync(reportFile) ? JSON.parse(fs.readFileSync(reportFile, 'utf-8')) : {};
   fs.writeFileSync(reportFile, JSON.stringify({ ...existing, launchSweep: result }, null, 2), 'utf-8');
@@ -50,7 +52,8 @@ async function main() {
 }
 
 main().catch(err => {
-  // Never block the memo on the sweep
-  console.log(`Launch sweep failed: ${err.message}`);
+  // Never block the memo on the sweep. Say so plainly so it is not read as "nothing launched".
+  console.log(`Launch sweep could not run today (${err.message}). Check lab announcements manually for new model launches.`);
+  console.error(`Launch sweep failed: ${err.message}`);
   process.exit(0);
 });

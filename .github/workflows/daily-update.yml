@@ -159,6 +159,7 @@ jobs:
 
           # Source health state (lets alerts fire once when a source breaks)
           git add tooling/data/source-health.json 2>/dev/null || true
+          git add tooling/data/tracking-suggestions.json 2>/dev/null || true
 
           # Check if monthly summary was regenerated and add it too
           MONTHLY_FILE="updates/monthly/${MONTH_KEY}.md"

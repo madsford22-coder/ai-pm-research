@@ -94,6 +94,10 @@ node scripts/check-model-launches.js --date "$TODAY" --report-file "$HEALTH_REPO
 echo "" >> "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
 
+# Weekly tracking scout (Mondays): suggestions for new companies, people and
+# topics. Job log and Madison's email only, never the memo input.
+node scripts/check-tracking-gaps.js --date "$TODAY" --report-file "$HEALTH_REPORT" || true
+
 # Section 3: Research Prompt Reference
 echo "Adding research prompt reference..."
 CURRENT_YEAR=${TODAY:0:4}

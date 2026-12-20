@@ -1145,3 +1145,17 @@ This file defines whose public thinking and product commentary should be treated
 - Twitter/X: @petergyang
 - Blog: https://creatoreconomy.so/
 - RSS Feed: https://creatoreconomy.so/feed
+
+---
+
+## Brett Adcock
+**Role:** Founder, Hark and Figure AI
+**Why they matter:** Building Hark, a personal AI assistant with its own models and hardware. Posts launches and product direction for Hark before press coverage.
+**Signal types to watch for:**
+- Hark Pro launches and features
+- Personal AI product strategy, privacy and memory
+- Hardware plans that change the assistant experience
+**Primary platforms:**
+- Twitter/X: @adcock_brett
+- Blog: https://hark.com/articles
+

@@ -39,36 +39,55 @@ function parseLaunches(text) {
   const start = text.indexOf('[');
   const end = text.lastIndexOf(']');
   if (start === -1 || end <= start) return [];
-  try {
-    const arr = JSON.parse(text.slice(start, end + 1));
-    return arr.filter(x => x && x.model && x.lab).map(x => ({
-      lab: String(x.lab).trim(),
-      model: String(x.model).trim(),
-      date: x.date ? String(x.date).slice(0, 10) : null,
-      what: x.what ? String(x.what).trim() : '',
-      url: x.url ? String(x.url).trim() : null,
-    }));
-  } catch (_) {
-    return [];
+  const raw = text.slice(start, end + 1);
+  // Web search answers arrive as several text blocks split around citations,
+  // which can leave stray line breaks inside JSON strings. Try as-is, then flattened.
+  let arr = null;
+  for (const candidate of [raw, raw.replace(/\s*\n\s*/g, ' ')]) {
+    try { arr = JSON.parse(candidate); break; } catch (_) { /* try next */ }
   }
+  if (!Array.isArray(arr)) return [];
+  return arr.filter(x => x && x.model && x.lab).map(x => ({
+    lab: String(x.lab).trim(),
+    model: String(x.model).trim(),
+    date: x.date ? String(x.date).slice(0, 10) : null,
+    what: x.what ? String(x.what).trim() : '',
+    url: x.url ? String(x.url).trim() : null,
+  }));
 }
 
-async function findLaunches(anthropic, today) {
+async function findLaunches(anthropic, today, log = () => {}) {
   const prompt = buildPrompt(today);
   let lastErr = null;
   for (const model of [MODEL, FALLBACK_MODEL]) {
     try {
-      const request = {
-        model,
-        max_tokens: 2048,
-        tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 5 }],
-        messages: [{ role: 'user', content: prompt }],
-      };
-      if (model.startsWith('claude-sonnet-5')) request.thinking = { type: 'disabled' };
-      const response = await anthropic.messages.create(request);
-      const text = response.content.filter(b => b.type === 'text').map(b => b.text).join('\n');
-      return parseLaunches(text);
+      const messages = [{ role: 'user', content: prompt }];
+      let response;
+      // Long server-side searches can pause; continue the turn up to 3 times
+      for (let turn = 0; turn < 4; turn++) {
+        const request = {
+          model,
+          max_tokens: 4096,
+          tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 5 }],
+          messages,
+        };
+        if (model.startsWith('claude-sonnet-5')) request.thinking = { type: 'disabled' };
+        response = await anthropic.messages.create(request);
+        if (response.stop_reason !== 'pause_turn') break;
+        messages.push({ role: 'assistant', content: response.content });
+      }
+      // Join text blocks with no separator: they are fragments of one answer
+      const text = response.content.filter(b => b.type === 'text').map(b => b.text).join('');
+      const launches = parseLaunches(text);
+      if (!launches.length && !/\[\s*\]/.test(text)) {
+        // Not an explicit empty list, so treat it as a failure, not a quiet fortnight
+        log(`Launch sweep (${model}): could not read a launch list. stop_reason=${response.stop_reason}. Text starts: ${text.slice(0, 400).replace(/\s+/g, ' ')}`);
+        lastErr = new Error(`unreadable answer from ${model}`);
+        continue;
+      }
+      return { launches, model };
     } catch (err) {
+      log(`Launch sweep (${model}) error: ${err.message}`);
       lastErr = err;
     }
   }
@@ -109,11 +128,11 @@ function findUncovered(launches, memoText) {
   return launches.filter(l => !matchTerms(l.model).some(t => memoText.includes(t)));
 }
 
-async function launchSweepPipeline({ anthropic, today, updatesDir }) {
-  const launches = await findLaunches(anthropic, today);
+async function launchSweepPipeline({ anthropic, today, updatesDir, log }) {
+  const { launches, model } = await findLaunches(anthropic, today, log);
   const memoText = recentMemoText(updatesDir, today);
   const uncovered = findUncovered(launches, memoText);
-  return { today, launches, uncovered };
+  return { today, model, launches, uncovered };
 }
 
 function formatSweepMarkdown(result) {

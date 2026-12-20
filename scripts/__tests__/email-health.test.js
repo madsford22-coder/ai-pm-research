@@ -42,3 +42,13 @@ describe('pipeline health in the notification email', () => {
     expect(withReport).toContain('Pipeline health');
   });
 });
+
+describe('tracking scout in the notification email', () => {
+  test('shows suggestions with type and source', () => {
+    const r = { trackingScout: { suggestions: [{ type: 'company', name: 'Hark', why: 'Privacy-first assistant that acts for you', url: 'https://techcrunch.com/2026/10/06/hark/' }] } };
+    const html = generateHealthBlock(r, '2026-12-21');
+    expect(html).toContain('Suggested for tracking');
+    expect(html).toContain('Hark');
+    expect(html).toContain('(Company)');
+  });
+});
