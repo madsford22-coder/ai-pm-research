@@ -277,7 +277,7 @@ function formatHealthMarkdown(report) {
     report.fixes.forEach(f => lines.push(`- ${f.company}: ${f.url} -> ${f.newFeed} (newest item ${f.latest})`));
   }
   if (report.blind.length) {
-    lines.push('', `No working feed, rely on web search for: ${report.blind.join(', ')}`);
+    lines.push('', `No working feed, covered by the company web search: ${report.blind.join(', ')}`);
   }
   return lines.join('\n');
 }

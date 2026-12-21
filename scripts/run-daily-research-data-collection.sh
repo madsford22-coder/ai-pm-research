@@ -85,6 +85,17 @@ node scripts/check-company-updates.js --days 2 --format markdown $COMPANIES_ARG 
 echo "" >> "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
 
+# Section 2a: Web search for companies with no working feed (the "blind" list
+# from the health check). Their pages rarely have readable dates, so the
+# scraper alone misses most of their news.
+echo "Running web search for companies with no working feed..."
+echo "## Company Updates via Web Search (No Working Feed)" >> "$OUTPUT_FILE"
+echo "==========================================" >> "$OUTPUT_FILE"
+echo "" >> "$OUTPUT_FILE"
+node scripts/check-company-sweep.js --date "$TODAY" --report-file "$HEALTH_REPORT" >> "$OUTPUT_FILE" || true
+echo "" >> "$OUTPUT_FILE"
+echo "" >> "$OUTPUT_FILE"
+
 # Section 2b: Frontier model launch sweep (backstop independent of sources)
 echo "Running frontier model launch sweep..."
 echo "## Frontier Model Launch Sweep (Last 14 Days)" >> "$OUTPUT_FILE"

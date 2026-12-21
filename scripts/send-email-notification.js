@@ -204,7 +204,8 @@ function generateHealthBlock(report, date) {
   const broke = sh ? sh.newlyUnhealthy.filter(b => !sh.fixes.some(f => f.url === b.url)) : [];
   const missed = sweep ? sweep.uncovered : [];
   const scout = report.trackingScout ? report.trackingScout.suggestions : [];
-  if (!isMonday && !newFixes.length && !broke.length && !missed.length && !scout.length) return '';
+  const sweepFailed = report.companySweep && report.companySweep.failed ? report.companySweep.failed : [];
+  if (!isMonday && !newFixes.length && !broke.length && !missed.length && !scout.length && !sweepFailed.length) return '';
 
   const li = t => `<li style="font-size:13px; line-height:1.6; color:#444; margin:0 0 6px;">${t}</li>`;
   const list = items => items.length ? `<ul style="margin:6px 0 14px; padding-left:18px;">${items.join('')}</ul>` : '';
@@ -215,7 +216,11 @@ function generateHealthBlock(report, date) {
     const t = sh.totals;
     const stale = sh.results.filter(r => r.status === 'broken' || r.status === 'stale').length;
     html += `<p style="margin:0 0 6px; font-size:14px; color:#1a1a1a;">Weekly check: ${t.companiesHealthy} of ${t.companies} companies have a working source. ${t.healthy || 0} of ${t.sources} sources posted in the last 14 days, ${stale} broken or stale, ${sh.fixes.length} running on an automatic fix.</p>`;
-    if (sh.blind.length) html += `<p style="margin:0 0 6px; font-size:13px; color:#555;">No working feed (web search only): ${escapeHtml(sh.blind.join(', '))}</p>`;
+    if (sh.blind.length) html += `<p style="margin:0 0 6px; font-size:13px; color:#555;">No working feed (covered by the daily web search): ${escapeHtml(sh.blind.join(', '))}</p>`;
+  }
+  const cs = report.companySweep;
+  if (cs && cs.failed && cs.failed.length) {
+    html += `<p style="margin:0 0 6px; font-size:13px; color:#555;">Web search failed today, so these were not checked: ${escapeHtml(cs.failed.join(', '))}</p>`;
   }
   if (missed.length) {
     html += h('Missed model launches, added to today\'s memo as catch-up');

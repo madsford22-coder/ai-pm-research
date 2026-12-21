@@ -1,6 +1,6 @@
 name: Pipeline Health Test
 
-# Manual only. Runs the source health check and the frontier model launch sweep
+# Manual only. Runs the source health check, the company web search, the frontier model launch sweep
 # and prints the results. It never commits, never writes a memo and never sends
 # any email.
 on:
@@ -43,3 +43,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/check-tracking-gaps.js --date "$D" --force --history-file /tmp/history.json
+      - name: Company web search (no working feed)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/check-company-sweep.js --date "$D"

@@ -73,3 +73,18 @@ describe('reply-to alias', () => {
     expect(raw).toContain('Reply-To: madsford22+computer@gmail.com');
   });
 });
+
+describe('company web search in the notification email', () => {
+  const clean = { sourceHealth: { ...report.sourceHealth, newFixes: [], newlyUnhealthy: [] }, launchSweep: { uncovered: [] } };
+  test('a failed search shows up even on a quiet non-Monday', () => {
+    const html = generateHealthBlock({ ...clean, companySweep: { failed: ['Runway', 'Cohere'], found: [] } }, '2026-12-22');
+    expect(html).toContain('Web search failed today');
+    expect(html).toContain('Runway, Cohere');
+  });
+  test('a successful search adds nothing on a quiet non-Monday', () => {
+    expect(generateHealthBlock({ ...clean, companySweep: { failed: [], found: [] } }, '2026-12-22')).toBe('');
+  });
+  test('Monday line says the blind companies are covered by web search', () => {
+    expect(generateHealthBlock(clean, '2026-12-21')).toContain('covered by the daily web search');
+  });
+});
