@@ -476,7 +476,7 @@ This file defines which companies and products matter for product management–f
 **Ignore unless:**
 - Marketing-only announcements
 **Primary sources:**
-- https://windsurf.com/blog (feed_url: https://windsurf.com/feed.xml)
+- https://devin.ai/blog (feed_url: https://devin.ai/rss.xml)
 
 ---
 
