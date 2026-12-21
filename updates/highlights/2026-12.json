@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-20T16:43:55.957Z",
-  "issueCount": 20,
+  "updatedAt": "2026-12-21T14:17:49.191Z",
+  "issueCount": 21,
   "strategic": {
     "source": "OpenAI",
-    "headline": "GPT-6.3 Astra ships day-zero across Bedrock and Vercel",
-    "why": "Model launches now reach every major platform same day, shrinking integration lag for PMs.",
-    "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+    "headline": "OpenAI brings dots to all ChatGPT Plus users worldwide",
+    "why": "Proactive agents are now the default ChatGPT experience, not an opt-in extra, changing the baseline for every competitor.",
+    "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+    "date": "2026-12-01",
+    "issueUrl": "/updates/daily/2026/2026-12-01"
+  },
+  "underrepresented": {
+    "source": "Sarah Guo",
+    "headline": "Sarah Guo warns TRACE Act could end open AI models",
+    "why": "If registration rules pass as written, open weights could disappear, reshaping build-vs-buy choices for PMs.",
+    "url": "https://x.com/saranormous/status/2131197667313095148",
     "date": "2026-12-11",
     "issueUrl": "/updates/daily/2026/2026-12-11"
   },
-  "underrepresented": {
-    "source": "Kanjun Qiu",
-    "headline": "Kanjun Qiu asks who AI agents really serve",
-    "why": "Raises the governance question of whether personal agents serve users or their makers.",
-    "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
-    "date": "2026-12-17",
-    "issueUrl": "/updates/daily/2026/2026-12-17"
-  },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres says discovery can start from a solution",
-    "why": "Gives PMs permission and a guide to skip the blank-page trap in product discovery.",
+    "headline": "Teresa Torres: discovery doesn't need a blank page",
+    "why": "Gives PMs permission to start discovery from a solution or idea instead of forcing a pure blank-slate process.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
