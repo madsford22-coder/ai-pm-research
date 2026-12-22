@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-21T14:17:49.191Z",
-  "issueCount": 21,
+  "updatedAt": "2026-12-22T14:17:45.437Z",
+  "issueCount": 22,
   "strategic": {
     "source": "OpenAI",
-    "headline": "OpenAI brings dots to all ChatGPT Plus users worldwide",
-    "why": "Proactive agents are now the default ChatGPT experience, not an opt-in extra, changing the baseline for every competitor.",
-    "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
-    "date": "2026-12-01",
-    "issueUrl": "/updates/daily/2026/2026-12-01"
-  },
-  "underrepresented": {
-    "source": "Sarah Guo",
-    "headline": "Sarah Guo warns TRACE Act could end open AI models",
-    "why": "If registration rules pass as written, open weights could disappear, reshaping build-vs-buy choices for PMs.",
-    "url": "https://x.com/saranormous/status/2131197667313095148",
+    "headline": "GPT-6.3 Astra launches on three platforms the same day",
+    "why": "Same-day availability across ChatGPT, Bedrock, and Vercel erases the usual wait for new flagship models.",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra",
     "date": "2026-12-11",
     "issueUrl": "/updates/daily/2026/2026-12-11"
   },
+  "underrepresented": {
+    "source": "Kanjun Qiu",
+    "headline": "Kanjun Qiu asks who your AI agent really serves",
+    "why": "Argues architecture choices, not features, decide whether an agent serves you or the company that built it.",
+    "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
+    "date": "2026-12-17",
+    "issueUrl": "/updates/daily/2026/2026-12-17"
+  },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres: discovery doesn't need a blank page",
-    "why": "Gives PMs permission to start discovery from a solution or idea instead of forcing a pure blank-slate process.",
+    "headline": "Teresa Torres: discovery can start from a solution",
+    "why": "Gives PMs permission and a discussion guide to start discovery from an idea instead of a blank outcome.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
