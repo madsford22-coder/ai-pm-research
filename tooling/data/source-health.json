@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "sources": {
     "OpenAI | https://openai.com/blog": {
       "company": "OpenAI",
       "url": "https://openai.com/blog",
       "status": "healthy",
-      "latest": "2026-12-21",
-      "detail": "newest item 1 days old",
+      "latest": "2026-12-22",
+      "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -15,7 +15,7 @@
       "url": "https://developers.openai.com/changelog",
       "status": "healthy",
       "latest": "2026-12-19",
-      "detail": "newest item 3 days old",
+      "detail": "newest item 4 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -42,7 +42,7 @@
       "url": "https://claude.com/blog",
       "status": "healthy",
       "latest": "2026-12-21",
-      "detail": "newest item 0 days old",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -50,7 +50,7 @@
       "company": "Anthropic",
       "url": "https://docs.anthropic.com/en/release-notes/api",
       "status": "healthy",
-      "latest": "2026-12-21",
+      "latest": "2026-12-22",
       "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
@@ -59,8 +59,8 @@
       "company": "Google",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/",
       "status": "healthy",
-      "latest": "2026-12-18",
-      "detail": "newest item 3 days old",
+      "latest": "2026-12-22",
+      "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -69,7 +69,7 @@
       "url": "https://blog.google/innovation-and-ai/products/gemini-app/",
       "status": "healthy",
       "latest": "2026-12-14",
-      "detail": "newest item 7 days old",
+      "detail": "newest item 8 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -78,7 +78,7 @@
       "url": "https://blog.google/innovation-and-ai/",
       "status": "healthy",
       "latest": "2026-12-18",
-      "detail": "newest item 3 days old",
+      "detail": "newest item 4 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -87,7 +87,7 @@
       "url": "https://blog.google/products-and-platforms/products/search/",
       "status": "healthy",
       "latest": "2026-12-21",
-      "detail": "newest item 0 days old",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -96,7 +96,7 @@
       "url": "https://blog.google/technology/google-labs/",
       "status": "healthy",
       "latest": "2026-12-15",
-      "detail": "newest item 6 days old",
+      "detail": "newest item 7 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -105,7 +105,7 @@
       "url": "https://deepmind.google/blog/",
       "status": "healthy",
       "latest": "2026-12-22",
-      "detail": "newest item 0 days old",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -114,7 +114,7 @@
       "url": "https://antigravity.google/blog/",
       "status": "healthy",
       "latest": "2026-12-21",
-      "detail": "newest item 0 days old",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -123,7 +123,7 @@
       "url": "https://blog.google/products/workspace/",
       "status": "healthy",
       "latest": "2026-12-21",
-      "detail": "newest item 0 days old",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -132,7 +132,7 @@
       "url": "https://workspaceupdates.googleblog.com/",
       "status": "healthy",
       "latest": "2026-12-18",
-      "detail": "newest item 3 days old",
+      "detail": "newest item 4 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -159,7 +159,7 @@
       "url": "https://cloud.google.com/vertex-ai/docs/release-notes",
       "status": "healthy",
       "latest": "2026-12-14",
-      "detail": "newest item 8 days old",
+      "detail": "newest item 9 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -167,8 +167,8 @@
       "company": "Microsoft",
       "url": "https://blogs.microsoft.com/ai/",
       "status": "healthy",
-      "latest": "2026-12-17",
-      "detail": "newest item 4 days old",
+      "latest": "2026-12-21",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -176,7 +176,7 @@
       "company": "Microsoft",
       "url": "https://github.blog/category/product/copilot/",
       "status": "healthy",
-      "latest": "2026-12-21",
+      "latest": "2026-12-22",
       "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
@@ -186,7 +186,7 @@
       "url": "https://azure.microsoft.com/en-us/blog/",
       "status": "healthy",
       "latest": "2026-12-21",
-      "detail": "newest item 1 days old",
+      "detail": "newest item 2 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -195,7 +195,7 @@
       "url": "https://about.fb.com/news/",
       "status": "healthy",
       "latest": "2026-12-21",
-      "detail": "newest item 0 days old",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -212,7 +212,7 @@
       "company": "GitHub",
       "url": "https://github.blog/category/product/copilot/",
       "status": "healthy",
-      "latest": "2026-12-21",
+      "latest": "2026-12-22",
       "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
@@ -221,7 +221,7 @@
       "company": "GitHub",
       "url": "https://github.blog/changelog/",
       "status": "healthy",
-      "latest": "2026-12-21",
+      "latest": "2026-12-22",
       "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
@@ -231,7 +231,7 @@
       "url": "https://cursor.com/changelog",
       "status": "quiet",
       "latest": "2026-12-07",
-      "detail": "newest item 15 days old",
+      "detail": "newest item 16 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -240,7 +240,7 @@
       "url": "https://vercel.com/blog",
       "status": "healthy",
       "latest": "2026-12-22",
-      "detail": "newest item -1 days old",
+      "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -249,7 +249,7 @@
       "url": "https://vercel.com/changelog",
       "status": "healthy",
       "latest": "2026-12-22",
-      "detail": "newest item -1 days old",
+      "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -258,7 +258,7 @@
       "url": "https://replicate.com/blog",
       "status": "quiet",
       "latest": "2026-11-03",
-      "detail": "newest item 49 days old",
+      "detail": "newest item 50 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -266,7 +266,7 @@
       "company": "LangChain / LangSmith",
       "url": "https://blog.langchain.dev/",
       "status": "healthy",
-      "latest": "2026-12-21",
+      "latest": "2026-12-23",
       "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
@@ -294,7 +294,7 @@
       "url": "https://www.notion.com/releases",
       "status": "healthy",
       "latest": "2026-12-16",
-      "detail": "newest item 6 days old",
+      "detail": "newest item 7 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -311,8 +311,8 @@
       "company": "Character.AI",
       "url": "https://blog.character.ai",
       "status": "healthy",
-      "latest": "2026-12-18",
-      "detail": "newest item 4 days old",
+      "latest": "2026-12-22",
+      "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -339,7 +339,7 @@
       "url": "https://pika.art/blog",
       "status": "quiet",
       "latest": "2026-11-23",
-      "detail": "newest item 29 days old",
+      "detail": "newest item 30 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -375,7 +375,7 @@
       "url": "https://stripe.com/blog",
       "status": "healthy",
       "latest": "2026-12-18",
-      "detail": "newest item 4 days old",
+      "detail": "newest item 5 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -384,7 +384,7 @@
       "url": "https://plaid.com/blog/",
       "status": "healthy",
       "latest": "2026-12-16",
-      "detail": "newest item 6 days old",
+      "detail": "newest item 7 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -392,8 +392,8 @@
       "company": "Mistral AI",
       "url": "https://mistral.ai/news",
       "status": "healthy",
-      "latest": "2026-12-17",
-      "detail": "newest item 5 days old",
+      "latest": "2026-12-22",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -411,7 +411,7 @@
       "url": "https://lovable.dev/blog",
       "status": "healthy",
       "latest": "2026-12-22",
-      "detail": "newest item 0 days old",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -420,7 +420,7 @@
       "url": "https://docs.lovable.dev/changelog",
       "status": "healthy",
       "latest": "2026-12-22",
-      "detail": "newest item 0 days old",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -447,7 +447,7 @@
       "url": "https://devin.ai/blog",
       "status": "healthy",
       "latest": "2026-12-21",
-      "detail": "newest item 0 days old",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -455,8 +455,8 @@
       "company": "Replit",
       "url": "https://blog.replit.com",
       "status": "healthy",
-      "latest": "2026-12-17",
-      "detail": "newest item 4 days old",
+      "latest": "2026-12-23",
+      "detail": "newest item -1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -465,7 +465,7 @@
       "url": "https://www.apple.com/newsroom/",
       "status": "healthy",
       "latest": "2026-12-17",
-      "detail": "newest item 4 days old",
+      "detail": "newest item 5 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -473,7 +473,7 @@
       "company": "Apple",
       "url": "https://developer.apple.com/news/releases/",
       "status": "healthy",
-      "latest": "2026-12-21",
+      "latest": "2026-12-22",
       "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
@@ -482,7 +482,7 @@
       "company": "Amazon / AWS",
       "url": "https://aws.amazon.com/blogs/machine-learning/",
       "status": "healthy",
-      "latest": "2026-12-21",
+      "latest": "2026-12-22",
       "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
@@ -491,7 +491,7 @@
       "company": "Amazon / AWS",
       "url": "https://aws.amazon.com/new/",
       "status": "healthy",
-      "latest": "2026-12-21",
+      "latest": "2026-12-23",
       "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
@@ -509,7 +509,7 @@
       "company": "Salesforce",
       "url": "https://www.salesforce.com/blog/",
       "status": "healthy",
-      "latest": "2026-12-22",
+      "latest": "2026-12-23",
       "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
@@ -537,7 +537,7 @@
       "url": "https://www.figma.com/blog/",
       "status": "healthy",
       "latest": "2026-12-18",
-      "detail": "newest item 4 days old",
+      "detail": "newest item 5 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -546,7 +546,7 @@
       "url": "https://www.figma.com/release-notes/",
       "status": "healthy",
       "latest": "2026-12-17",
-      "detail": "newest item 5 days old",
+      "detail": "newest item 6 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -555,7 +555,7 @@
       "url": "https://elevenlabs.io/blog",
       "status": "healthy",
       "latest": "2026-12-22",
-      "detail": "newest item 0 days old",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -564,7 +564,7 @@
       "url": "https://elevenlabs.io/changelog",
       "status": "healthy",
       "latest": "2026-12-22",
-      "detail": "newest item 0 days old",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -573,7 +573,7 @@
       "url": "https://slack.com/blog",
       "status": "healthy",
       "latest": "2026-12-16",
-      "detail": "newest item 5 days old",
+      "detail": "newest item 6 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -582,7 +582,7 @@
       "url": "https://slack.com/release-notes/",
       "status": "quiet",
       "latest": "2026-12-07",
-      "detail": "newest item 15 days old",
+      "detail": "newest item 16 days old",
       "fix": null,
       "unhealthySince": null
     },
@@ -653,7 +653,7 @@
       "company": "The AI Daily Brief",
       "url": "https://aidailybrief.beehiiv.com/",
       "status": "healthy",
-      "latest": "2026-12-21",
+      "latest": "2026-12-23",
       "detail": "newest item 0 days old",
       "fix": null,
       "unhealthySince": null
@@ -663,7 +663,7 @@
       "url": "https://colossus.com/series/invest-like-the-best/",
       "status": "healthy",
       "latest": "2026-12-22",
-      "detail": "newest item 0 days old",
+      "detail": "newest item 1 days old",
       "fix": null,
       "unhealthySince": null
     }

@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-22T14:17:45.437Z",
-  "issueCount": 22,
+  "updatedAt": "2026-12-23T14:17:59.752Z",
+  "issueCount": 23,
   "strategic": {
     "source": "OpenAI",
-    "headline": "GPT-6.3 Astra launches on three platforms the same day",
-    "why": "Same-day availability across ChatGPT, Bedrock, and Vercel erases the usual wait for new flagship models.",
+    "headline": "GPT-6.3 Astra ships same day across three platforms",
+    "why": "Shows the model-to-platform integration lag has nearly disappeared, changing how fast PMs must plan around new releases.",
     "url": "https://openai.com/index/introducing-gpt-6-3-astra",
     "date": "2026-12-11",
     "issueUrl": "/updates/daily/2026/2026-12-11"
   },
   "underrepresented": {
     "source": "Kanjun Qiu",
-    "headline": "Kanjun Qiu asks who your AI agent really serves",
-    "why": "Argues architecture choices, not features, decide whether an agent serves you or the company that built it.",
+    "headline": "Kanjun Qiu asks who personal AI agents really serve",
+    "why": "Pushes PMs to examine whether agent architecture choices favor users or the company building them.",
     "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
     "date": "2026-12-17",
     "issueUrl": "/updates/daily/2026/2026-12-17"
   },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres: discovery can start from a solution",
-    "why": "Gives PMs permission and a discussion guide to start discovery from an idea instead of a blank outcome.",
+    "headline": "Teresa Torres says discovery can start from a solution",
+    "why": "Gives PMs permission and a guide to run real discovery even when a prototype already exists.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
