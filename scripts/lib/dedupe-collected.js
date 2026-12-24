@@ -23,7 +23,15 @@ function normalizeUrl(url) {
 }
 
 function extractUrls(text) {
-  return (String(text).match(/https?:\/\/[^\s)>\]"'<]+/g) || []);
+  return (String(text).match(/https?:\/\/[^\s)>\]"'<*`]+/g) || []);
+}
+
+// A profile or timeline page (x.com/name) is shared by every post that person
+// makes, so having linked it once says nothing about the next story.
+const PROFILE_RE = /^(?:(?:mobile\.)?(?:x|twitter)\.com\/[^/?]+|bsky\.app\/profile\/[^/?]+|(?:[a-z]+\.)?linkedin\.com\/(?:in|company)\/[^/?]+(?:\/recent-activity.*)?|threads\.(?:net|com)\/@[^/?]+)(?:\?.*)?$/i;
+
+function isProfileUrl(normalized) {
+  return PROFILE_RE.test(normalized);
 }
 
 function buildSeenSet(urls) {
@@ -31,7 +39,7 @@ function buildSeenSet(urls) {
   for (const u of urls) {
     const n = normalizeUrl(u);
     // Never treat a bare domain/homepage as "covered"; it would hide everything.
-    if (n && !/^[^/]+\/$/.test(n)) seen.add(n);
+    if (n && !isProfileUrl(n) && !/^[^/]+\/$/.test(n)) seen.add(n);
   }
   return seen;
 }
@@ -40,17 +48,63 @@ function buildSeenSet(urls) {
  * Remove covered items from collected data:
  *  - "### Title\n**Link:** url ..." blocks (company updates) whose link was covered
  *  - "- [title](url) (date)" lines (people activity) whose link was covered
+ *  - free-form items in the People Activity section (web search results come
+ *    back as loose text, not links) whose links were all covered
  * Returns { text, removed: [{ title, url }] }.
  */
 const BULLET_RE = /^\s*[-*]\s+\[([^\]]*)\]\((https?:[^)]+)\)/;
+
+/** Split one person's free-form search result into items, one story each. */
+function splitPersonItems(lines) {
+  const items = [];
+  let cur = [];
+  const hasUrl = () => cur.some(l => extractUrls(l).length);
+  for (const line of lines) {
+    const t = line.trim();
+    const isDetail = /^(?:[-*]\s*)?\**(?:url|link|source|date|published|summary)\b/i.test(t) || /^\s{2,}\S/.test(line);
+    const isSeparator = /^-{3,}$/.test(t);
+    if (cur.length && hasUrl() && t && !isDetail && !isSeparator) { items.push(cur); cur = []; }
+    cur.push(line);
+  }
+  if (cur.length) items.push(cur);
+  return items;
+}
+
+/** Drop covered items from a person's block. Returns [] when nothing new is left. */
+function filterPersonBlock(block, seen, removed) {
+  const items = splitPersonItems(block.slice(1));
+  const kept = items.filter(item => {
+    // For "- [title](url)" the link is the story; links in the summary are not.
+    const bullet = (item.find(l => l.trim()) || '').match(BULLET_RE);
+    const urls = bullet ? [bullet[2]] : extractUrls(item.join('\n'));
+    const specific = urls.map(normalizeUrl).filter(n => n && !isProfileUrl(n));
+    if (!specific.length || !specific.every(n => seen.has(n))) return true;
+    const title = (item.find(l => l.trim()) || '').replace(/[*#\[\]]/g, '').trim();
+    removed.push({ title: `${block[0].replace(/^### /, '').trim()}: ${title}`, url: urls[0] });
+    return false;
+  });
+  return kept.some(item => item.join('').trim()) ? [block[0], ...kept.flat()] : [];
+}
 
 function filterCollectedData(collected, seen) {
   const removed = [];
   const lines = String(collected).split('\n');
   const out = [];
+  let inPeople = false;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+
+    if (/^## /.test(line)) inPeople = /^## People Activity/.test(line);
+
+    if (inPeople && /^### /.test(line)) {
+      let j = i + 1;
+      while (j < lines.length && !/^#{1,3} /.test(lines[j]) && !/^={10,}/.test(lines[j]) && !/^\*(?:No activity|Search errors)/.test(lines[j])) j++;
+      const block = filterPersonBlock(lines.slice(i, j), seen, removed);
+      if (block.length) out.push(...block, '');
+      i = j - 1;
+      continue;
+    }
 
     // Company update block
     if (/^### /.test(line)) {
@@ -93,4 +147,4 @@ function filterCollectedData(collected, seen) {
   return { text: out.join('\n'), removed };
 }
 
-module.exports = { normalizeUrl, extractUrls, buildSeenSet, filterCollectedData };
+module.exports = { normalizeUrl, isProfileUrl, extractUrls, buildSeenSet, filterCollectedData };
