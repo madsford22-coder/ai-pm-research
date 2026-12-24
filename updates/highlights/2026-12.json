@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-23T14:17:59.752Z",
-  "issueCount": 23,
+  "updatedAt": "2026-12-24T14:17:32.849Z",
+  "issueCount": 24,
   "strategic": {
-    "source": "OpenAI",
-    "headline": "GPT-6.3 Astra ships same day across three platforms",
-    "why": "Shows the model-to-platform integration lag has nearly disappeared, changing how fast PMs must plan around new releases.",
-    "url": "https://openai.com/index/introducing-gpt-6-3-astra",
-    "date": "2026-12-11",
-    "issueUrl": "/updates/daily/2026/2026-12-11"
+    "source": "AWS",
+    "headline": "AWS ships AgentCore Payments for agentic checkout",
+    "why": "Gives PMs a concrete model for how much autonomy agents get over money, discovery open, execution human-gated.",
+    "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
+    "date": "2026-12-09",
+    "issueUrl": "/updates/daily/2026/2026-12-09"
   },
   "underrepresented": {
     "source": "Kanjun Qiu",
-    "headline": "Kanjun Qiu asks who personal AI agents really serve",
-    "why": "Pushes PMs to examine whether agent architecture choices favor users or the company building them.",
+    "headline": "Kanjun Qiu asks who AI agents really serve",
+    "why": "Argues agent architecture choices, not visible behavior, decide if agents serve users or platforms.",
     "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
     "date": "2026-12-17",
     "issueUrl": "/updates/daily/2026/2026-12-17"
   },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres says discovery can start from a solution",
-    "why": "Gives PMs permission and a guide to run real discovery even when a prototype already exists.",
+    "headline": "Teresa Torres: discovery doesn't need a blank page",
+    "why": "Gives PMs permission and a guide to start discovery from a solution, need, or outcome.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
