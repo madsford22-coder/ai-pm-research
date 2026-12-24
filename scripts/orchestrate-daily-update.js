@@ -167,7 +167,7 @@ function extractPeopleItems(collectedData) {
 
 // ─── Synthesizer Agent ────────────────────────────────────────────────────────
 async function runSynthesizer(context, qaFeedback = null) {
-  const { researchPrompt, companies, people, prefs, openQuestions, previousUrlList, collectedData } = context;
+  const { researchPrompt, companies, people, prefs, openQuestions, previousUrlList, previousStories, collectedData } = context;
 
   const systemPrompt = `## OFFLINE SYNTHESIS MODE — READ THIS FIRST
 
@@ -175,8 +175,9 @@ You are operating in OFFLINE synthesis mode. The research prompt below was writt
 
 1. You CANNOT fetch URLs. Do not attempt to access any link. Synthesize entirely from the pre-collected metadata provided in the user message.
 2. The "Actually read the sources" and "Fetch and analyze full content" instructions in the research prompt DO NOT APPLY. Treat the pre-collected metadata (titles, URLs, dates, excerpts) as the full evidence available.
-3. People posts are PRE-APPROVED for Quick Hits. Any tracked person listed in the "Tracked People With Activity" section MUST appear in Quick Hits. You do not need to apply the full quality bar — a name, title, URL, and date is sufficient. Do not filter people posts out.
-4. The only valid reason to exclude a people item is if its exact URL already appears in a previous update.
+3. People posts are PRE-APPROVED for Quick Hits. You do not need to apply the full quality bar: a name, title, URL, and date is sufficient.
+4. Never repeat a story. Exclude any item whose exact URL, or whose same specific event, post or announcement, already appeared in a previous update, even if today's link is different or is just a profile page. A new event on a familiar topic is not a repeat.
+5. Quick Hits may have fewer than 5 items. Leave a slot empty rather than fill it with a repeat.
 
 ---
 
@@ -197,7 +198,10 @@ ${prefs}
 ${openQuestions}
 
 # URLs already covered in the last 14 days — skip any item whose exact URL appears here:
-${previousUrlList}`;
+${previousUrlList}
+
+# Stories already covered in the last 14 days (do not repeat these, even under a different link):
+${previousStories || '(none)'}`;
 
   // Pre-extract people items so the synthesizer doesn't have to hunt for them
   const peopleItems = extractPeopleItems(collectedData);
@@ -221,14 +225,14 @@ The "Collected Research Data" section contains metadata scraped from RSS feeds a
 
 - DEFAULT TO INCLUDING. If a tracked company or person had any activity, there is ALWAYS at minimum a Quick Hit.
 - Do NOT output "No meaningful PM-relevant updates today" if the collected data shows any activity from tracked companies or people.
-- DEDUPLICATION: Skip only items whose exact URL already appears in the "URLs already covered" list in your system prompt. Topic overlap is NOT a valid reason to skip.
+- DEDUPLICATION: Skip items whose exact URL is in the "URLs already covered" list, or whose same specific story is in the "Stories already covered" list. Topic overlap alone is NOT a valid reason to skip.
 
 ## Quick Hits — REQUIRED inclusions
 
-Quick Hits must contain the top 5 most PM-relevant items from the list below. These are pre-approved — include them without applying the full quality bar.`;
+Quick Hits should contain up to 5 of the most PM-relevant NEW items from the list below. These are pre-approved, so skip the full quality bar, but not the repeat check.`;
 
   if (peopleItems.length > 0) {
-    userPrompt += `\n\n### Tracked People With Activity Today (${peopleItems.length} people — pick top 5 for Quick Hits by PM relevance)\n\n`;
+    userPrompt += `\n\n### Tracked People With Activity Today (${peopleItems.length} people — pick up to 5 new ones for Quick Hits by PM relevance)\n\n`;
     userPrompt += peopleItems.map(p => `**${p.name}**\n${p.text}`).join('\n\n');
   } else {
     userPrompt += `\n\n*(No tracked people had activity today — Quick Hits should come from company updates.)*`;
@@ -241,7 +245,7 @@ Quick Hits must contain the top 5 most PM-relevant items from the list below. Th
 - Output file: updates/daily/${year}/${dateStr}.md`;
 
   if (qaFeedback) {
-    userPrompt += `\n\n## ⚠️ QA Review Found Issues with Previous Attempt\n\n${qaFeedback}\n\nPlease revise your output to address the above. Ensure all listed items are included at minimum in Quick Hits.`;
+    userPrompt += `\n\n## ⚠️ QA Review Found Issues with Previous Attempt\n\n${qaFeedback}\n\nPlease revise your output to address the above. Do not add stories that were already covered.`;
   }
 
   userPrompt += `\n\n# Collected Research Data\n\n${collectedData}`;
@@ -354,6 +358,7 @@ async function main() {
 
   console.log('📖 Reading nearby updates (14 days before, 3 after for backfills) for deduplication...');
   const seenUrls = new Set();
+  const previousMemos = [];
   let daysFound = 0;
   for (let i = -3; i <= 14; i++) {
     if (i === 0) continue;
@@ -367,6 +372,7 @@ async function main() {
     if (fileExists(pastFile)) {
       try {
         const content = readFileSafe(pastFile);
+        previousMemos.push(content);
         const urls = content.match(/https?:\/\/[^\s\)>\]"]+/g) || [];
         urls.forEach(u => seenUrls.add(u));
         daysFound++;
@@ -388,7 +394,9 @@ async function main() {
   removed.slice(0, 20).forEach(r => console.log(`   - ${r.title.slice(0, 80)} (${r.url})`));
   console.log('');
 
-  const context = { researchPrompt, companies, people, prefs, openQuestions, previousUrlList, collectedData };
+  const { recentStories, removeRepeatedQuickHits } = require('./lib/quick-hits-dedupe');
+  const previousStories = recentStories(previousMemos);
+  const context = { researchPrompt, companies, people, prefs, openQuestions, previousUrlList, previousStories, collectedData };
 
   // ── Step 1: Synthesizer ──────────────────────────────────────────────────
   console.log('🤖 [Step 1/3] Running Synthesizer Agent...');
@@ -433,6 +441,12 @@ async function main() {
     console.error('   Content preview:', draft.substring(0, 300));
     process.exit(1);
   }
+
+  // Last line of defense: nothing already covered gets published in Quick Hits.
+  const repeatCheck = removeRepeatedQuickHits(content, previousMemos);
+  content = repeatCheck.content;
+  console.log(`   Removed ${repeatCheck.removed.length} repeated Quick Hit(s) from the draft`);
+  repeatCheck.removed.forEach(r => console.log(`   - ${r.reason}: ${r.line.slice(0, 120)}`));
 
   ensureDirectoryExists(outputDir);
   writeFileSafe(outputFile, content);

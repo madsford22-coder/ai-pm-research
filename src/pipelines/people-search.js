@@ -99,7 +99,8 @@ Rules:
 - Only include content directly published by ${name} — their own tweets, blog posts, newsletters, or public statements
 - Do NOT include third-party articles ABOUT them, news coverage of their company, or analyst writeups
 - Focus on: product thinking, AI product decisions, PM frameworks, product launches, strategic takes
-- For each item found, return exactly: title/summary (1–2 sentences), URL, date published
+- Return each item on one line in exactly this format: - [title](full URL of the specific post) (YYYY-MM-DD) 1-2 sentence summary
+- Link the specific post or article, not a profile page, whenever you have it
 - If nothing directly from them exists in this window, say exactly: No recent activity found.
 - Do NOT fabricate. Only report real, verifiable content you actually found.
 - Do not explain your search process — output findings only.`;

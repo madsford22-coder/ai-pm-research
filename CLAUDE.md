@@ -213,3 +213,7 @@ The site lives in `web/` and is a Next.js 14 App Router site deployed on Netlify
 1. If you see `YAMLException: unidentified alias` — a monthly summary file has a `*word` value in its frontmatter. Regenerate it: `node scripts/generate-monthly-summary.js YYYY M`.
 2. If you see `useSearchParams() should be wrapped in a suspense boundary` — a client component using that hook is missing `<Suspense>` in its parent page.
 3. If you see `Error occurred prerendering page "/"` — the homepage prerender is failing. Check that the root path `{ slug: [] }` is in `generateStaticParams` and that `<Dashboard>` is wrapped in `<Suspense>`.
+
+## Repeat stories
+
+Repeats are removed in code, not just by the prompt. `scripts/lib/dedupe-collected.js` drops anything linked in the last 14 days of memos from the collected data, including the free-form people search results. `scripts/lib/quick-hits-dedupe.js` then checks the finished memo's Quick Hits and removes repeats by link, or by wording when the same person's story comes back under a different link. Profile pages (x.com/name) never count as "already covered". Fewer than 5 Quick Hits is fine. Each run logs what it removed.
