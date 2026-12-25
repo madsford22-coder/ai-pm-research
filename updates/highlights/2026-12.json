@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-24T14:17:32.849Z",
-  "issueCount": 24,
+  "updatedAt": "2026-12-25T14:17:24.738Z",
+  "issueCount": 25,
   "strategic": {
-    "source": "AWS",
-    "headline": "AWS ships AgentCore Payments for agentic checkout",
-    "why": "Gives PMs a concrete model for how much autonomy agents get over money, discovery open, execution human-gated.",
-    "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
-    "date": "2026-12-09",
-    "issueUrl": "/updates/daily/2026/2026-12-09"
+    "source": "OpenAI",
+    "headline": "OpenAI's Voyager makes frontier model access invite-only",
+    "why": "Frontier models may no longer become broadly available, challenging assumptions behind many AI product roadmaps.",
+    "url": "https://openai.com/index/voyager",
+    "date": "2026-12-22",
+    "issueUrl": "/updates/daily/2026/2026-12-22"
   },
   "underrepresented": {
     "source": "Kanjun Qiu",
-    "headline": "Kanjun Qiu asks who AI agents really serve",
-    "why": "Argues agent architecture choices, not visible behavior, decide if agents serve users or platforms.",
+    "headline": "Kanjun Qiu asks who AI agents are really built to serve",
+    "why": "Argues agent architecture choices, not visibility, decide whether agents serve users or the companies that built them.",
     "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
     "date": "2026-12-17",
     "issueUrl": "/updates/daily/2026/2026-12-17"
   },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres: discovery doesn't need a blank page",
-    "why": "Gives PMs permission and a guide to start discovery from a solution, need, or outcome.",
+    "headline": "Teresa Torres says discovery doesn't need a blank slate",
+    "why": "Gives PMs permission to start discovery from a solution or need, with a guide to apply it in practice.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
