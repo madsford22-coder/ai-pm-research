@@ -448,6 +448,19 @@ async function main() {
   console.log(`   Removed ${repeatCheck.removed.length} repeated Quick Hit(s) from the draft`);
   repeatCheck.removed.forEach(r => console.log(`   - ${r.reason}: ${r.line.slice(0, 120)}`));
 
+  // Whole-memo check: original publication dates, and repeats across sections and days.
+  console.log('\n🗓️  Final check: publication dates and repeats across the whole memo...');
+  const { runFinalCheck } = require('./lib/final-check');
+  const finalCheck = await runFinalCheck({
+    content, previousMemos, today: dateStr, anthropic, log: m => console.log(m),
+    rewrite: async feedback => {
+      const next = validateAndCleanContent(await runSynthesizer(context, feedback));
+      return next.valid && runQA(collectedData, next.content).pass ? removeRepeatedQuickHits(next.content, previousMemos).content : null;
+    },
+  });
+  content = finalCheck.content;
+  console.log(`   Flagged ${finalCheck.report.removed.length} old or repeated stories`);
+
   ensureDirectoryExists(outputDir);
   writeFileSafe(outputFile, content);
   console.log(`✅ Daily update saved: ${outputFile}`);

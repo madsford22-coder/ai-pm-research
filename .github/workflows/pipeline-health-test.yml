@@ -10,6 +10,10 @@ on:
         description: 'Date to test as (YYYY-MM-DD). Blank for today.'
         required: false
         default: ''
+      memo_dates:
+        description: 'Only replay the final memo check on these published dates (space separated). Skips the other tests.'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -27,12 +31,14 @@ jobs:
       - name: Install dependencies
         run: cd tooling && npm ci
       - name: Source health check
+        if: inputs.memo_dates == ''
         run: |
           export TZ=America/Los_Angeles
           D="${{ inputs.date }}"; [ -z "$D" ] && D=$(date +%Y-%m-%d)
           echo "D=$D" >> $GITHUB_ENV
           node scripts/check-source-health.js --date "$D" --state-file /tmp/state.json
       - name: Launch sweep
+        if: inputs.memo_dates == ''
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
@@ -40,10 +46,18 @@ jobs:
           echo "---- all launches found ----"
           node -e "const r=require('/tmp/source-health-$D.json').launchSweep||{};(r.launches||[]).forEach(l=>console.log('-',l.lab,'|',l.model,'|',l.date,'|',l.url))"
       - name: Tracking scout
+        if: inputs.memo_dates == ''
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/check-tracking-gaps.js --date "$D" --force --history-file /tmp/history.json
       - name: Company web search (no working feed)
+        if: inputs.memo_dates == ''
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/check-company-sweep.js --date "$D"
+      - name: Final memo check replay
+        if: inputs.memo_dates != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MEMO_DATES: ${{ inputs.memo_dates }}
+        run: for D in $MEMO_DATES; do node scripts/replay-final-check.js --date "$D"; done

@@ -96,4 +96,4 @@ function recentStories(previousMemos) {
   return [...out].join('\n');
 }
 
-module.exports = { recentStories, parseQuickHits, sameStory, removeRepeatedQuickHits };
+module.exports = { QH_RE, isSharedPage, recentStories, parseQuickHits, sameStory, removeRepeatedQuickHits };
