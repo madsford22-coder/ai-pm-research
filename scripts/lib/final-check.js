@@ -1,0 +1,225 @@
+/**
+ * Final check on the whole memo, right before it is saved and sent.
+ *
+ * quick-hits-dedupe.js only looks at Quick Hits. This looks at every story in
+ * the memo (detailed items and Quick Hits) and asks two questions:
+ *  1. Is it actually recent? A new link can carry an old story, so the date
+ *     that counts is when the post, quote or launch first appeared.
+ *  2. Has it already run, in any section, today or in the last 14 days?
+ *
+ * Code checks run first (links, X post dates, "Catch-up" names). Then one
+ * Claude call with web search checks dates and retold stories. If that call
+ * fails, the code checks still apply and the memo still goes out.
+ */
+
+const { extractUrls, buildSeenSet, normalizeUrl } = require('./dedupe-collected');
+const { parseQuickHits, isSharedPage, QH_RE } = require('./quick-hits-dedupe');
+
+const MAX_AGE_DAYS = 14;
+const DAY = 86400000;
+const ITEM_RE = /^### (.+)\n([\s\S]*?)(?=^#{2,3} |(?![\s\S]))/gm;
+
+/** Every story in a memo, with an id: D1.. for detailed items, Q1.. for Quick Hits. */
+function listStories(memo) {
+  const stories = [...String(memo).matchAll(ITEM_RE)].map((m, i) => {
+    const subject = m[1].split(/ [-:–—] /)[0].trim();
+    const source = (m[2].match(/^\*\*Source:\*\*.*$/m) || [''])[0];
+    return { id: `D${i + 1}`, kind: 'detailed', subject, title: m[1].trim(), text: m[2].trim(), raw: m[0], urls: extractUrls(source) };
+  });
+  parseQuickHits(memo).forEach((q, i) => stories.push({
+    id: `Q${i + 1}`, kind: 'quick hit', subject: q.subject, title: `${q.subject}: ${q.text.replace(/[\s:]+$/, '').trim()}`, text: q.text, raw: q.line, urls: q.urls,
+  }));
+  return stories;
+}
+
+const memoDate = memo => (String(memo).match(/^date:\s*["']?(\d{4}-\d{2}-\d{2})/m) || [])[1] || '';
+const daysBetween = (from, to) => Math.round((Date.parse(`${to}T12:00:00Z`) - Date.parse(`${from}T12:00:00Z`)) / DAY);
+
+/** X post ids contain the time the post was made. */
+function xPostDate(url) {
+  const id = (String(url).match(/(?:x|twitter)\.com\/[^/]+\/status\/(\d{15,20})/i) || [])[1];
+  return id ? new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toISOString().slice(0, 10) : null;
+}
+
+/** First product-style name in a Quick Hit, such as GPT-Ada or DeepSeek-V4.1-Flash-1214. */
+const productName = text => (text.match(/\b[A-Z][A-Za-z0-9.]*-[A-Z0-9][A-Za-z0-9.-]*[A-Za-z0-9]/) || [])[0];
+const mentions = (text, name) => new RegExp(`(?<![\\w-])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`, 'i').test(text);
+
+/** Checks that need no model. Returns [{ id, reason }]. */
+function codeChecks(stories, previousMemos, today) {
+  const seen = buildSeenSet(previousMemos.flatMap(extractUrls));
+  const usedToday = new Set();
+  const past = previousMemos.join('\n');
+  const problems = [];
+  for (const s of stories) {
+    const links = s.urls.map(normalizeUrl).filter(n => !isSharedPage(n));
+    const oldPost = s.urls.map(xPostDate).find(d => d && daysBetween(d, today) > MAX_AGE_DAYS);
+    const name = /catch-up/i.test(s.raw.split('\n').slice(0, 2).join(' ')) && productName(s.text);
+    let reason = null;
+    if (oldPost) reason = `the linked post is from ${oldPost}`;
+    else if (links.some(l => seen.has(l))) reason = 'its link already ran in an earlier memo';
+    else if (links.some(l => usedToday.has(l))) reason = 'its link is already used in another section today';
+    else if (s.kind === 'quick hit' && name && mentions(past, name)) reason = `${name} was already covered in an earlier memo, so it is not a catch-up`;
+    if (reason) problems.push({ id: s.id, reason });
+    else links.forEach(l => usedToday.add(l));
+  }
+  return problems;
+}
+
+function pastStories(previousMemos) {
+  return previousMemos.flatMap(memo => listStories(memo).map(s => ({ date: memoDate(memo), title: s.title.slice(0, 220) })))
+    .map((s, i) => ({ ...s, id: `P${i + 1}` }));
+}
+
+function buildPrompt(stories, past, today) {
+  return `Today is ${today}. You are the last check on a daily news memo before it is sent. For each story in TODAY'S STORIES, answer two questions.
+
+1. When did it first appear? Find the date the underlying post, quote, study or launch was FIRST published. Do not trust the memo's link or wording: old quotes often resurface behind a new link. Search the web for the exact quote or headline. Search stories built on a person's quote or post first, then anything else that may be old. Use null if you cannot find a dated page that shows it.
+2. Has it already run? Compare it with EARLIER STORIES and with the other stories today. It is a repeat only if it reports the same specific post, study, launch or announcement. A new release, new data or a new episode on a familiar topic is NOT a repeat. When unsure, it is not a repeat.
+
+If a story mixes several posts, use the date of its newest part.
+
+TODAY'S STORIES
+${stories.map(s => `[${s.id}] (${s.kind}) ${s.title}\n${s.text.slice(0, 900)}\nLinks: ${s.urls.join(' ') || 'none'}`).join('\n\n')}
+
+EARLIER STORIES
+${past.map(p => `[${p.id}] ${p.date} ${p.title}`).join('\n') || '(none)'}
+
+Reply with only a JSON array, one element per story in TODAY'S STORIES, no prose:
+{"id": "D1", "first_published": "YYYY-MM-DD" or null, "evidence_url": "page showing that date" or null, "repeat_of": "id of the earlier story, or of the other story today" or null, "name": "the 1 to 4 word name the memo uses for this story's product, study or person, copied exactly", "note": "under 20 words"}`;
+}
+
+function parseVerdicts(text) {
+  const raw = text.slice(text.indexOf('['), text.lastIndexOf(']') + 1);
+  // Prose with [D1] style references can come before the array, so try each "[" that opens an object
+  for (const m of [...text.matchAll(/\[\s*\{/g)].map(x => text.slice(x.index, text.lastIndexOf(']') + 1)).concat(raw)) {
+    for (const candidate of [m, m.replace(/\s*\n\s*/g, ' ')]) {
+      try { const a = JSON.parse(candidate); if (Array.isArray(a)) return a.filter(v => v && v.id); } catch (_) { /* try next */ }
+    }
+  }
+  return null;
+}
+
+/** Turn the model's answers into problems. Claims without support are ignored. */
+function judge(verdicts, stories, past, today) {
+  const ids = new Map([...stories, ...past].map(s => [s.id, s]));
+  const order = stories.map(s => s.id);
+  const problems = [];
+  for (const v of verdicts) {
+    if (!order.includes(v.id)) continue;
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(v.first_published || '') ? v.first_published : null;
+    const other = v.repeat_of && ids.get(v.repeat_of);
+    if (date && /^https?:\/\//.test(v.evidence_url || '') && daysBetween(date, today) > MAX_AGE_DAYS) {
+      problems.push({ id: v.id, reason: `first published ${date} (${v.evidence_url})` });
+    } else if (other && (!order.includes(other.id) || order.indexOf(other.id) < order.indexOf(v.id))) {
+      problems.push({ id: v.id, reason: `already covered${other.date ? ` on ${other.date}` : ' today'}: ${other.title.slice(0, 100)}` });
+    }
+  }
+  return problems;
+}
+
+const MODELS = ['claude-sonnet-5', 'claude-haiku-4-5-20251001'];
+
+async function modelCheck(anthropic, stories, past, today) {
+  let lastErr;
+  for (const model of MODELS) {
+    try {
+      const messages = [{ role: 'user', content: buildPrompt(stories, past, today) }];
+      let response;
+      for (let turn = 0; turn < 4; turn++) {
+        const request = { model, max_tokens: 4096, tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 8 }], messages };
+        if (model.startsWith('claude-sonnet-5')) request.thinking = { type: 'disabled' };
+        response = await anthropic.messages.create(request);
+        if (response.stop_reason !== 'pause_turn') break;
+        messages.push({ role: 'assistant', content: response.content });
+      }
+      const text = response.content.filter(b => b.type === 'text').map(b => b.text).join('');
+      const verdicts = parseVerdicts(text);
+      if (!verdicts || !verdicts.length) throw new Error(`unreadable answer: ${text.slice(0, 200).replace(/\s+/g, ' ')}`);
+      return verdicts;
+    } catch (err) { lastErr = err; }
+  }
+  throw lastErr;
+}
+
+/** @returns {Promise<{ stories, problems: Array<{id, kind, title, reason, story}>, verdicts, modelError }>} */
+async function checkMemo({ content, previousMemos, today, anthropic }) {
+  const stories = listStories(content);
+  const found = codeChecks(stories, previousMemos, today);
+  let verdicts = [], modelError = null;
+  if (stories.length) {
+    const past = pastStories(previousMemos);
+    try {
+      verdicts = await modelCheck(anthropic, stories, past, today);
+      for (const p of judge(verdicts, stories, past, today)) if (!found.some(f => f.id === p.id)) found.push(p);
+    } catch (err) { modelError = err.message; }
+  }
+  const problems = found.map(p => {
+    const story = stories.find(s => s.id === p.id);
+    const { name } = verdicts.find(v => v.id === p.id) || {};
+    return { ...p, name: typeof name === 'string' ? name.trim() : null, kind: story.kind, title: story.title, story };
+  });
+  return { stories, problems, verdicts, modelError };
+}
+
+/** Names that only the removed stories use, to find leftover mentions elsewhere in the memo. */
+function leftoverNames(removed, kept) {
+  const keptText = kept.map(s => `${s.title}\n${s.text}`).join('\n');
+  const names = removed.flatMap(p => [
+    ...p.story.subject.replace(/\(.*?\)/g, '').split(/\s*[/,&]\s*/).map(n => n.trim().split(/\s+/).pop()),
+    productName(p.story.title),
+    p.name,
+  ]);
+  return [...new Set(names)].filter(n => n && n.length > 3 && !mentions(keptText, n));
+}
+
+/** Take stories out, and any mention of them in the title, summary and closing sections. */
+function removeStories(content, problems) {
+  if (!problems.length) return content;
+  let out = content;
+  for (const p of problems) out = out.replace(p.kind === 'detailed' ? p.story.raw : `${p.story.raw}\n`, () => '');
+  const kept = listStories(out);
+  if (!kept.length) throw new Error('Final check removed every story, so there is nothing new to send');
+  if (!parseQuickHits(out).length) out = out.replace(QH_RE, '');
+
+  const names = leftoverNames(problems, kept);
+  const stale = text => names.some(n => mentions(text, n));
+  const lead = kept[0].title.replace(/"/g, "'");
+  out = out.replace(/^title:.*$/m, line => (stale(line) ? `title: "${lead}"` : line));
+  out = out.replace(/^(## (?:The Short Version|The Thread|Sit With This)[ \t]*\n)([\s\S]*?)(?=^#{2,3} |^---[ \t]*$|(?![\s\S]))/gm, (all, head, body) => {
+    if (!stale(body)) return all;
+    if (/Short Version/.test(head)) return `${head}\nToday: ${kept.filter(s => s.kind === 'detailed').map(s => s.title).join('; ') || lead}.\n\n`;
+    const left = body.split(/\n{2,}/).filter(par => par.trim() && !stale(par));
+    return left.length ? `${head}\n${left.join('\n\n').trim()}\n\n` : '';
+  });
+  return out.replace(/\n---\n(?:\s*\n---\n)+/g, '\n---\n').replace(/\n{3,}/g, '\n\n');
+}
+
+/**
+ * Check, rewrite once if a detailed story fails, check again, then remove
+ * whatever still fails.
+ * @param {(feedback: string) => Promise<string|null>} rewrite - returns a valid new draft or null
+ */
+async function runFinalCheck({ content, previousMemos, today, anthropic, rewrite, log = () => {} }) {
+  const report = { removed: [], modelError: null };
+  const run = async draft => {
+    const r = await checkMemo({ content: draft, previousMemos, today, anthropic });
+    if (r.modelError) log(`   ⚠️  Date and repeat search could not run: ${r.modelError}`);
+    r.problems.forEach(p => log(`   - ${p.kind}: ${p.title.slice(0, 90)} | ${p.reason}`));
+    report.modelError = r.modelError;
+    report.removed.push(...r.problems.map(({ kind, title, reason }) => ({ kind, title, reason })));
+    return r.problems;
+  };
+
+  let draft = content;
+  let problems = await run(draft);
+  if (rewrite && problems.some(p => p.kind === 'detailed')) {
+    const feedback = `These stories are old or already ran. Leave them out completely, including from the title, The Short Version, Quick Hits and The Thread. Use other collected items instead, or run fewer stories:\n${problems.map(p => `- ${p.title}: ${p.reason}`).join('\n')}`;
+    let next = null;
+    try { next = await rewrite(feedback); } catch (err) { log(`   ⚠️  Rewrite failed: ${err.message}`); }
+    if (next) { draft = next; problems = await run(draft); }
+  }
+  return { content: removeStories(draft, problems), report };
+}
+
+module.exports = { listStories, xPostDate, codeChecks, parseVerdicts, judge, checkMemo, removeStories, runFinalCheck };

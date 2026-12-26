@@ -102,7 +102,9 @@ const LAB_WORDS = /\b(google|deepmind|openai|anthropic|meta|xai|mistral|deepseek
  * used when it is not a generic tier word.
  */
 const GENERIC = new Set(['pro', 'mini', 'flash', 'lite', 'max', 'nano', 'turbo', 'plus', 'ultra', 'preview', 'model', 'fast', 'large', 'small', 'medium', 'opus', 'sonnet', 'haiku', 'live', 'image', 'video']);
-function matchTerms(modelName) {
+function matchTerms(fullName) {
+  // "GPT-Ada (OpenAI Voyager)" must match a memo that just says "GPT-Ada"
+  const modelName = fullName.replace(/\s*\([^)]*\)/g, ' ').trim() || fullName;
   const base = modelName.replace(LAB_WORDS, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
   const terms = new Set([base, base.replace(/\s+/g, '-')]);
   const words = base.split(' ').filter(w => /[a-z]/.test(w));
