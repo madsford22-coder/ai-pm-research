@@ -86,7 +86,7 @@ EARLIER STORIES
 ${past.map(p => `[${p.id}] ${p.date} ${p.title}`).join('\n') || '(none)'}
 
 Reply with only a JSON array, one element per story in TODAY'S STORIES, no prose:
-{"id": "D1", "first_published": "YYYY-MM-DD" or null, "evidence_url": "page showing that date" or null, "repeat_of": "id of the earlier story, or of the other story today" or null, "note": "under 20 words"}`;
+{"id": "D1", "first_published": "YYYY-MM-DD" or null, "evidence_url": "page showing that date" or null, "repeat_of": "id of the earlier story, or of the other story today" or null, "name": "the 1 to 4 word name the memo uses for this story's product, study or person, copied exactly", "note": "under 20 words"}`;
 }
 
 function parseVerdicts(text) {
@@ -156,7 +156,8 @@ async function checkMemo({ content, previousMemos, today, anthropic }) {
   }
   const problems = found.map(p => {
     const story = stories.find(s => s.id === p.id);
-    return { ...p, kind: story.kind, title: story.title, story };
+    const { name } = verdicts.find(v => v.id === p.id) || {};
+    return { ...p, name: typeof name === 'string' ? name.trim() : null, kind: story.kind, title: story.title, story };
   });
   return { stories, problems, verdicts, modelError };
 }
@@ -167,6 +168,7 @@ function leftoverNames(removed, kept) {
   const names = removed.flatMap(p => [
     ...p.story.subject.replace(/\(.*?\)/g, '').split(/\s*[/,&]\s*/).map(n => n.trim().split(/\s+/).pop()),
     productName(p.story.title),
+    p.name,
   ]);
   return [...new Set(names)].filter(n => n && n.length > 3 && !mentions(keptText, n));
 }

@@ -88,6 +88,14 @@ describe('runFinalCheck', () => {
     expect(content).toContain('Karpathy');
   });
 
+  test('clears leftover mentions by story name when the company has another story', () => {
+    const memo21 = read('2026-12-21');
+    const story = listStories(memo21).find(x => x.title.includes('Gemini 3 Flash'));
+    const out = removeStories(memo21, [{ id: story.id, kind: story.kind, story, name: 'Gemini 3 Flash', reason: 'old' }]);
+    expect(out.split('### ')[0]).not.toContain('Gemini 3 Flash');
+    expect(out).toContain('### Varun Mohan / Google');
+  });
+
   test('refuses to send a memo with nothing left', () => {
     const all = listStories(memo26).map(story => ({ id: story.id, kind: story.kind, story, reason: 'x' }));
     expect(() => removeStories(memo26, all)).toThrow('nothing new to send');
