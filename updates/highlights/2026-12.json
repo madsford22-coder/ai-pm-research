@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-25T14:17:24.738Z",
-  "issueCount": 25,
+  "updatedAt": "2026-12-26T14:17:43.335Z",
+  "issueCount": 26,
   "strategic": {
     "source": "OpenAI",
-    "headline": "OpenAI's Voyager makes frontier model access invite-only",
-    "why": "Frontier models may no longer become broadly available, challenging assumptions behind many AI product roadmaps.",
-    "url": "https://openai.com/index/voyager",
-    "date": "2026-12-22",
-    "issueUrl": "/updates/daily/2026/2026-12-22"
+    "headline": "OpenAI's GPT-Ada ships only through invite-only Voyager program",
+    "why": "It breaks the assumption that frontier models eventually become available to everyone who pays, reshaping competitive strategy.",
+    "url": "https://www.startrise.io/models/",
+    "date": "2026-12-25",
+    "issueUrl": "/updates/daily/2026/2026-12-25"
   },
   "underrepresented": {
     "source": "Kanjun Qiu",
     "headline": "Kanjun Qiu asks who AI agents are really built to serve",
-    "why": "Argues agent architecture choices, not visibility, decide whether agents serve users or the companies that built them.",
+    "why": "Her essay argues agent architecture quietly decides whether tools serve users or the companies that built them.",
     "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
     "date": "2026-12-17",
     "issueUrl": "/updates/daily/2026/2026-12-17"
   },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres says discovery doesn't need a blank slate",
-    "why": "Gives PMs permission to start discovery from a solution or need, with a guide to apply it in practice.",
+    "headline": "Teresa Torres says discovery can start from a solution",
+    "why": "She gives PMs permission to skip the blank-page myth and start discovery from an existing idea or need.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
