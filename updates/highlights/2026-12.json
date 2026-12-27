@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-26T14:17:43.335Z",
-  "issueCount": 26,
+  "updatedAt": "2026-12-27T14:18:46.809Z",
+  "issueCount": 27,
   "strategic": {
     "source": "OpenAI",
-    "headline": "OpenAI's GPT-Ada ships only through invite-only Voyager program",
-    "why": "It breaks the assumption that frontier models eventually become available to everyone who pays, reshaping competitive strategy.",
+    "headline": "OpenAI ties GPT-Ada access to invitation-only Voyager program",
+    "why": "Frontier model access is now explicitly tiered, breaking the assumption it eventually reaches everyone.",
     "url": "https://www.startrise.io/models/",
     "date": "2026-12-25",
     "issueUrl": "/updates/daily/2026/2026-12-25"
   },
   "underrepresented": {
-    "source": "Kanjun Qiu",
-    "headline": "Kanjun Qiu asks who AI agents are really built to serve",
-    "why": "Her essay argues agent architecture quietly decides whether tools serve users or the companies that built them.",
-    "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
-    "date": "2026-12-17",
-    "issueUrl": "/updates/daily/2026/2026-12-17"
+    "source": "Claire Vo",
+    "headline": "Claire Vo cuts Figma, Notion and Lovable, halves her team",
+    "why": "A concrete account of a team replacing embedded SaaS tools with agents, a real threat model for PMs.",
+    "url": "https://x.com/clairevo",
+    "date": "2026-12-21",
+    "issueUrl": "/updates/daily/2026/2026-12-21"
   },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres says discovery can start from a solution",
-    "why": "She gives PMs permission to skip the blank-page myth and start discovery from an existing idea or need.",
+    "headline": "Teresa Torres: discovery can start from a solution, not blank page",
+    "why": "Gives PMs a practical way to validate ideas fast instead of skipping discovery under AI-speed pressure.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
