@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-27T14:18:46.809Z",
-  "issueCount": 27,
+  "updatedAt": "2026-12-28T14:18:56.371Z",
+  "issueCount": 28,
   "strategic": {
     "source": "OpenAI",
-    "headline": "OpenAI ties GPT-Ada access to invitation-only Voyager program",
-    "why": "Frontier model access is now explicitly tiered, breaking the assumption it eventually reaches everyone.",
-    "url": "https://www.startrise.io/models/",
-    "date": "2026-12-25",
-    "issueUrl": "/updates/daily/2026/2026-12-25"
+    "headline": "OpenAI's Voyager makes frontier model access explicitly tiered",
+    "why": "Breaks the assumption that the best model eventually reaches everyone, changing competitive planning around model access.",
+    "url": "https://openai.com/index/voyager",
+    "date": "2026-12-22",
+    "issueUrl": "/updates/daily/2026/2026-12-22"
   },
   "underrepresented": {
-    "source": "Claire Vo",
-    "headline": "Claire Vo cuts Figma, Notion and Lovable, halves her team",
-    "why": "A concrete account of a team replacing embedded SaaS tools with agents, a real threat model for PMs.",
-    "url": "https://x.com/clairevo",
-    "date": "2026-12-21",
-    "issueUrl": "/updates/daily/2026/2026-12-21"
+    "source": "Kanjun Qiu",
+    "headline": "Kanjun Qiu asks who personal AI agents actually serve",
+    "why": "Pushes PMs to examine whether agent architecture choices serve the user or the company building the agent.",
+    "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
+    "date": "2026-12-17",
+    "issueUrl": "/updates/daily/2026/2026-12-17"
   },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres: discovery can start from a solution, not blank page",
-    "why": "Gives PMs a practical way to validate ideas fast instead of skipping discovery under AI-speed pressure.",
+    "headline": "Teresa Torres: discovery doesn't need a blank page",
+    "why": "Gives PMs a practical framework and discussion guide for starting discovery from a solution, need, or outcome.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
