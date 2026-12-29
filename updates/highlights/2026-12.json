@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-28T14:18:56.371Z",
-  "issueCount": 28,
+  "updatedAt": "2026-12-29T14:18:30.876Z",
+  "issueCount": 29,
   "strategic": {
     "source": "OpenAI",
-    "headline": "OpenAI's Voyager makes frontier model access explicitly tiered",
-    "why": "Breaks the assumption that the best model eventually reaches everyone, changing competitive planning around model access.",
+    "headline": "OpenAI's Voyager program gates GPT-Ada behind invitations",
+    "why": "It signals frontier model access may become tiered, not something every paying customer can reach.",
     "url": "https://openai.com/index/voyager",
     "date": "2026-12-22",
     "issueUrl": "/updates/daily/2026/2026-12-22"
   },
   "underrepresented": {
     "source": "Kanjun Qiu",
-    "headline": "Kanjun Qiu asks who personal AI agents actually serve",
-    "why": "Pushes PMs to examine whether agent architecture choices serve the user or the company building the agent.",
+    "headline": "Kanjun Qiu asks who personal AI agents really serve",
+    "why": "PMs building agents must decide whether design choices serve users or the platform that built them.",
     "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
     "date": "2026-12-17",
     "issueUrl": "/updates/daily/2026/2026-12-17"
   },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres: discovery doesn't need a blank page",
-    "why": "Gives PMs a practical framework and discussion guide for starting discovery from a solution, need, or outcome.",
+    "headline": "Teresa Torres says discovery can start from a solution",
+    "why": "Gives PMs permission to skip blank-page discovery without skipping the rigor of testing ideas.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
