@@ -30,7 +30,7 @@ async function main() {
   for (const s of r.stories) {
     const p = r.problems.find(x => x.id === s.id);
     const v = r.verdicts.find(x => x.id === s.id) || {};
-    console.log(`${p ? 'FLAG' : 'ok  '} [${s.id}] ${s.title.slice(0, 100)}\n       ${p ? p.reason : ''} | first_published=${v.first_published} repeat_of=${v.repeat_of} note=${v.note}`);
+    console.log(`${p ? 'FLAG' : 'ok  '} [${s.id}] ${s.title.slice(0, 100)}\n       ${p ? p.reason : ''} | source_page=${(r.sources.get(s.id) || {}).date || null} first_published=${v.first_published} repeat_of=${v.repeat_of} note=${v.note}`);
   }
   if (r.problems.length) console.log(`----- memo after removal\n${removeStories(content, r.problems).slice(0, 1500)}`);
   if (r.modelError) process.exitCode = 1;
