@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { listStories, xPostDate, codeChecks, parseVerdicts, judge, removeStories, runFinalCheck } = require('../lib/final-check');
+const { listStories, xPostDate, publishedDate, checkMemo, codeChecks, parseVerdicts, judge, removeStories, runFinalCheck } = require('../lib/final-check');
 const { matchTerms, findUncovered } = require('../../src/pipelines/launch-sweep');
 
 const read = d => fs.readFileSync(path.join(__dirname, '..', '..', 'updates', 'daily', '2026', `${d}.md`), 'utf-8');
@@ -12,6 +12,8 @@ const claude = (...answers) => {
   return { messages: { create: async () => ({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(answers[Math.min(n++, answers.length - 1)]) }] }) } };
 };
 const KARPATHY = { id: 'D3', first_published: '2026-01-26', evidence_url: 'https://x.com/karpathy/status/2015883857489522876', repeat_of: null };
+const DATED = ['D1', 'D2'].map(id => ({ id, first_published: '2026-12-23', evidence_url: 'https://example.com/post', repeat_of: null }));
+const noDate = async () => null;
 
 describe('Dec 26 memo', () => {
   test('GPT-Ada catch-up is caught without a model, other catch-ups stay', () => {
@@ -26,7 +28,7 @@ describe('Dec 26 memo', () => {
   });
 
   test('both stories leave every part of the memo when no rewrite is possible', async () => {
-    const { content, report } = await runFinalCheck({ content: memo26, previousMemos: earlier, today: TODAY, anthropic: claude([KARPATHY]) });
+    const { content, report } = await runFinalCheck({ content: memo26, previousMemos: earlier, today: TODAY, anthropic: claude([KARPATHY, ...DATED]), pageDate: noDate });
     expect(report.removed).toHaveLength(2);
     expect(content).not.toMatch(/Karpathy|GPT-Ada/);
     expect(content).toContain('### Notion - New Research');
@@ -72,7 +74,7 @@ describe('runFinalCheck', () => {
   test('rewrites once, checks again and uses the clean draft untouched', async () => {
     const seen = [];
     const { content } = await runFinalCheck({
-      content: memo26, previousMemos: earlier, today: TODAY, anthropic: claude([KARPATHY], [{ id: 'D1', first_published: null }]),
+      content: memo26, previousMemos: earlier, today: TODAY, anthropic: claude([KARPATHY, ...DATED], DATED), pageDate: noDate,
       rewrite: async f => { seen.push(f); return clean; },
     });
     expect(seen).toHaveLength(1);
@@ -82,7 +84,7 @@ describe('runFinalCheck', () => {
 
   test('if the search fails, code checks still apply and the memo still goes out', async () => {
     const down = { messages: { create: async () => { throw new Error('down'); } } };
-    const { content, report } = await runFinalCheck({ content: memo26, previousMemos: earlier, today: TODAY, anthropic: down });
+    const { content, report } = await runFinalCheck({ content: memo26, previousMemos: earlier, today: TODAY, anthropic: down, pageDate: async () => '2026-12-23' });
     expect(report.modelError).toBe('down');
     expect(content).not.toContain('GPT-Ada');
     expect(content).toContain('Karpathy');
@@ -99,5 +101,53 @@ describe('runFinalCheck', () => {
   test('refuses to send a memo with nothing left', () => {
     const all = listStories(memo26).map(story => ({ id: story.id, kind: story.kind, story, reason: 'x' }));
     expect(() => removeStories(memo26, all)).toThrow('nothing new to send');
+  });
+});
+
+describe('Dec 29 memo: no confirmed date, no detailed story', () => {
+  const DAY29 = '2026-12-29';
+  const memo29 = read(DAY29);
+  const LANGCHAIN = 'https://www.langchain.com/blog/towards-automating-eval-engineering';
+  const found = (id, date) => ({ id, first_published: date, evidence_url: date && 'https://example.com/post', repeat_of: null });
+  const run = (verdicts, pageDate) => runFinalCheck({ content: memo29, previousMemos: [], today: DAY29, anthropic: claude(verdicts), pageDate });
+  const others = [found('D2', '2026-12-28'), found('D3', '2026-12-29')];
+
+  test('the July 22 LangChain lead is dropped when the search finds no date', async () => {
+    const { content, report } = await run([found('D1', null), ...others], noDate);
+    expect(report.removed.map(p => p.reason)).toEqual(['no confirmed publication date']);
+    expect(content).not.toMatch(/LangChain/);
+    expect(content).toMatch(/^title: "AWS Bedrock/m);
+    expect(content).toContain('### Google - Gemini Live');
+    expect(content).toContain('Luma AI');
+  });
+
+  test('the source page date wins when the search calls it new', async () => {
+    const { report } = await run([found('D1', DAY29), ...others], async u => (u === LANGCHAIN ? '2026-07-22' : null));
+    expect(report.removed).toEqual([expect.objectContaining({ reason: `first published 2026-07-22 (${LANGCHAIN})` })]);
+  });
+
+  test('a recent source page date is enough without the search', async () => {
+    const down = { messages: { create: async () => { throw new Error('down'); } } };
+    const r = await checkMemo({ content: memo29, previousMemos: [], today: DAY29, anthropic: down, pageDate: async u => (u.includes('aws.amazon.com') ? '2026-12-28' : null) });
+    expect(r.problems.map(p => p.id)).toEqual(['D1', 'D3']);
+  });
+
+  test('a date with no evidence, or in the future, does not count', async () => {
+    const { report } = await run([{ ...found('D1', DAY29), evidence_url: null }, found('D2', '2027-02-01'), others[1]], noDate);
+    expect(report.removed).toHaveLength(2);
+  });
+
+  test('Quick Hits with no confirmed date still run', async () => {
+    const r = await checkMemo({ content: memo29, previousMemos: [], today: DAY29, anthropic: claude([found('D1', DAY29), ...others]), pageDate: noDate });
+    expect(r.problems).toEqual([]);
+  });
+
+  test('reads the article date, not the modified date or another entry on the page', () => {
+    const ld = o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
+    expect(publishedDate(ld({ '@type': 'BlogPosting', dateModified: '2026-12-29T03:12:48.965Z', datePublished: '2026-07-22T16:55:00.000Z' }))).toBe('2026-07-22');
+    expect(publishedDate('<meta property="article:published_time" content="2026-12-28T09:08:11-08:00">')).toBe('2026-12-28');
+    expect(publishedDate(ld({ '@graph': [{ '@type': 'WebPage', datePublished: '2022-04-10' }] }))).toBeNull();
+    expect(publishedDate(ld({ '@type': 'CollectionPage', mainEntity: { itemListElement: [{ datePublished: '2026-12-28' }] } }))).toBeNull();
+    expect(publishedDate('<time>July 22, 2026</time>')).toBeNull();
   });
 });

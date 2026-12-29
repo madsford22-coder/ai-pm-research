@@ -8,8 +8,12 @@
  *  2. Has it already run, in any section, today or in the last 14 days?
  *
  * Code checks run first (links, X post dates, "Catch-up" names). Then one
- * Claude call with web search checks dates and retold stories. If that call
- * fails, the code checks still apply and the memo still goes out.
+ * Claude call with web search checks dates and retold stories.
+ *
+ * A detailed story only runs if a recent date is confirmed, by its X link, its
+ * source page or the search. No confirmed date means it is left out, even if
+ * the memo gets shorter. That includes days when the search is down. Quick Hits
+ * with no confirmed date still run.
  */
 
 const { extractUrls, buildSeenSet, normalizeUrl } = require('./dedupe-collected');
@@ -39,6 +43,66 @@ const daysBetween = (from, to) => Math.round((Date.parse(`${to}T12:00:00Z`) - Da
 function xPostDate(url) {
   const id = (String(url).match(/(?:x|twitter)\.com\/[^/]+\/status\/(\d{15,20})/i) || [])[1];
   return id ? new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toISOString().slice(0, 10) : null;
+}
+
+/** Publish date of the article a JSON-LD block describes. Site and list entries carry other dates, so skip them. */
+function articleDate(node) {
+  for (const n of [].concat(node || [])) {
+    if (!n || typeof n !== 'object') continue;
+    if ([].concat(n['@type'] || []).some(t => /(?:Article|BlogPosting)$/.test(t)) && n.datePublished) return String(n.datePublished);
+    const inner = articleDate(n['@graph']);
+    if (inner) return inner;
+  }
+  return null;
+}
+
+function jsonLdDate(html) {
+  for (const m of html.matchAll(/<script\b[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try { const d = articleDate(JSON.parse(m[1])); if (d) return d; } catch (_) { /* unreadable block */ }
+  }
+  return null;
+}
+
+/** Publication date a page states about its article, or null. "Modified" dates do not count. */
+function publishedDate(html) {
+  const tag = (String(html).match(/<meta\b[^>]*>/gi) || []).find(t => /(?:property|name)=["']article:published_time["']/i.test(t)) || '';
+  const value = (tag.match(/content=["']([^"']+)["']/i) || [])[1] || jsonLdDate(String(html));
+  if (/^\d{4}-\d{2}-\d{2}/.test(value || '')) return value.slice(0, 10);
+  const time = Date.parse(value || '');
+  return Number.isNaN(time) ? null : new Date(time).toISOString().slice(0, 10);
+}
+
+async function fetchPageDate(url) {
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) });
+    return res.ok ? publishedDate(await res.text()) : null;
+  } catch (_) { return null; }
+}
+
+/** Newest date on each detailed story's own links. Pages that list many stories are skipped. */
+async function sourceDates(stories, pageDate) {
+  const out = new Map();
+  await Promise.all(stories.filter(s => s.kind === 'detailed').map(async s => {
+    const dates = await Promise.all(s.urls.map(async url => {
+      const date = xPostDate(url) || (isSharedPage(normalizeUrl(url)) ? null : await pageDate(url));
+      return date && { date, url };
+    }));
+    const newest = dates.filter(Boolean).sort((a, b) => b.date.localeCompare(a.date))[0];
+    if (newest) out.set(s.id, newest);
+  }));
+  return out;
+}
+
+/** Detailed stories whose source is old, or that have no confirmed date at all. */
+function dateProblems(stories, sources, verdicts, today) {
+  return stories.filter(s => s.kind === 'detailed').flatMap(s => {
+    const source = sources.get(s.id);
+    if (source && daysBetween(source.date, today) > MAX_AGE_DAYS) return [{ id: s.id, reason: `first published ${source.date} (${source.url})` }];
+    const v = verdicts.find(x => x.id === s.id) || {};
+    const searched = /^https?:\/\//.test(v.evidence_url || '') && /^\d{4}-\d{2}-\d{2}$/.test(v.first_published || '') ? v.first_published : null;
+    const recent = d => d && daysBetween(d, today) >= -1 && daysBetween(d, today) <= MAX_AGE_DAYS;
+    return recent(source && source.date) || recent(searched) ? [] : [{ id: s.id, reason: 'no confirmed publication date' }];
+  });
 }
 
 /** First product-style name in a Quick Hit, such as GPT-Ada or DeepSeek-V4.1-Flash-1214. */
@@ -142,10 +206,11 @@ async function modelCheck(anthropic, stories, past, today) {
   throw lastErr;
 }
 
-/** @returns {Promise<{ stories, problems: Array<{id, kind, title, reason, story}>, verdicts, modelError }>} */
-async function checkMemo({ content, previousMemos, today, anthropic }) {
+/** @returns {Promise<{ stories, problems: Array<{id, kind, title, reason, story}>, verdicts, sources, modelError }>} */
+async function checkMemo({ content, previousMemos, today, anthropic, pageDate = fetchPageDate }) {
   const stories = listStories(content);
   const found = codeChecks(stories, previousMemos, today);
+  const sources = await sourceDates(stories, pageDate);
   let verdicts = [], modelError = null;
   if (stories.length) {
     const past = pastStories(previousMemos);
@@ -154,12 +219,13 @@ async function checkMemo({ content, previousMemos, today, anthropic }) {
       for (const p of judge(verdicts, stories, past, today)) if (!found.some(f => f.id === p.id)) found.push(p);
     } catch (err) { modelError = err.message; }
   }
+  for (const p of dateProblems(stories, sources, verdicts, today)) if (!found.some(f => f.id === p.id)) found.push(p);
   const problems = found.map(p => {
     const story = stories.find(s => s.id === p.id);
     const { name } = verdicts.find(v => v.id === p.id) || {};
     return { ...p, name: typeof name === 'string' ? name.trim() : null, kind: story.kind, title: story.title, story };
   });
-  return { stories, problems, verdicts, modelError };
+  return { stories, problems, verdicts, sources, modelError };
 }
 
 /** Names that only the removed stories use, to find leftover mentions elsewhere in the memo. */
@@ -200,10 +266,14 @@ function removeStories(content, problems) {
  * whatever still fails.
  * @param {(feedback: string) => Promise<string|null>} rewrite - returns a valid new draft or null
  */
-async function runFinalCheck({ content, previousMemos, today, anthropic, rewrite, log = () => {} }) {
+async function runFinalCheck({ content, previousMemos, today, anthropic, rewrite, pageDate, log = () => {} }) {
   const report = { removed: [], modelError: null };
   const run = async draft => {
-    const r = await checkMemo({ content: draft, previousMemos, today, anthropic });
+    const r = await checkMemo({ content: draft, previousMemos, today, anthropic, pageDate });
+    r.stories.filter(s => s.kind === 'detailed').forEach(s => {
+      const v = r.verdicts.find(x => x.id === s.id) || {};
+      log(`   Dates for ${s.title.slice(0, 70)}: source page ${(r.sources.get(s.id) || {}).date || 'none'}, search ${v.first_published || 'none'}`);
+    });
     if (r.modelError) log(`   ⚠️  Date and repeat search could not run: ${r.modelError}`);
     r.problems.forEach(p => log(`   - ${p.kind}: ${p.title.slice(0, 90)} | ${p.reason}`));
     report.modelError = r.modelError;
@@ -214,7 +284,7 @@ async function runFinalCheck({ content, previousMemos, today, anthropic, rewrite
   let draft = content;
   let problems = await run(draft);
   if (rewrite && problems.some(p => p.kind === 'detailed')) {
-    const feedback = `These stories are old or already ran. Leave them out completely, including from the title, The Short Version, Quick Hits and The Thread. Use other collected items instead, or run fewer stories:\n${problems.map(p => `- ${p.title}: ${p.reason}`).join('\n')}`;
+    const feedback = `These stories are old, already ran, or have no confirmed publication date. Leave them out completely, including from the title, The Short Version, Quick Hits and The Thread. Use other collected items instead, or run fewer stories:\n${problems.map(p => `- ${p.title}: ${p.reason}`).join('\n')}`;
     let next = null;
     try { next = await rewrite(feedback); } catch (err) { log(`   ⚠️  Rewrite failed: ${err.message}`); }
     if (next) { draft = next; problems = await run(draft); }
@@ -222,4 +292,4 @@ async function runFinalCheck({ content, previousMemos, today, anthropic, rewrite
   return { content: removeStories(draft, problems), report };
 }
 
-module.exports = { listStories, xPostDate, codeChecks, parseVerdicts, judge, checkMemo, removeStories, runFinalCheck };
+module.exports = { listStories, xPostDate, publishedDate, codeChecks, parseVerdicts, judge, checkMemo, removeStories, runFinalCheck };
