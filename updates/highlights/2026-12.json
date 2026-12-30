@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-29T14:18:30.876Z",
-  "issueCount": 29,
+  "updatedAt": "2026-12-30T14:18:41.964Z",
+  "issueCount": 30,
   "strategic": {
     "source": "OpenAI",
-    "headline": "OpenAI's Voyager program gates GPT-Ada behind invitations",
-    "why": "It signals frontier model access may become tiered, not something every paying customer can reach.",
-    "url": "https://openai.com/index/voyager",
-    "date": "2026-12-22",
-    "issueUrl": "/updates/daily/2026/2026-12-22"
+    "headline": "OpenAI's GPT-Ada ships as invite-only, confirming tiered access",
+    "why": "A new invite-only program shows the best model may not be available to everyone who pays.",
+    "url": "https://www.startrise.io/models/",
+    "date": "2026-12-25",
+    "issueUrl": "/updates/daily/2026/2026-12-25"
   },
   "underrepresented": {
-    "source": "Kanjun Qiu",
-    "headline": "Kanjun Qiu asks who personal AI agents really serve",
-    "why": "PMs building agents must decide whether design choices serve users or the platform that built them.",
-    "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
-    "date": "2026-12-17",
-    "issueUrl": "/updates/daily/2026/2026-12-17"
+    "source": "Sarah Guo",
+    "headline": "Sarah Guo warns the TRACE Act would end open AI models",
+    "why": "Her essay argues model registration rules could make renting the only option for AI.",
+    "url": "https://x.com/saranormous/status/2131197667313095148",
+    "date": "2026-12-11",
+    "issueUrl": "/updates/daily/2026/2026-12-11"
   },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres says discovery can start from a solution",
-    "why": "Gives PMs permission to skip blank-page discovery without skipping the rigor of testing ideas.",
+    "headline": "Teresa Torres says discovery doesn't need a blank page",
+    "why": "Her framework lets teams start discovery from an existing idea, not just a pure outcome.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
