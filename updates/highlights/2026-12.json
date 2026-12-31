@@ -1,27 +1,27 @@
 {
   "month": "2026-12",
-  "updatedAt": "2026-12-30T14:18:41.964Z",
-  "issueCount": 30,
+  "updatedAt": "2026-12-31T14:19:00.362Z",
+  "issueCount": 31,
   "strategic": {
     "source": "OpenAI",
-    "headline": "OpenAI's GPT-Ada ships as invite-only, confirming tiered access",
-    "why": "A new invite-only program shows the best model may not be available to everyone who pays.",
-    "url": "https://www.startrise.io/models/",
-    "date": "2026-12-25",
-    "issueUrl": "/updates/daily/2026/2026-12-25"
+    "headline": "OpenAI launches Voyager, an invite-only tier ahead of GPT-Ada",
+    "why": "Frontier model access is becoming tiered and invite-only, changing planning assumptions for PMs.",
+    "url": "https://openai.com/index/voyager",
+    "date": "2026-12-22",
+    "issueUrl": "/updates/daily/2026/2026-12-22"
   },
   "underrepresented": {
-    "source": "Sarah Guo",
-    "headline": "Sarah Guo warns the TRACE Act would end open AI models",
-    "why": "Her essay argues model registration rules could make renting the only option for AI.",
-    "url": "https://x.com/saranormous/status/2131197667313095148",
-    "date": "2026-12-11",
-    "issueUrl": "/updates/daily/2026/2026-12-11"
+    "source": "Kanjun Qiu",
+    "headline": "Kanjun Qiu asks who personal AI agents really serve",
+    "why": "Argues agent architecture decides whether tools serve users or the companies that built them.",
+    "url": "https://ideas.imbue.com/p/who-does-your-ai-serve",
+    "date": "2026-12-17",
+    "issueUrl": "/updates/daily/2026/2026-12-17"
   },
   "product": {
     "source": "Teresa Torres",
-    "headline": "Teresa Torres says discovery doesn't need a blank page",
-    "why": "Her framework lets teams start discovery from an existing idea, not just a pure outcome.",
+    "headline": "Teresa Torres: discovery can start from a solution or need",
+    "why": "A practical reframe and discussion guide help PMs avoid skipping discovery when AI makes building fast.",
     "url": "https://www.producttalk.org/where-discovery-starts/",
     "date": "2026-12-16",
     "issueUrl": "/updates/daily/2026/2026-12-16"
