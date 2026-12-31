@@ -9,7 +9,9 @@
  * covered. The result goes into the memo input as company updates.
  *
  * Companies whose site refuses automated readers (HTTP 401/403, e.g. Perplexity)
- * cannot be read any other way, so each gets its own search with a longer window.
+ * cannot be read any other way, so each gets its own search with a longer window,
+ * plus a second one on its "What to watch for" topics, since a general search
+ * tends to return developer news and miss updates to a specific feature.
  * We do not try to get around the block.
  */
 
@@ -54,6 +56,14 @@ const maxSearches = companies => (companies.some(c => c.blocked) ? BLOCKED_SEARC
 
 /** Extra instructions for a company whose site cannot be read directly */
 function blockedNote(c, since) {
+  if (c.topicsOnly) {
+    return `
+${c.name}'s own site refuses automated readers. Another search covers its general news. This one is only for these topics:
+${c.watch.map(w => `- ${w}`).join('\n')}
+- If a topic names a specific product or feature, search for that name first, together with words like "launch", "now available", "UK", "Europe" or the current month.
+- Companies also announce by adding a dated note to an OLDER post (for example "now available in Canada"). Open or search for the original announcement and check for notes dated ${since} or later. Report these using the date of the note.
+`;
+  }
   return `
 ${c.name}'s own site refuses automated readers, so this search is the only check it gets. Be thorough:
 - Search for its changelog or release notes, its blog, and recent news coverage as separate searches.
@@ -173,17 +183,21 @@ async function companySweepPipeline({ anthropic, today, companies, updatesDir, l
   const batches = [];
   const blocked = companies.filter(c => c.blocked);
   const rest = companies.filter(c => !c.blocked);
-  blocked.forEach(c => batches.push([c]));
+  blocked.forEach(c => {
+    batches.push([c]);
+    if (c.watch && c.watch.length) batches.push([{ ...c, topicsOnly: true }]);
+  });
   for (let i = 0; i < rest.length; i += BATCH_SIZE) batches.push(rest.slice(i, i + BATCH_SIZE));
   const settled = await Promise.allSettled(batches.map(b => askBatch(anthropic, today, b, log)));
   const items = [];
-  const failed = [];
+  const failedNames = new Set();
   const models = new Set();
   settled.forEach((s, i) => {
     if (s.status === 'fulfilled') { items.push(...s.value.items); models.add(s.value.model); }
-    else failed.push(...batches[i].map(c => c.name));
+    else batches[i].forEach(c => failedNames.add(c.name));
   });
-  if (!items.length && failed.length === companies.length) throw new Error('every batch failed');
+  const failed = [...failedNames];
+  if (settled.length && settled.every(s => s.status === 'rejected')) throw new Error('every batch failed');
   const found = filterItems(items, { names: companies.map(c => c.name), today, memoText: recentMemoText(updatesDir, today), blocked: blocked.map(c => c.name) });
   return { today, models: [...models], checked: companies.map(c => c.name), blocked: blocked.map(c => c.name), failed, found };
 }
