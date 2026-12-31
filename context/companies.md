@@ -248,6 +248,7 @@ This file defines which companies and products matter for product management–f
 - Mobile app updates
 - Enterprise features
 - Integration patterns
+- Personal CFO and other personal finance features
 **Ignore unless:**
 - Marketing-only announcements
 **Primary sources:**

@@ -7,19 +7,25 @@
  * day this asks Claude (with web search) what each blind company shipped or
  * announced in the last few days, then drops anything recent memos already
  * covered. The result goes into the memo input as company updates.
+ *
+ * Companies whose site refuses automated readers (HTTP 401/403, e.g. Perplexity)
+ * cannot be read any other way, so each gets its own search with a longer window.
+ * We do not try to get around the block.
  */
 
 const fs = require('fs');
 const path = require('path');
 
 const SWEEP_DAYS = 3;
+const BLOCKED_DAYS = 7;
+const BLOCKED_SEARCHES = 6;
 const MEMO_LOOKBACK_DAYS = 7;
 const BATCH_SIZE = 4;
 const MODEL = 'claude-sonnet-5';
 const FALLBACK_MODEL = 'claude-haiku-4-5-20251001';
 
 /** Pull the site domains for each company from companies.md so searches stay first-party */
-function companySites(companiesText, names) {
+function companySites(companiesText, names, blocked = []) {
   const sections = companiesText.split(/\n(?=## )/);
   return names.map(name => {
     const sec = sections.find(s => s.startsWith(`## ${name}\n`) || s.startsWith(`## ${name} `) || s.startsWith(`## ${name}\r`));
@@ -29,7 +35,13 @@ function companySites(companiesText, names) {
         try { domains.add(new URL(m[1]).hostname.replace(/^www\./, '')); } catch (_) { /* skip */ }
       }
     }
-    return { name, domains: [...domains] };
+    const site = { name, domains: [...domains] };
+    if (blocked.includes(name)) {
+      const watch = sec && sec.match(/\*\*What to watch for:\*\*\s*\n((?:\s*-\s.*\n?)+)/);
+      site.blocked = true;
+      site.watch = watch ? watch[1].split('\n').map(l => l.replace(/^\s*-\s*/, '').trim()).filter(Boolean) : [];
+    }
+    return site;
   });
 }
 
@@ -37,18 +49,32 @@ function sinceDate(today, days) {
   return new Date(new Date(today + 'T12:00:00Z').getTime() - days * 86400000).toISOString().slice(0, 10);
 }
 
-function buildPrompt(today, companies, days = SWEEP_DAYS) {
+const windowDays = c => (c.blocked ? BLOCKED_DAYS : SWEEP_DAYS);
+const maxSearches = companies => (companies.some(c => c.blocked) ? BLOCKED_SEARCHES : Math.min(2 * companies.length, 8));
+
+/** Extra instructions for a company whose site cannot be read directly */
+function blockedNote(c, since) {
+  return `
+${c.name}'s own site refuses automated readers, so this search is the only check it gets. Be thorough:
+- Search for its changelog or release notes, its blog, and recent news coverage as separate searches.
+- Run at least one search on its consumer features, not only models and developer tools.
+- Companies also announce by adding a dated note to an OLDER post (for example "December 14: now available in the UK"). Report these using the date of the note, if the note is dated ${since} or later.
+- Include launches in new countries or plans, and new data sources or partners.${c.watch && c.watch.length ? `\n- Topics that matter most: ${c.watch.join('; ')}.` : ''}
+`;
+}
+
+function buildPrompt(today, companies, days = Math.max(...companies.map(windowDays))) {
   const since = sinceDate(today, days);
   const list = companies.map(c => `- ${c.name}${c.domains.length ? ` (${c.domains.join(', ')})` : ''}`).join('\n');
   return `Today is ${today}. For each company below, find product news it published or that was reported between ${since} and ${today}.
 
 ${list}
-
+${companies.filter(c => c.blocked).map(c => blockedNote(c, since)).join('')}
 Include: product or feature launches, new models, pricing or availability changes, major integrations, and official blog posts or changelog entries about the product.
 Exclude: funding, hiring, events, opinion pieces about the company, and anything published before ${since}.
 
 Rules:
-- Use at most ${Math.min(2 * companies.length, 8)} web searches. Prefer the company's own site, then reputable news.
+- Use at most ${maxSearches(companies)} web searches. Prefer the company's own site, then reputable news.
 - Only report items you found a dated source for. Do not guess. Many companies will have nothing, which is fine.
 - Check the date carefully. Skip anything older than ${since}.
 
@@ -90,7 +116,7 @@ async function askBatch(anthropic, today, companies, log) {
         const request = {
           model,
           max_tokens: 4096,
-          tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: Math.min(2 * companies.length, 8) }],
+          tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: maxSearches(companies) }],
           messages,
         };
         if (model.startsWith('claude-sonnet-5')) request.thinking = { type: 'disabled' };
@@ -126,14 +152,14 @@ function recentMemoText(updatesDir, today, days = MEMO_LOOKBACK_DAYS) {
 }
 
 /** Keep items that are in the window, belong to a listed company, and were not already in a memo */
-function filterItems(items, { names, today, memoText, days = SWEEP_DAYS }) {
-  const since = sinceDate(today, days);
+function filterItems(items, { names, today, memoText, days = SWEEP_DAYS, blocked = [] }) {
   const byLower = new Map(names.map(n => [n.toLowerCase(), n]));
   const seen = new Set();
   const out = [];
   for (const it of items) {
     const company = byLower.get(it.company.toLowerCase());
     if (!company) continue;
+    const since = sinceDate(today, blocked.includes(company) ? BLOCKED_DAYS : days);
     if (!it.date || it.date < since || it.date > today) continue;
     const url = it.url.replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase();
     if (seen.has(url) || memoText.includes(url)) continue;
@@ -145,7 +171,10 @@ function filterItems(items, { names, today, memoText, days = SWEEP_DAYS }) {
 
 async function companySweepPipeline({ anthropic, today, companies, updatesDir, log = () => {} }) {
   const batches = [];
-  for (let i = 0; i < companies.length; i += BATCH_SIZE) batches.push(companies.slice(i, i + BATCH_SIZE));
+  const blocked = companies.filter(c => c.blocked);
+  const rest = companies.filter(c => !c.blocked);
+  blocked.forEach(c => batches.push([c]));
+  for (let i = 0; i < rest.length; i += BATCH_SIZE) batches.push(rest.slice(i, i + BATCH_SIZE));
   const settled = await Promise.allSettled(batches.map(b => askBatch(anthropic, today, b, log)));
   const items = [];
   const failed = [];
@@ -155,12 +184,13 @@ async function companySweepPipeline({ anthropic, today, companies, updatesDir, l
     else failed.push(...batches[i].map(c => c.name));
   });
   if (!items.length && failed.length === companies.length) throw new Error('every batch failed');
-  const found = filterItems(items, { names: companies.map(c => c.name), today, memoText: recentMemoText(updatesDir, today) });
-  return { today, models: [...models], checked: companies.map(c => c.name), failed, found };
+  const found = filterItems(items, { names: companies.map(c => c.name), today, memoText: recentMemoText(updatesDir, today), blocked: blocked.map(c => c.name) });
+  return { today, models: [...models], checked: companies.map(c => c.name), blocked: blocked.map(c => c.name), failed, found };
 }
 
 function formatCompanySweepMarkdown(result) {
   const lines = [`Web search for companies with no working feed (${result.checked.join(', ')}), last ${SWEEP_DAYS} days.`];
+  if (result.blocked && result.blocked.length) lines.push(`Searched separately over ${BLOCKED_DAYS} days because their sites refuse automated readers: ${result.blocked.join(', ')}.`);
   if (result.failed.length) lines.push(`Search failed for: ${result.failed.join(', ')}. Treat them as unchecked, not quiet.`);
   if (!result.found.length) {
     lines.push('Nothing new found.');

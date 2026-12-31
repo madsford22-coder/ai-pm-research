@@ -56,4 +56,22 @@ describe('company web sweep', () => {
     const result = { checked: ['Runway'], failed: ['Runway'], found: [] };
     expect(formatCompanySweepMarkdown(result)).toContain('Treat them as unchecked');
   });
+
+  test('a site that refuses readers gets its own search and a 7 day window', async () => {
+    const text = `${COMPANIES}\n## Perplexity\n**What to watch for:**\n- Personal CFO\n**Primary sources:**\n- https://www.perplexity.ai/hub/blog (feed_url: scrape)\n`;
+    const companies = companySites(text, ['Runway', 'Perplexity'], ['Perplexity']);
+    const prompts = [];
+    const anthropic = { messages: { create: async r => {
+      prompts.push(r);
+      const c = r.messages[0].content.includes('- Perplexity (') ? 'Perplexity' : 'Runway';
+      return { stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify([{ company: c, title: c, date: '2026-12-14', url: `https://${c}.com/a` }]) }] };
+    } } };
+    const result = await companySweepPipeline({ anthropic, today: '2026-12-19', companies, updatesDir: '/nope' });
+    expect(prompts).toHaveLength(2);
+    expect(prompts[0].messages[0].content).toMatch(/refuses automated readers[\s\S]*Personal CFO/);
+    expect(prompts[0].tools[0].max_uses).toBe(6);
+    expect(prompts[1].messages[0].content).not.toContain('refuses automated readers');
+    // Five days old: inside the blocked window, outside the normal one
+    expect(result.found.map(i => i.company)).toEqual(['Perplexity']);
+  });
 });

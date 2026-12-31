@@ -49,7 +49,7 @@ async function main() {
   const Anthropic = require('@anthropic-ai/sdk');
   const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
-  const companies = companySites(fs.readFileSync(companiesFile, 'utf-8'), blind);
+  const companies = companySites(fs.readFileSync(companiesFile, 'utf-8'), blind, report.sourceHealth.blocked || []);
   const result = await companySweepPipeline({ anthropic, today, companies, updatesDir: path.join(root, 'updates'), log: m => console.error(m) });
   console.error(`Company sweep: ${result.checked.length} companies checked via ${result.models.join(', ') || 'none'}, ${result.found.length} items found, ${result.failed.length} failed`);
 
