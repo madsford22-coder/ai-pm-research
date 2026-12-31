@@ -2,10 +2,11 @@
  * Final check on the whole memo, right before it is saved and sent.
  *
  * quick-hits-dedupe.js only looks at Quick Hits. This looks at every story in
- * the memo (detailed items and Quick Hits) and asks two questions:
+ * the memo (detailed items and Quick Hits) and asks three questions:
  *  1. Is it actually recent? A new link can carry an old story, so the date
  *     that counts is when the post, quote or launch first appeared.
  *  2. Has it already run, in any section, today or in the last 14 days?
+ *  3. Did the person it credits write the post it links to? See post-author.js.
  *
  * Code checks run first (links, X post dates, "Catch-up" names). Then one
  * Claude call with web search checks dates and retold stories.
@@ -18,6 +19,8 @@
 
 const { extractUrls, buildSeenSet, normalizeUrl } = require('./dedupe-collected');
 const { parseQuickHits, isSharedPage, QH_RE } = require('./quick-hits-dedupe');
+
+const { peopleDirectory, authorProblems } = require('./post-author');
 
 const MAX_AGE_DAYS = 14;
 const DAY = 86400000;
@@ -136,10 +139,11 @@ function pastStories(previousMemos) {
 }
 
 function buildPrompt(stories, past, today) {
-  return `Today is ${today}. You are the last check on a daily news memo before it is sent. For each story in TODAY'S STORIES, answer two questions.
+  return `Today is ${today}. You are the last check on a daily news memo before it is sent. For each story in TODAY'S STORIES, answer three questions.
 
 1. When did it first appear? Find the date the underlying post, quote, study or launch was FIRST published. Do not trust the memo's link or wording: old quotes often resurface behind a new link. Search the web for the exact quote or headline. Search stories built on a person's quote or post first, then anything else that may be old. Use null if you cannot find a dated page that shows it.
 2. Has it already run? Compare it with EARLIER STORIES and with the other stories today. It is a repeat only if it reports the same specific post, study, launch or announcement. A new release, new data or a new episode on a familiar topic is NOT a repeat. When unsure, it is not a repeat.
+3. Who does the memo credit? Give the full name of the person the memo says wrote, said or announced this, copied exactly from the story. People only, never a company or product. Use null if it credits no person. Report what the memo says, even if you think it is wrong.
 
 If a story mixes several posts, use the date of its newest part.
 
@@ -150,7 +154,7 @@ EARLIER STORIES
 ${past.map(p => `[${p.id}] ${p.date} ${p.title}`).join('\n') || '(none)'}
 
 Reply with only a JSON array, one element per story in TODAY'S STORIES, no prose:
-{"id": "D1", "first_published": "YYYY-MM-DD" or null, "evidence_url": "page showing that date" or null, "repeat_of": "id of the earlier story, or of the other story today" or null, "name": "the 1 to 4 word name the memo uses for this story's product, study or person, copied exactly", "note": "under 20 words"}`;
+{"id": "D1", "first_published": "YYYY-MM-DD" or null, "evidence_url": "page showing that date" or null, "repeat_of": "id of the earlier story, or of the other story today" or null, "name": "the 1 to 4 word name the memo uses for this story's product, study or person, copied exactly", "credited_to": "person's name" or null, "note": "under 20 words"}`;
 }
 
 function parseVerdicts(text) {
@@ -207,7 +211,7 @@ async function modelCheck(anthropic, stories, past, today) {
 }
 
 /** @returns {Promise<{ stories, problems: Array<{id, kind, title, reason, story}>, verdicts, sources, modelError }>} */
-async function checkMemo({ content, previousMemos, today, anthropic, pageDate = fetchPageDate }) {
+async function checkMemo({ content, previousMemos, today, anthropic, people = '', pageDate = fetchPageDate, postAuthor, log }) {
   const stories = listStories(content);
   const found = codeChecks(stories, previousMemos, today);
   const sources = await sourceDates(stories, pageDate);
@@ -220,6 +224,8 @@ async function checkMemo({ content, previousMemos, today, anthropic, pageDate = 
     } catch (err) { modelError = err.message; }
   }
   for (const p of dateProblems(stories, sources, verdicts, today)) if (!found.some(f => f.id === p.id)) found.push(p);
+  const wrongAuthor = await authorProblems(stories, { directory: peopleDirectory(people), verdicts, postAuthor, log });
+  for (const p of wrongAuthor) if (!found.some(f => f.id === p.id)) found.push(p);
   const problems = found.map(p => {
     const story = stories.find(s => s.id === p.id);
     const { name } = verdicts.find(v => v.id === p.id) || {};
@@ -266,10 +272,10 @@ function removeStories(content, problems) {
  * whatever still fails.
  * @param {(feedback: string) => Promise<string|null>} rewrite - returns a valid new draft or null
  */
-async function runFinalCheck({ content, previousMemos, today, anthropic, rewrite, pageDate, log = () => {} }) {
+async function runFinalCheck({ content, previousMemos, today, anthropic, people, rewrite, pageDate, postAuthor, log = () => {} }) {
   const report = { removed: [], modelError: null };
   const run = async draft => {
-    const r = await checkMemo({ content: draft, previousMemos, today, anthropic, pageDate });
+    const r = await checkMemo({ content: draft, previousMemos, today, anthropic, people, pageDate, postAuthor, log });
     r.stories.filter(s => s.kind === 'detailed').forEach(s => {
       const v = r.verdicts.find(x => x.id === s.id) || {};
       log(`   Dates for ${s.title.slice(0, 70)}: source page ${(r.sources.get(s.id) || {}).date || 'none'}, search ${v.first_published || 'none'}`);
@@ -284,7 +290,13 @@ async function runFinalCheck({ content, previousMemos, today, anthropic, rewrite
   let draft = content;
   let problems = await run(draft);
   if (rewrite && problems.some(p => p.kind === 'detailed')) {
-    const feedback = `These stories are old, already ran, or have no confirmed publication date. Leave them out completely, including from the title, The Short Version, Quick Hits and The Thread. Use other collected items instead, or run fewer stories:\n${problems.map(p => `- ${p.title}: ${p.reason}`).join('\n')}`;
+    const list = ps => ps.map(p => `- ${p.title}: ${p.reason}`).join('\n');
+    const drop = problems.filter(p => !p.mismatch);
+    const wrong = problems.filter(p => p.mismatch);
+    const feedback = [
+      drop.length && `These stories are old, already ran, or have no confirmed publication date. Leave them out completely, including from the title, The Short Version, Quick Hits and The Thread. Use other collected items instead, or run fewer stories:\n${list(drop)}`,
+      wrong.length && `These stories credit one person but link to a post by someone else. Keep one only if the collected data has the credited person's own post, and link to that. Do not just swap the name. Otherwise leave it out completely:\n${list(wrong)}`,
+    ].filter(Boolean).join('\n\n');
     let next = null;
     try { next = await rewrite(feedback); } catch (err) { log(`   ⚠️  Rewrite failed: ${err.message}`); }
     if (next) { draft = next; problems = await run(draft); }
