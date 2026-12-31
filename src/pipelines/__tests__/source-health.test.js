@@ -88,6 +88,14 @@ describe('source health', () => {
     expect(report.results.find(r => r.url.includes('changelog')).status).toBe('page-only');
   });
 
+  test('separates sites that refuse readers from sites that just have no feed', async () => {
+    const file = companiesFile('# C\n\n## Shut\n**Primary sources:**\n- https://shut.co/blog (feed_url: scrape)\n\n---\n\n## Plain\n**Primary sources:**\n- https://plain.co/blog (feed_url: scrape)\n\n---\n');
+    const fetchImpl = async url => (url.includes('shut.co') ? { ok: false, status: 403, text: async () => '', url } : fakeFetch({ 'https://plain.co/blog': '<html></html>' })(url));
+    const report = await checkSourceHealthPipeline({ companiesFile: file, today: '2026-12-20', fetchImpl, now: NOW });
+    expect(report.blind).toEqual(['Shut', 'Plain']);
+    expect(report.blocked).toEqual(['Shut']);
+  });
+
   test('alerts fire once when a source breaks, not every day', () => {
     const r = [{ company: 'A', url: 'u', status: 'broken', detail: 'HTTP 404', fix: null }];
     const day1 = mergeState({}, r, '2026-12-20');

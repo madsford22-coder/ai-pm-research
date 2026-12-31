@@ -461,6 +461,13 @@ async function main() {
   content = finalCheck.content;
   console.log(`   Flagged ${finalCheck.report.removed.length} old or repeated stories`);
 
+  // Catch-up stories Madison asked for. Added after the final check, which
+  // would otherwise drop them for being older than 14 days.
+  const { addQueuedItems } = require('./lib/queued-items');
+  const queued = addQueuedItems(content, { dir: path.join(projectRoot, 'context', 'queued-items'), today: dateStr, previousMemos });
+  content = queued.content;
+  queued.added.forEach(t => console.log(`   Added queued story: ${t}`));
+
   ensureDirectoryExists(outputDir);
   writeFileSafe(outputFile, content);
   console.log(`✅ Daily update saved: ${outputFile}`);

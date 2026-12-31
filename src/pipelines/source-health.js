@@ -262,6 +262,8 @@ async function checkSourceHealthPipeline({ companiesFile, stateFile, healedFile,
     newFixes: newFixes.map(r => r.url),
     newlyUnhealthy: newlyUnhealthy.map(r => ({ company: r.company, url: r.url, status: r.status, detail: r.detail })),
     blind: Object.entries(companyStatus).filter(([, ok]) => !ok).map(([c]) => c),
+    // Blind because the site refuses automated readers. These get their own deeper web search.
+    blocked: Object.entries(companyStatus).filter(([c, ok]) => !ok && results.some(r => r.company === c && /^HTTP (401|403)\b/.test(r.detail || ''))).map(([c]) => c),
     state,
   };
 }
