@@ -1,5 +1,14 @@
 import { createHash } from 'crypto';
 
+export type PeopleStats = {
+  views: number;
+  visitors: string[];
+  paths: Record<string, number>;
+  sources: Record<string, number>;
+  excludedCloud: number;
+  excludedOutdated: number;
+};
+
 export type DayStats = {
   beacons: number;
   unique: number;
@@ -9,7 +18,28 @@ export type DayStats = {
   visitors: string[];
   paths: Record<string, number>;
   named: Record<string, number>;
+  /** Missing on days before likely readers were counted separately. */
+  people?: PeopleStats;
 };
+
+export const SKIP_COOKIE = 'memo_skip_count';
+export const skipCookieOptions = {
+  httpOnly: true,
+  secure: true,
+  sameSite: 'lax' as const,
+  path: '/',
+  maxAge: 60 * 60 * 24 * 400,
+};
+
+export function emptyPeople(): PeopleStats {
+  return { views: 0, visitors: [], paths: {}, sources: {}, excludedCloud: 0, excludedOutdated: 0 };
+}
+
+/** Add one to a tally, ignoring new keys once it holds 500. */
+export function addCount(tally: Record<string, number>, key: string): void {
+  if (Object.hasOwn(tally, key)) tally[key] += 1;
+  else if (Object.keys(tally).length < 500) tally[key] = 1;
+}
 
 const EMPTY: DayStats = {
   beacons: 0,
