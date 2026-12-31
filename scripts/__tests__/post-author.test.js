@@ -30,9 +30,16 @@ describe('credited person against the author of the linked post', () => {
   test('published memos: a link with the right name in it but someone else\'s post is flagged', async () => {
     const wrong = { '2115098072535494868': ['Simon Taylor', 'sytaylor'], '2107185534359761051': ['Tibo', 'thsottiaux'] };
     const postAuthor = async p => (wrong[p.id] ? { name: wrong[p.id][0], handle: wrong[p.id][1] } : null);
-    const ids = async d => (await authorProblems(listStories(read(d)), { directory, postAuthor })).map(p => p.id);
-    expect(await ids('2026-10-29')).toEqual(['Q2']);
-    expect(await ids('2026-10-06')).toEqual(['D3']);
+    const ids = async memo => (await authorProblems(listStories(memo), { directory, postAuthor })).map(p => p.id);
+    // Both memos have since been corrected, so put the original wrong links back for this test.
+    const asPublished = (d, right, wrongId) => {
+      expect(read(d)).toContain(right);
+      return read(d).replace(right, wrongId);
+    };
+    expect(await ids(asPublished('2026-10-29', '2114796685251826016', '2115098072535494868'))).toEqual(['Q2']);
+    expect(await ids(asPublished('2026-10-06', '2107166751742156800', '2107185534359761051'))).toEqual(['D3']);
+    expect(await ids(read('2026-10-29'))).toEqual([]);
+    expect(await ids(read('2026-10-06'))).toEqual([]);
   });
 
   test('stories that credit nobody, name the real author, or use a company account pass', async () => {
