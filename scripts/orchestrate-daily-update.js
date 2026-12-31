@@ -448,18 +448,19 @@ async function main() {
   console.log(`   Removed ${repeatCheck.removed.length} repeated Quick Hit(s) from the draft`);
   repeatCheck.removed.forEach(r => console.log(`   - ${r.reason}: ${r.line.slice(0, 120)}`));
 
-  // Whole-memo check: original publication dates, and repeats across sections and days.
-  console.log('\n🗓️  Final check: publication dates and repeats across the whole memo...');
+  // Whole-memo check: original publication dates, repeats across sections and days,
+  // and whether each credited person wrote the post the story links to.
+  console.log('\n🗓️  Final check: publication dates, repeats and post authors across the whole memo...');
   const { runFinalCheck } = require('./lib/final-check');
   const finalCheck = await runFinalCheck({
-    content, previousMemos, today: dateStr, anthropic, log: m => console.log(m),
+    content, previousMemos, today: dateStr, anthropic, people, log: m => console.log(m),
     rewrite: async feedback => {
       const next = validateAndCleanContent(await runSynthesizer(context, feedback));
       return next.valid && runQA(collectedData, next.content).pass ? removeRepeatedQuickHits(next.content, previousMemos).content : null;
     },
   });
   content = finalCheck.content;
-  console.log(`   Flagged ${finalCheck.report.removed.length} old or repeated stories`);
+  console.log(`   Flagged ${finalCheck.report.removed.length} old, repeated or wrongly credited stories`);
 
   // Catch-up stories Madison asked for. Added after the final check, which
   // would otherwise drop them for being older than 14 days.
