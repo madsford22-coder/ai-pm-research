@@ -267,41 +267,71 @@ function removeStories(content, problems) {
   return out.replace(/\n---\n(?:\s*\n---\n)+/g, '\n---\n').replace(/\n{3,}/g, '\n\n');
 }
 
+const MAX_REWRITES = 2;
+const MIN_DETAILED = 2;
+const detailedCount = memo => listStories(memo).filter(s => s.kind === 'detailed').length;
+
 /**
- * Check, rewrite once if a detailed story fails, check again, then remove
- * whatever still fails.
+ * Check the draft and ask for a rewrite if a detailed story fails. The rewrite
+ * is told which stories passed, so it keeps them. If fewer than MIN_DETAILED
+ * detailed stories survive, it gets one more try. The version with the most
+ * surviving detailed stories wins, so a rewrite can never leave the memo with
+ * fewer of them than simply cutting the failed stories would.
  * @param {(feedback: string) => Promise<string|null>} rewrite - returns a valid new draft or null
  */
 async function runFinalCheck({ content, previousMemos, today, anthropic, people, rewrite, pageDate, postAuthor, log = () => {} }) {
   const report = { removed: [], modelError: null };
+  const rejected = new Map();
+  const confirmed = new Map();
+  let best = null, lastError = null;
+
   const run = async draft => {
     const r = await checkMemo({ content: draft, previousMemos, today, anthropic, people, pageDate, postAuthor, log });
     r.stories.filter(s => s.kind === 'detailed').forEach(s => {
       const v = r.verdicts.find(x => x.id === s.id) || {};
       log(`   Dates for ${s.title.slice(0, 70)}: source page ${(r.sources.get(s.id) || {}).date || 'none'}, search ${v.first_published || 'none'}`);
+      if (!r.problems.some(p => p.id === s.id)) confirmed.set(s.urls[0] || s.title, s);
     });
     if (r.modelError) log(`   ⚠️  Date and repeat search could not run: ${r.modelError}`);
-    r.problems.forEach(p => log(`   - ${p.kind}: ${p.title.slice(0, 90)} | ${p.reason}`));
+    r.problems.forEach(p => {
+      log(`   - ${p.kind}: ${p.title.slice(0, 90)} | ${p.reason}`);
+      rejected.set(p.title, p);
+    });
     report.modelError = r.modelError;
     report.removed.push(...r.problems.map(({ kind, title, reason }) => ({ kind, title, reason })));
+    try {
+      const cleaned = removeStories(draft, r.problems);
+      const detailed = detailedCount(cleaned);
+      if (!best || detailed >= best.detailed) best = { content: cleaned, detailed };
+    } catch (err) { lastError = err; }
     return r.problems;
   };
 
-  let draft = content;
-  let problems = await run(draft);
-  if (rewrite && problems.some(p => p.kind === 'detailed')) {
+  const buildFeedback = () => {
     const list = ps => ps.map(p => `- ${p.title}: ${p.reason}`).join('\n');
-    const drop = problems.filter(p => !p.mismatch);
-    const wrong = problems.filter(p => p.mismatch);
-    const feedback = [
-      drop.length && `These stories are old, already ran, or have no confirmed publication date. Leave them out completely, including from the title, The Short Version, Quick Hits and The Thread. Use other collected items instead, or run fewer stories:\n${list(drop)}`,
+    const all = [...rejected.values()];
+    const drop = all.filter(p => !p.mismatch);
+    const wrong = all.filter(p => p.mismatch);
+    const keep = [...confirmed.values()];
+    const cutoff = new Date(Date.parse(`${today}T12:00:00Z`) - MAX_AGE_DAYS * DAY).toISOString().slice(0, 10);
+    return [
+      keep.length && `These detailed stories passed every check. Keep each one as a detailed story, with the same source link:\n${keep.map(s => `- ${s.title} (${s.urls.join(' ') || 'no link'})`).join('\n')}`,
+      drop.length && `These stories are old, already ran, or have no confirmed publication date. Leave them out completely, including from the title, The Short Version, Quick Hits and The Thread. Use other collected items first published on or after ${cutoff} instead, or run fewer stories:\n${list(drop)}`,
       wrong.length && `These stories credit one person but link to a post by someone else. Keep one only if the collected data has the credited person's own post, and link to that. Do not just swap the name. Otherwise leave it out completely:\n${list(wrong)}`,
     ].filter(Boolean).join('\n\n');
+  };
+
+  let problems = await run(content);
+  for (let i = 0; rewrite && i < MAX_REWRITES && problems.some(p => p.kind === 'detailed'); i++) {
+    if (i > 0 && best && best.detailed >= MIN_DETAILED) break;
     let next = null;
-    try { next = await rewrite(feedback); } catch (err) { log(`   ⚠️  Rewrite failed: ${err.message}`); }
-    if (next) { draft = next; problems = await run(draft); }
+    try { next = await rewrite(buildFeedback()); } catch (err) { log(`   ⚠️  Rewrite failed: ${err.message}`); }
+    if (!next) break;
+    problems = await run(next);
   }
-  return { content: removeStories(draft, problems), report };
+  if (!best) throw lastError;
+  log(`   Detailed stories in the final memo: ${best.detailed}`);
+  return { content: best.content, report };
 }
 
 module.exports = { listStories, xPostDate, publishedDate, codeChecks, parseVerdicts, judge, checkMemo, removeStories, runFinalCheck };

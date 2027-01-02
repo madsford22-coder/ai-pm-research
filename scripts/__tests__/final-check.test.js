@@ -151,3 +151,34 @@ describe('Dec 29 memo: no confirmed date, no detailed story', () => {
     expect(publishedDate('<time>July 22, 2026</time>')).toBeNull();
   });
 });
+
+describe('Jan 2 memo: a rewrite must not lose confirmed stories', () => {
+  const DAY = '2027-01-02';
+  const item = (title, slug) => `### ${title}\n**Source:** https://example.com/${slug}\n\n**What happened:** Something.\n\n---\n\n`;
+  const memo = (...items) => `---\ntitle: "Daily"\ndate: ${DAY}\n---\n\n## The Short Version\n\nNews.\n\n---\n\n${items.join('')}## Quick Hits\n\n- **Mastra**: Postmortem: https://example.com/mastra\n`;
+  const GOOD = item('Simon Willison - 2026 in LLMs', 'good');
+  const GOOD2 = item('LangChain - New evals', 'good2');
+  const OLD1 = item('Notion - Next Era', 'old1');
+  const OLD2 = item('Perplexity - Terms', 'old2');
+  const pageDate = async u => (u.includes('/good') ? '2027-01-01' : '2026-11-05');
+  const run = rewrite => runFinalCheck({ content: memo(OLD1, GOOD), previousMemos: [], today: DAY, anthropic: claude([{ id: 'Q1' }]), pageDate, rewrite });
+
+  test('keeps the first draft when every rewrite is worse', async () => {
+    const { content } = await run(async () => memo(OLD2));
+    expect(content).toContain('### Simon Willison');
+    expect(content).not.toMatch(/Next Era|### Perplexity/);
+  });
+
+  test('tells the rewrite what to keep and how old is too old, and tries twice at most', async () => {
+    const seen = [];
+    await run(async f => { seen.push(f); return memo(OLD2); });
+    expect(seen).toHaveLength(2);
+    expect(seen[0]).toMatch(/Keep each one[\s\S]*Simon Willison[\s\S]*on or after 2026-12-19[\s\S]*Notion - Next Era/);
+    expect(seen[1]).toContain('Perplexity - Terms');
+  });
+
+  test('uses the rewrite when it has more confirmed stories', async () => {
+    const { content } = await run(async () => memo(GOOD, GOOD2));
+    expect(content).toBe(memo(GOOD, GOOD2));
+  });
+});
