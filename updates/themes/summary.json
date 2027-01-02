@@ -1,7 +1,7 @@
 {
  "year": 2027,
- "total": 1,
- "updatedAt": "2027-01-01T14:18:49.732Z",
+ "total": 2,
+ "updatedAt": "2027-01-02T14:19:15.110Z",
  "months": [
   "Jan",
   "Feb",
@@ -17,7 +17,7 @@
   "Dec"
  ],
  "memosPerMonth": [
-  1,
+  2,
   0,
   0,
   0,
@@ -34,9 +34,93 @@
   {
    "name": "Agents",
    "count": 1,
-   "share": 1,
+   "share": 0.5,
    "monthly": [
-    1,
+    0.5,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "peak": null,
+   "peakShare": null
+  },
+  {
+   "name": "Pricing",
+   "count": 1,
+   "share": 0.5,
+   "monthly": [
+    0.5,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "peak": null,
+   "peakShare": null
+  },
+  {
+   "name": "Inference costs",
+   "count": 1,
+   "share": 0.5,
+   "monthly": [
+    0.5,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "peak": null,
+   "peakShare": null
+  },
+  {
+   "name": "Trust & safety",
+   "count": 1,
+   "share": 0.5,
+   "monthly": [
+    0.5,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "peak": null,
+   "peakShare": null
+  },
+  {
+   "name": "Enterprise",
+   "count": 1,
+   "share": 0.5,
+   "monthly": [
+    0.5,
     null,
     null,
     null,
@@ -55,9 +139,9 @@
   {
    "name": "Open models",
    "count": 1,
-   "share": 1,
+   "share": 0.5,
    "monthly": [
-    1,
+    0.5,
     null,
     null,
     null,
@@ -76,9 +160,9 @@
   {
    "name": "Reasoning",
    "count": 1,
-   "share": 1,
+   "share": 0.5,
    "monthly": [
-    1,
+    0.5,
     null,
     null,
     null,
@@ -97,9 +181,9 @@
   {
    "name": "Strategy",
    "count": 1,
-   "share": 1,
+   "share": 0.5,
    "monthly": [
-    1,
+    0.5,
     null,
     null,
     null,

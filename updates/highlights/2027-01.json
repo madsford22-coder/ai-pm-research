@@ -1,27 +1,27 @@
 {
   "month": "2027-01",
-  "updatedAt": "2027-01-01T14:18:49.138Z",
-  "issueCount": 1,
+  "updatedAt": "2027-01-02T14:19:12.734Z",
+  "issueCount": 2,
   "strategic": {
     "source": "Perplexity",
-    "headline": "Perplexity, Anthropic, OpenAI race to link your bank account",
-    "why": "Personal finance agents are becoming a core feature across major AI assistants, a platform shift PMs should track.",
+    "headline": "Perplexity, Anthropic, OpenAI race to link your bank accounts",
+    "why": "Financial data access is becoming a core battleground for AI assistants, reshaping what counts as a platform moat.",
     "url": "https://www.perplexity.ai/hub/blog/plaid-integration-provides-full-view-of-personal-finances",
     "date": "2027-01-01",
     "issueUrl": "/updates/daily/2027/2027-01-01"
   },
   "underrepresented": {
     "source": "Claire Vo",
-    "headline": "Claire Vo publishes 75 AI tips and hacks from 2026",
-    "why": "Offers concrete, tested adoption patterns product teams can apply right away.",
+    "headline": "Claire Vo shares 75 AI tips from a year of real adoption",
+    "why": "Gives PMs concrete, field tested patterns for rolling out AI inside real companies.",
     "url": "https://clairevo.substack.com/p/75-ai-tips-hacks-i-learned-in-2026",
     "date": "2027-01-01",
     "issueUrl": "/updates/daily/2027/2027-01-01"
   },
   "product": {
     "source": "Dan Shipper",
-    "headline": "Dan Shipper reviews his 2026 agent-native software calls",
-    "why": "Shows how agent-native tooling reshaped SaaS, a useful check for 2027 product roadmaps.",
+    "headline": "Dan Shipper grades his own 2026 agent-software predictions",
+    "why": "Shows PMs a clear framework for testing product bets against a full year of evidence.",
     "url": "https://every.to/podcast/the-ai-predictions-dan-shipper-got-wrong-and-right-in-2026",
     "date": "2027-01-01",
     "issueUrl": "/updates/daily/2027/2027-01-01"
