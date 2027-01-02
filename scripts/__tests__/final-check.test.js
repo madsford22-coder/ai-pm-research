@@ -181,4 +181,14 @@ describe('Jan 2 memo: a rewrite must not lose confirmed stories', () => {
     const { content } = await run(async () => memo(GOOD, GOOD2));
     expect(content).toBe(memo(GOOD, GOOD2));
   });
+
+  test('a story rejected as old cannot return behind a new link', async () => {
+    const DUO = item('Dare Obasanjo - Duolingo as the Cautionary Tale for AI Cost Cuts', 'old-duolingo');
+    const DUO_AGAIN = item('Dare Obasanjo - Duolingo as the Cautionary Tale for AI-Driven Cost Cuts', 'good-duolingo-copy');
+    const other = item('Dare Obasanjo - Neoclouds Look Weak', 'good-neoclouds');
+    const { content } = await runFinalCheck({ content: memo(DUO, GOOD), previousMemos: [], today: DAY, anthropic: claude([{ id: 'Q1' }]), pageDate, rewrite: async () => memo(DUO_AGAIN, GOOD, other) });
+    expect(content).not.toContain('Duolingo');
+    expect(content).toContain('### Simon Willison');
+    expect(content).toContain('### Dare Obasanjo - Neoclouds');
+  });
 });

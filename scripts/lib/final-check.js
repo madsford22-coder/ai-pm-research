@@ -269,6 +269,19 @@ function removeStories(content, problems) {
 
 const MAX_REWRITES = 2;
 const MIN_DETAILED = 2;
+/** The same story told again in another draft, often behind a new link. */
+function sameStoryAgain(a, b) {
+  const links = s => s.urls.map(normalizeUrl).filter(n => !isSharedPage(n));
+  if (links(a).some(l => links(b).includes(l))) return true;
+  const person = s => plainWords(s.subject.split(/[/(]/)[0]).join(' ');
+  if (person(a) !== person(b)) return false;
+  const words = s => new Set(plainWords(s.title).filter(w => w.length > 3 && !plainWords(s.subject).includes(w)));
+  const wa = words(a), wb = words(b);
+  const shared = [...wa].filter(w => wb.has(w)).length;
+  return shared >= 3 && shared / Math.min(wa.size, wb.size) >= 0.5;
+}
+const plainWords = s => String(s).toLowerCase().match(/[a-z0-9]+/g) || [];
+
 const detailedCount = memo => listStories(memo).filter(s => s.kind === 'detailed').length;
 
 /**
@@ -276,14 +289,34 @@ const detailedCount = memo => listStories(memo).filter(s => s.kind === 'detailed
  * is told which stories passed, so it keeps them. If fewer than MIN_DETAILED
  * detailed stories survive, it gets one more try. The version with the most
  * surviving detailed stories wins, so a rewrite can never leave the memo with
- * fewer of them than simply cutting the failed stories would.
+ * fewer of them than simply cutting the failed stories would. A story rejected
+ * in one version stays rejected in all of them, even behind a new link.
  * @param {(feedback: string) => Promise<string|null>} rewrite - returns a valid new draft or null
  */
 async function runFinalCheck({ content, previousMemos, today, anthropic, people, rewrite, pageDate, postAuthor, log = () => {} }) {
   const report = { removed: [], modelError: null };
   const rejected = new Map();
   const confirmed = new Map();
-  let best = null, lastError = null;
+  const drafts = [];
+
+  // A wrong credit can be fixed by a rewrite, so only old, repeated or undated stories stay out
+  const rejectedEarlier = s => [...rejected.values()].find(p => !p.mismatch && sameStoryAgain(p.story, s));
+  const clean = ({ draft, stories, problems }) => {
+    const all = problems.concat(stories.filter(s => !problems.some(p => p.id === s.id)).flatMap(s => {
+      const p = rejectedEarlier(s);
+      return p ? [{ id: s.id, kind: s.kind, title: s.title, story: s, name: p.name, reason: p.reason }] : [];
+    }));
+    const content = removeStories(draft, all);
+    return { content, detailed: detailedCount(content) };
+  };
+  /** Version with the most surviving detailed stories; the newest one on a tie. */
+  const pickBest = () => {
+    let best = null, error = null;
+    for (const d of drafts) {
+      try { const c = clean(d); if (!best || c.detailed >= best.detailed) best = c; } catch (err) { error = err; }
+    }
+    return { best, error };
+  };
 
   const run = async draft => {
     const r = await checkMemo({ content: draft, previousMemos, today, anthropic, people, pageDate, postAuthor, log });
@@ -299,11 +332,7 @@ async function runFinalCheck({ content, previousMemos, today, anthropic, people,
     });
     report.modelError = r.modelError;
     report.removed.push(...r.problems.map(({ kind, title, reason }) => ({ kind, title, reason })));
-    try {
-      const cleaned = removeStories(draft, r.problems);
-      const detailed = detailedCount(cleaned);
-      if (!best || detailed >= best.detailed) best = { content: cleaned, detailed };
-    } catch (err) { lastError = err; }
+    drafts.push({ draft, stories: r.stories, problems: r.problems });
     return r.problems;
   };
 
@@ -312,7 +341,7 @@ async function runFinalCheck({ content, previousMemos, today, anthropic, people,
     const all = [...rejected.values()];
     const drop = all.filter(p => !p.mismatch);
     const wrong = all.filter(p => p.mismatch);
-    const keep = [...confirmed.values()];
+    const keep = [...confirmed.values()].filter(s => !rejectedEarlier(s));
     const cutoff = new Date(Date.parse(`${today}T12:00:00Z`) - MAX_AGE_DAYS * DAY).toISOString().slice(0, 10);
     return [
       keep.length && `These detailed stories passed every check. Keep each one as a detailed story, with the same source link:\n${keep.map(s => `- ${s.title} (${s.urls.join(' ') || 'no link'})`).join('\n')}`,
@@ -323,13 +352,14 @@ async function runFinalCheck({ content, previousMemos, today, anthropic, people,
 
   let problems = await run(content);
   for (let i = 0; rewrite && i < MAX_REWRITES && problems.some(p => p.kind === 'detailed'); i++) {
-    if (i > 0 && best && best.detailed >= MIN_DETAILED) break;
+    if (i > 0 && (pickBest().best || { detailed: 0 }).detailed >= MIN_DETAILED) break;
     let next = null;
     try { next = await rewrite(buildFeedback()); } catch (err) { log(`   ⚠️  Rewrite failed: ${err.message}`); }
     if (!next) break;
     problems = await run(next);
   }
-  if (!best) throw lastError;
+  const { best, error } = pickBest();
+  if (!best) throw error;
   log(`   Detailed stories in the final memo: ${best.detailed}`);
   return { content: best.content, report };
 }
