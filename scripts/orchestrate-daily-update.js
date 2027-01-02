@@ -206,6 +206,9 @@ ${previousStories || '(none)'}`;
   // Pre-extract people items so the synthesizer doesn't have to hunt for them
   const peopleItems = extractPeopleItems(collectedData);
 
+  // Same 14-day limit the final check applies
+  const oldestDate = new Date(Date.parse(`${dateStr}T12:00:00Z`) - 14 * 86400000).toISOString().slice(0, 10);
+
   let userPrompt = `Today is ${dateStr}.
 
 Generate the daily research update for today based on the collected data below.
@@ -240,6 +243,7 @@ Quick Hits should contain up to 5 of the most PM-relevant NEW items from the lis
 
   userPrompt += `\n\n## Other reminders
 - Maximum 3-5 items in detailed analysis (choose the highest-signal company or people items)
+- Detailed items must be first published on or after ${oldestDate}. Older ones are removed before the memo is sent, so check each item's date before choosing it
 - Maximum 5 items in Quick Hits (people items take priority — fill remaining slots with company updates)
 - Include Sit With This at the end
 - Output file: updates/daily/${year}/${dateStr}.md`;
